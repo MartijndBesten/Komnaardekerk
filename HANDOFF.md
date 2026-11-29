@@ -4,6 +4,12 @@ status: homepage met kerkkaart direct na Mattheüs 11:28, pagina per kerk, inter
 next_actor: martijn
 updated: 2026-11-27 (Claude Code-cloudsessie, homepage en uitrol)
 
+## Frissere kleuren (2026-11-29)
+
+- Vraag Martijn: ‘helderdere, frissere kleuren, positiever’. Opening licht en zonnig (crème naar hemelsblauw, stralend merk in de lichte variant) in plaats van warm donker; helderder wijnrood (#b0304a) voor knoppen en het wisselende woord; terracotta voor tekst #b14f22; lichtere achtergronden; nieuwe tint `--hemel` achter Mattheüs 11:28. Logo-kleuren ongewijzigd. Voet blijft donker.
+- Testfout hersteld: de agendatest vergeleek alleen de datum en ging op zondagochtend vóór 9.30 uur mis.
+- Tests: unit 23/23, browser 36/36 (axe-contrast op alle pagina’s).
+
 ## Kaart zonder uitleg; kerkzaal in drie soorten (2026-11-27)
 
 - Besluit Martijn: geen gebruiksaanwijzingen (‘Tik op een nummer…’) — de kaart spreekt voor zich. Weg: kop ‘Kies een kerk op de kaart’ en de uitlegregels op home en `/kerken/`, ‘Kies een woord…’ en ‘Maak het persoonlijk.’
