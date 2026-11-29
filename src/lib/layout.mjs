@@ -36,6 +36,7 @@ export function layout(ctx, pagina, inhoud) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(omschrijving)}">
+${site.indexeren === true || pagina.bestand === '404.html' ? '' : '<meta name="robots" content="noindex">'}
 ${pagina.bestand === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
 <meta name="theme-color" content="#FFFAF0">
 <meta property="og:type" content="website">

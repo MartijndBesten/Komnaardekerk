@@ -29,10 +29,11 @@ De productiepoort (`npm run poort`) bewaakt de technische punten. Deze lijst is 
 
 ## Domein en techniek
 
-- [ ] `komnaardekerk.nu` registreren (was op 8-11-2026 niet geregistreerd; DNS gaf NXDOMAIN) — kosten en houder bepalen
-- [ ] DNS naar Cloudflare, Worker-route of Pages, www → apex (B98)
+- [x] `komnaardekerk.nu` geregistreerd door Martijn bij Theory7 (29-11-2026)
+- [ ] Zone komnaardekerk.nu in Cloudflare en nameservers bij Theory7 (zie HANDOFF); daarna koppelt de uitrol apex en www zelf (DNS + certificaat), www → apex en oud adres → apex met 301 (code klaar)
+- [ ] Bij de lancering: `indexeren` op `true` in `content/site.json`
 - [ ] `site.modus` op `productie`, `npm run poort` groen, browsertest tegen het echte domein
-- [ ] Preview `komnaardekerk.martijndenbesten.com` opheffen of achter Access zetten
+- [x] Oud previewadres `komnaardekerk.martijndenbesten.com` stuurt met 301 door naar komnaardekerk.nu (zodra het hoofddomein gekoppeld is)
 - [ ] Google Search Console / sitemap aanmelden (geen tracking nodig)
 - [ ] Safari (iPhone) en Firefox handmatig of in CI testen — in de cloudsessie niet beschikbaar
 - [ ] Hoge-resolutieversie van de heldfoto (Wikimedia gaf rate-limit; nu 543 px breed)

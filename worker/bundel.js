@@ -1,11 +1,12 @@
 // Worker die de hele site uit één script serveert (bestanden ingebed bij het bundelen),
 // zonder Cloudflare static assets. Reden: vanuit een Claude Code-cloudsessie faalt het
-// uploaden van static assets (bouwsteen B99). Gebruikt voor de preview op
-// komnaardekerk.martijndenbesten.com. Gebouwd met scripts/bundel.mjs.
+// uploaden van static assets (bouwsteen B99). Officieel domein: https://komnaardekerk.nu
+// (www en het oude subdomein sturen met 301 door). Gebouwd met scripts/bundel.mjs.
 
-import { BESTANDEN, HEADERS, VERSIE } from '../.uitrol/bestanden.mjs';
+import { BESTANDEN, HEADERS, VERSIE, OMLEIDEN } from '../.uitrol/bestanden.mjs';
 import { headersVoor } from './headers.js';
 import { verwerk } from './verwerk.js';
+import { omleiding as omleidingVoor } from './omleiding.js';
 
 const TYPES = {
   html: 'text/html; charset=utf-8',
@@ -45,6 +46,12 @@ function serveer(bestandPad, host, status = 200, urlPad = bestandPad) {
 
 export async function behandel(request, env = {}) {
   const url = new URL(request.url);
+  const naar = omleidingVoor(url, env, OMLEIDEN);
+  if (naar) return new Response(null, { status: 301, headers: { Location: naar, 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' } });
+  if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+    url.protocol = 'https:';
+    return new Response(null, { status: 301, headers: { Location: url.toString() } });
+  }
   if (url.pathname === '/api/contact') {
     const maakMail =
       env.__maakMail ||

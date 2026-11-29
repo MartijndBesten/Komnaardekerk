@@ -39,7 +39,7 @@ async function headerRegels() {
 
 function mailEnv(contactAan) {
   return contactAan
-    ? { CONTACT_AAN: 'ja', MAIL_VAN: 'formulier@komnaardekerk.nl', MAIL_AAN: 'coordinator@test.invalid', MAIL: { send: async (m) => verzonden.push(m) }, __maakMail: (van, aan, raw) => ({ van, aan, raw }) }
+    ? { CONTACT_AAN: 'ja', MAIL_VAN: 'formulier@komnaardekerk.nu', MAIL_AAN: 'coordinator@test.invalid', MAIL: { send: async (m) => verzonden.push(m) }, __maakMail: (van, aan, raw) => ({ van, aan, raw }) }
     : { CONTACT_AAN: 'nee' };
 }
 
@@ -114,5 +114,5 @@ export function maakServer({ contactAan = process.env.CONTACT_AAN === 'ja', bund
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const poort = Number(process.argv[2] || 8787);
-  maakServer().listen(poort, () => console.log(`komnaardekerk.nl lokaal op http://localhost:${poort}`));
+  maakServer().listen(poort, () => console.log(`komnaardekerk.nu lokaal op http://localhost:${poort}`));
 }

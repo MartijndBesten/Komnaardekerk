@@ -3,7 +3,7 @@
 // Start zelf een lokale server die Cloudflare nabootst (scripts/serve.mjs).
 //
 //   node scripts/test-browser.mjs
-//   TEST_BASE_URL=https://komnaardekerk.nl node scripts/test-browser.mjs   (alleen alleen-lezen controles)
+//   TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs   (alleen alleen-lezen controles)
 //   PLAYWRIGHT_MODULE=<pad naar playwright> als playwright niet globaal vindbaar is.
 //
 // Schermafbeeldingen komen in test-resultaten/ (niet in Git).
@@ -90,7 +90,7 @@ async function alleOnthullen(page) {
   await page.waitForTimeout(1100);
 }
 
-console.log(`\nkomnaardekerk.nl browsertests tegen ${BASIS}\n`);
+console.log(`\nkomnaardekerk.nu browsertests tegen ${BASIS}\n`);
 
 // ---------- 1. Elke pagina op elke breedte: laden, geen fouten, geen horizontale scroll, toegankelijkheid ----------
 console.log('Pagina’s × breedtes');

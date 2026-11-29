@@ -1,6 +1,6 @@
 # Kom naar de kerk.
 
-Een informatief overzicht van kerken en kerkelijke activiteiten in Houten en omgeving. De bestaande preview staat op **https://komnaardekerk.martijndenbesten.com** (noindex). Het beoogde hoofddomein is **komnaardekerk.nu**.
+Een informatief overzicht van kerken en kerkelijke activiteiten in Houten en omgeving. Officieel domein: **https://komnaardekerk.nu** (www.komnaardekerk.nu en het oude previewadres komnaardekerk.martijndenbesten.com sturen er met een 301 naartoe). Zolang `site.indexeren` op `false` staat, krijgt elke pagina noindex.
 
 Voor de actuele liveversie, toegang met een ander GitHub-account en uitrol op verzoek, zie [HANDOFF.md](HANDOFF.md).
 
@@ -46,16 +46,22 @@ node scripts/controleer-links.mjs        # externe links
 
 Merk en foto's opnieuw maken: `node scripts/merk.mjs` (Playwright), `python3 scripts/fotos.py` (Pillow), woordmerkpaden `python3 scripts/merk_paden.py` (fonttools, uharfbuzz).
 
-## Preview bijwerken
+## Uitrollen (komnaardekerk.nu)
 
 ```bash
 node scripts/bundel.mjs                                  # dist/ + Worker → één script (geen static-assets-upload nodig)
 TEST_BUNDEL=1 node scripts/test-browser.mjs              # zelfde suite tegen de bundel
-node scripts/uitrol-preview.mjs komnaardekerk.martijndenbesten.com
-TEST_BASE_URL=https://komnaardekerk.martijndenbesten.com node scripts/test-browser.mjs
+node scripts/uitrol-preview.mjs komnaardekerk.nu www.komnaardekerk.nu komnaardekerk.martijndenbesten.com
+TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs
 ```
 
-Het subdomein hangt aan de Worker `komnaardekerk-preview`. Bijwerken wijzigt alleen het script, geen DNS. Het script stopt als het domein aan een andere Worker hangt en bewaart de vorige versie (`.uitrol/vorige-versie.multipart`). HTML krijgt `Cache-Control: no-transform`, zodat Cloudflare op deze zone geen Web Analytics inspuit.
+Alle drie de hostnamen hangen als *custom domain* aan dezelfde Worker `komnaardekerk-preview` (naam historisch; geen extra kosten, Free-plan). Het uitrolscript koppelt een hostnaam zelf zodra de zone actief is in het Cloudflare-account (Cloudflare maakt dan het DNS-record en het certificaat). De omleidingen staan in `content/site.json` → `omleiden` en worden uitgevoerd in `worker/omleiding.js`:
+
+- `www.komnaardekerk.nu` → altijd 301 naar `https://komnaardekerk.nu` (pad en query blijven);
+- `komnaardekerk.martijndenbesten.com` → 301 zodra het hoofddomein gekoppeld is (variabele `HOOFDDOMEIN_ACTIEF=ja`, gezet bij de uitrol ná de koppeling, zodat het certificaat er eerst is);
+- `http://` → `https://`.
+
+**Indexeren aanzetten** (na de gezamenlijke lancering, besluit Martijn): zet in `content/site.json` `"indexeren": true`, bouw, test en rol uit. Dat haalt overal de `X-Robots-Tag: noindex` en `<meta name="robots">` weg. Niets anders nodig. Het script stopt als het domein aan een andere Worker hangt en bewaart de vorige versie (`.uitrol/vorige-versie.multipart`). HTML krijgt `Cache-Control: no-transform`, zodat Cloudflare op deze zone geen Web Analytics inspuit.
 
 ## Contactformulier
 

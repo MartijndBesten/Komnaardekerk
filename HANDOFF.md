@@ -1,8 +1,35 @@
 # HANDOFF
 
-status: homepage met kerkkaart direct na Mattheüs 11:28, pagina per kerk, interactieve zondagochtend, teksten zonder ‘voorbereiden’; samengevoegd in main en uitgerold op het previewadres (zie hieronder)
+status: overgezet naar het officiële domein komnaardekerk.nu in code, documentatie en uitrol; wacht op de zone komnaardekerk.nu in Cloudflare + nameservers bij Theory7 (actie Martijn, zie hieronder)
 next_actor: martijn
-updated: 2026-11-27 (Claude Code-cloudsessie, homepage en uitrol)
+updated: 2026-11-29 (Claude Code-cloudsessie, domeinmigratie)
+
+## Domein komnaardekerk.nu (2026-11-29)
+
+**Opdracht Martijn:** komnaardekerk.nu (geregistreerd bij Theory7) wordt het definitieve, officiële domein. Bestaande site volledig overzetten, www → apex, oud subdomein → 301, noindex voorlopig houden, indexeren later centraal aan te zetten, geen extra kosten.
+
+**Gedaan (code en configuratie)**
+- `content/site.json`: `domein` = `https://komnaardekerk.nu`, `hoofddomein`, nieuwe centrale schakelaar **`indexeren: false`** en `omleiden` (`altijd`: www; `naActivering`: oud subdomein).
+- Noindex hangt niet meer aan het oude previewadres maar aan `indexeren`: `X-Robots-Tag: noindex` op elke URL (`dist/_headers`) én `<meta name="robots" content="noindex">` in elke pagina. Indexeren aanzetten = `"indexeren": true`, bouwen, uitrollen (README → Uitrollen).
+- `worker/omleiding.js` + `worker/bundel.js`: www.komnaardekerk.nu → 301 naar https://komnaardekerk.nu (pad + query blijven); oud subdomein → 301 zodra `HOOFDDOMEIN_ACTIEF=ja`; http → https.
+- `scripts/uitrol-preview.mjs`: meerdere hostnamen; koppelt elke hostnaam in een actieve zone als Workers custom domain aan `komnaardekerk-preview` (Cloudflare maakt DNS-record en certificaat, Free-plan, geen kosten); weigert een hostnaam die aan een andere Worker hangt; slaat hostnamen zonder zone over; zet `HOOFDDOMEIN_ACTIEF` pas op `ja` bij de uitrol ná de koppeling (dan bestaat het certificaat al).
+- Workflow `kerkagenda.yml` rolt uit naar `komnaardekerk.nu www.komnaardekerk.nu komnaardekerk.martijndenbesten.com` en controleert op het hoofddomein (of op het oude adres zolang het hoofddomein niet gekoppeld is). De automatische kerkagenda-update is verder ongewijzigd.
+- Alle `komnaardekerk.nl`-restanten in code naar `.nu` (agenda-bestand `.ics`, Worker-commentaar, testserver, package.json, wrangler.jsonc). `dist/` bevat het oude adres nergens; sitemap, robots, canonical en Open Graph gebruiken komnaardekerk.nu.
+- Documentatie: README, CLAUDE.md, PROJECT.md (vast besluit ‘Officieel domein’), docs/LANCERING.md, docs/MONITORING.md, VRAGEN V-005 → verwerkt.
+- Tests: unit 28/28 (nieuw `test/omleiding.test.mjs`, build-test noindex zonder indexeren), browser 36/36, build `--check` groen. Omleidingen in de bundel gecontroleerd: www → 301, oud adres 200 (vóór activering) / 301 (na), http → https, komnaardekerk.nu 200 met noindex.
+
+**Blokkade (alleen Martijn kan dit)**
+Op 29-11-2026 geeft komnaardekerk.nu nog NXDOMAIN: het domein heeft geen nameservers in de .nu-zone, en de zone bestaat niet in het Cloudflare-account. Het Cloudflare-token van deze sessie mag geen zones aanmaken. Nodig:
+1. Cloudflare-dashboard → account met de andere zones → *Add a domain* → `komnaardekerk.nu` → **Free**-plan. Geen records importeren of wijzigen.
+2. Theory7 → domein komnaardekerk.nu → nameservers vervangen door de twee die Cloudflare toont (bij de andere zones zijn dat `kayden.ns.cloudflare.com` en `sloan.ns.cloudflare.com`; neem over wat Cloudflare voor dit domein noemt).
+3. Alleen als de automatische uitrol het nieuwe domein moet kunnen koppelen: geef het GitHub-secret `CLOUDFLARE_API_TOKEN` (omgeving `kerkoverzicht-preview`) voor de zone komnaardekerk.nu dezelfde rechten als het nu heeft voor martijndenbesten.com. Een volgende Claude-sessie kan de koppeling ook zelf doen.
+
+**Daarna (volgende actor: Claude, zonder nieuwe toestemming)**
+1. Wachten tot de zone *active* is (meestal minuten tot enkele uren na de nameserverwijziging).
+2. Uitrol 1: koppelt komnaardekerk.nu en www (DNS + certificaat). Uitrol 2: zet de 301 van het oude adres aan.
+3. Acceptatietest op https://komnaardekerk.nu: certificaat, `TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs` (mobiel + desktop, alle kerkpagina’s, kaart, filters, zondagochtend, consolefouten, 404), omleidingen www en oud adres, noindex, en één run van de kerkagenda-workflow.
+
+**Open vragen:** V-002, V-020, V-021; NBG-toestemming vóór de lancering (V-003).
 
 ## Het Onze Vader op de homepage (2026-11-29)
 

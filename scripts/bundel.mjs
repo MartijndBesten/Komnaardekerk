@@ -44,11 +44,13 @@ try {
   schoon = execFileSync('git', ['status', '--porcelain', '--', '.'], { cwd: ROOT }).toString().trim() === '';
 } catch {}
 const versie = { commit, schoon, gebouwd: new Date().toISOString() };
+const site = JSON.parse(await readFile(path.join(ROOT, 'content', 'site.json'), 'utf8'));
+const omleiden = { hoofd: site.hoofddomein, altijd: site.omleiden?.altijd || [], naActivering: site.omleiden?.naActivering || [] };
 
 await mkdir(UIT, { recursive: true });
 await writeFile(
   path.join(UIT, 'bestanden.mjs'),
-  `export const BESTANDEN = ${JSON.stringify(bestanden)};\nexport const HEADERS = ${JSON.stringify(headers)};\nexport const VERSIE = ${JSON.stringify(versie)};\n`
+  `export const BESTANDEN = ${JSON.stringify(bestanden)};\nexport const HEADERS = ${JSON.stringify(headers)};\nexport const VERSIE = ${JSON.stringify(versie)};\nexport const OMLEIDEN = ${JSON.stringify(omleiden)};\n`
 );
 
 execFileSync(

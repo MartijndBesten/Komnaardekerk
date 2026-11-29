@@ -42,7 +42,7 @@ test('mailheaders zijn niet te injecteren en bericht wordt begrensd', () => {
   assert.equal(r.ok, true);
   assert.ok(!/[\r\n]/.test(r.gegevens.voornaam));
   assert.equal(r.gegevens.bericht.length, 600);
-  const raw = bouwMail({ gegevens: r.gegevens, van: 'formulier@komnaardekerk.nl', aan: 'coordinator@test.invalid', id: 'x' });
+  const raw = bouwMail({ gegevens: r.gegevens, van: 'formulier@komnaardekerk.nu', aan: 'coordinator@test.invalid', id: 'x' });
   const kop = raw.split('\r\n\r\n')[0];
   assert.ok(!/^Bcc:/im.test(kop), 'geen extra header');
   assert.match(kop, /^Subject: =\?UTF-8\?B\?/m);
@@ -53,16 +53,16 @@ test('mailheaders zijn niet te injecteren en bericht wordt begrensd', () => {
 });
 
 function verzoek(body, headers = {}) {
-  return new Request('https://komnaardekerk.nl/api/contact', {
+  return new Request('https://komnaardekerk.nu/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', Origin: 'https://komnaardekerk.nl', ...headers },
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', Origin: 'https://komnaardekerk.nu', ...headers },
     body: new URLSearchParams(body)
   });
 }
 const maakMail = (van, aan, raw) => ({ van, aan, raw });
 function env(extra = {}) {
   const verzonden = [];
-  return { verzonden, CONTACT_AAN: 'ja', MAIL_VAN: 'formulier@komnaardekerk.nl', MAIL_AAN: 'coordinator@test.invalid', MAIL: { send: async (m) => verzonden.push(m) }, ...extra };
+  return { verzonden, CONTACT_AAN: 'ja', MAIL_VAN: 'formulier@komnaardekerk.nu', MAIL_AAN: 'coordinator@test.invalid', MAIL: { send: async (m) => verzonden.push(m) }, ...extra };
 }
 
 test('worker: fail-closed als het formulier niet aan staat', async () => {
@@ -91,9 +91,9 @@ test('worker: bot krijgt "ok" maar er gaat niets weg', async () => {
 test('worker: vreemde origin, verkeerd type, GET en ongeldige invoer', async () => {
   const e = env();
   assert.equal((await verwerk(verzoek(GOED, { Origin: 'https://kwaad.invalid' }), e, { maakMail, nu: NU })).status, 403);
-  const json = new Request('https://komnaardekerk.nl/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' });
+  const json = new Request('https://komnaardekerk.nu/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' });
   assert.equal((await verwerk(json, e, { maakMail, nu: NU })).status, 400);
-  assert.equal((await verwerk(new Request('https://komnaardekerk.nl/api/contact'), e, { maakMail, nu: NU })).status, 405);
+  assert.equal((await verwerk(new Request('https://komnaardekerk.nu/api/contact'), e, { maakMail, nu: NU })).status, 405);
   const r = await verwerk(verzoek({ ...GOED, voornaam: '' }), e, { maakMail, nu: NU });
   assert.equal(r.status, 422);
   assert.equal(e.verzonden.length, 0);

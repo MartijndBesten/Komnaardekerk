@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Bouwt komnaardekerk.nl: content/ + src/ → dist/. Geen npm-pakketten nodig.
+// Bouwt komnaardekerk.nu: content/ + src/ → dist/. Geen npm-pakketten nodig.
 //
 //   node scripts/build.mjs              bouwen + controles
 //   node scripts/build.mjs --check      bouwen in het geheugen en vergelijken met dist/ (CI/poort)
@@ -308,7 +308,7 @@ async function bouw() {
   const htmlRegels = htmlPaden.map((p) => `${p}\n  Cache-Control: no-cache, no-transform\n`).join('\n');
   bestanden['_headers'] = Buffer.from(
     sjabloon
-      .replace('{{CONCEPT_NOINDEX}}', concept ? '/*\n  X-Robots-Tag: noindex\n' : '')
+      .replace('{{CONCEPT_NOINDEX}}', concept || content.site.indexeren !== true ? '/*\n  X-Robots-Tag: noindex\n' : '')
       .replace('{{HTML_NO_TRANSFORM}}', htmlRegels)
       .trimEnd() + '\n'
   );

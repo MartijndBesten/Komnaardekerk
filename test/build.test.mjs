@@ -71,6 +71,7 @@ test('productieversie toont alleen deelnemende kerken met toestemming, zonder on
     const sitePad = path.join(dir, 'content/site.json');
     const site = JSON.parse(readFileSync(sitePad, 'utf8'));
     site.modus = 'productie';
+    site.indexeren = true;
     writeFileSync(sitePad, JSON.stringify(site));
     const kPad = path.join(dir, 'content/kerken.json');
     const k = JSON.parse(readFileSync(kPad, 'utf8'));
@@ -89,6 +90,20 @@ test('productieversie toont alleen deelnemende kerken met toestemming, zonder on
     assert.ok(!existsSync(path.join(dir, 'dist/ontwerp/index.html')), 'ontwerppagina in productie');
     const headers = readFileSync(path.join(dir, 'dist/_headers'), 'utf8');
     assert.ok(!/^\/\*\n  X-Robots-Tag: noindex/m.test(headers), 'productie staat volledig op noindex');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('indexeren uit (standaard): elke pagina krijgt noindex, ook op komnaardekerk.nu', () => {
+  const dir = kopie();
+  try {
+    const r = bouw(dir);
+    assert.equal(r.status, 0, r.stderr);
+    const headers = readFileSync(path.join(dir, 'dist/_headers'), 'utf8');
+    assert.ok(/^\/\*\n  X-Robots-Tag: noindex/m.test(headers), 'geen algemene noindex-regel');
+    assert.ok(readFileSync(path.join(dir, 'dist/index.html'), 'utf8').includes('<meta name="robots" content="noindex">'), 'geen robots-meta');
+    assert.ok(!readFileSync(path.join(dir, 'dist/index.html'), 'utf8').includes('martijndenbesten'), 'oud domein in de HTML');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
