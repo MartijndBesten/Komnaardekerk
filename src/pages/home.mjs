@@ -176,12 +176,12 @@ export function inhoud(ctx) {
       <h1 class="held-kop onthul" id="held-kop">Kom naar de kerk. <em>Er is plek voor jou.</em></h1>
       <p class="lead held-lead onthul">Een uitnodiging van christenen uit Houten en omgeving. Bekijk waar en wanneer je naar een kerkdienst kunt. Kom zoals je bent.</p>
       <p class="knoppen onthul">
-        <a class="knop knop--licht" href="#kerken">Vind een kerk</a>
-        <a class="knop knop--omlijnd" href="#gevoel">Wat houdt je bezig?</a>
+        <a class="knop knop--vol" href="#kerken">Vind een kerk</a>
+        <a class="knop" href="#gevoel">Wat houdt je bezig?</a>
       </p>
     </div>
     <div class="held-merk" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" class="held-merk-svg" focusable="false">${raw(beeldmerkInhoud({ donker: true, sterkte: 1.15 }))}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" class="held-merk-svg" focusable="false">${raw(beeldmerkInhoud({ donker: false, sterkte: 1.2 }))}</svg>
     </div>
   </div>
 </section>

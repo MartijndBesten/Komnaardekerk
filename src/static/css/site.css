@@ -26,15 +26,18 @@
 }
 
 :root {
-  --papier: #fbf7f0;
-  --papier-licht: #fffdf8;
-  --zand: #f4ebdf;
-  --zand-diep: #eadcc9;
+  /* frisser palet (27-11-2026): lichter, helderder, met een vleugje hemel; logokleuren blijven herkenbaar */
+  --papier: #fffcf6;
+  --papier-licht: #ffffff;
+  --zand: #fff4e3;
+  --zand-diep: #fde6c6;
+  --hemel: #eaf6fc;
+  --hemel-diep: #cfeaf7;
   --inkt: #2a1b1e;
-  --inkt-2: #5a4a4d;
-  --mos: #7a2e3b;        /* wijnrood: God; was 'mos' */
-  --klei: #c9733f;       /* terracotta: de mens */
-  --klei-donker: #a64f2e;
+  --inkt-2: #54454a;
+  --mos: #b0304a;        /* helder wijnrood: God; was 'mos' */
+  --klei: #e8793a;       /* zonnig terracotta: de mens (decoratief) */
+  --klei-donker: #b14f22; /* terracotta voor tekst */
   --licht: #f0c24e;      /* goud: alleen in het licht */
   --licht-zacht: #ffe9a8;
   --licht-heel-zacht: #fdf1d6;
@@ -174,7 +177,7 @@ a:hover {
 .held-kop em,
 .slot-kop em {
   font-style: italic;
-  color: var(--klei);
+  color: var(--klei-donker);
 }
 
 .bovenregel {
@@ -228,9 +231,10 @@ a:hover {
   color: var(--papier);
 }
 .knop--vol:hover {
-  background: var(--inkt);
-  border-color: var(--inkt);
-  color: var(--papier);
+  background: #8e2438;
+  border-color: #8e2438;
+  color: #fff;
+  transform: translateY(-1px);
 }
 .knop--licht {
   background: var(--papier);
@@ -509,12 +513,14 @@ main:focus {
   }
 }
 
-/* ---------- held (homepage): warm donker, het stralende merk, wisselende woorden ---------- */
+/* ---------- held (homepage): licht en zonnig, het stralende merk, wisselende woorden ---------- */
 .held {
   position: relative;
   overflow: hidden;
-  background: var(--nacht);
-  color: var(--papier);
+  background:
+    radial-gradient(70% 80% at 82% 38%, #fff0c2 0%, rgba(255, 240, 194, 0) 62%),
+    linear-gradient(180deg, #fffaf0 0%, #fff4e3 55%, var(--hemel) 100%);
+  color: var(--inkt);
 }
 .held-binnen {
   max-width: var(--breedte);
@@ -525,7 +531,7 @@ main:focus {
   align-items: center;
 }
 .held-boven {
-  color: var(--licht-zacht);
+  color: var(--klei-donker);
 }
 .held-tekst {
   container-type: inline-size;
@@ -547,12 +553,12 @@ main:focus {
 .wissel {
   display: inline-block;
   text-decoration: none;
-  color: var(--papier);
+  color: var(--mos);
   transition: opacity 0.7s var(--zacht), transform 0.7s var(--zacht);
 }
 .wissel:hover,
 .wissel:focus-visible {
-  color: var(--licht-zacht);
+  color: var(--klei-donker);
 }
 .wissel.weg {
   opacity: 0;
@@ -564,8 +570,8 @@ main:focus {
   margin-top: 0.1rem;
 }
 .held .tekstknop {
-  color: var(--papier);
-  text-decoration-color: var(--licht-zacht);
+  color: var(--inkt);
+  text-decoration-color: var(--klei);
 }
 .held-kop {
   font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
@@ -574,10 +580,10 @@ main:focus {
 }
 .held-kop em {
   display: block;
-  color: var(--licht-zacht);
+  color: var(--klei-donker);
 }
 .held-lead {
-  color: var(--papier);
+  color: var(--inkt-2);
   max-width: 34ch;
 }
 .held .knoppen {
@@ -643,7 +649,7 @@ main:focus {
 /* ---------- in het kort ---------- */
 /* Mattheüs 11:28: vaste, rustige plek direct onder de opening */
 .uitnodiging {
-  background: var(--zand);
+  background: var(--hemel);
 }
 .uitnodiging-binnen {
   max-width: 54rem;
@@ -945,7 +951,7 @@ details[open] > summary .plusje {
   text-wrap: balance;
 }
 .niets-slot em {
-  color: var(--klei);
+  color: var(--klei-donker);
 }
 .niets-klein {
   margin-top: 1.75rem !important;

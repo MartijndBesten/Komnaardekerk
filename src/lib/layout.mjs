@@ -37,7 +37,7 @@ export function layout(ctx, pagina, inhoud) {
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(omschrijving)}">
 ${pagina.bestand === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
-<meta name="theme-color" content="#2A1B1E">
+<meta name="theme-color" content="#FFFAF0">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="${esc(site.naam)}">

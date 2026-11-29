@@ -528,7 +528,7 @@ await scenario('Komende zondag in je agenda: .ics-bestand met juiste dag en tijd
   eis(/BEGIN:VEVENT/.test(tekst) && /SUMMARY:Kerkdienst · Sionkerk/.test(tekst), 'ics-inhoud');
   const m = tekst.match(/DTSTART:(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
   eis(m && m[4] === '09' && m[5] === '30', 'tijd niet 09:30');
-  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]); // met tijd: op zondagochtend vóór 9.30 uur is vandaag goed
   eis(d.getDay() === 0, 'niet op een zondag');
   eis(d > new Date(), 'datum ligt in het verleden');
   eis(download.suggestedFilename().endsWith('.ics'), 'bestandsnaam');
