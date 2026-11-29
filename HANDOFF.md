@@ -4,6 +4,11 @@ status: homepage met kerkkaart direct na Mattheüs 11:28, pagina per kerk, inter
 next_actor: martijn
 updated: 2026-11-27 (Claude Code-cloudsessie, homepage en uitrol)
 
+## Het Onze Vader op de homepage (2026-11-29)
+
+- Vraag Martijn: het Onze Vader op de site, ‘als gebed om te bidden als je niet weet wat je moet bidden; Jezus heeft het ons geleerd’.
+- Eigen sectie `#onze-vader` op de homepage, na ‘Wie is Jezus?’ en vóór de zondagochtend: ‘Weet je niet wat je moet bidden?’ met de oecumenische tekst zoals voorgesteld door de Raad van Kerken (‘Onze Vader die in de hemel zijt…’), bron: Mattheüs 6:9-13. Gekozen omdat katholieke en protestantse kerken deze tekst kennen en hij niet onder het auteursrecht van een moderne vertaling valt (NBV/NBV21 wel). Tekst gecontroleerd tegen nl.wikipedia.org/wiki/Onzevader (29-11-2026).
+
 ## Frissere kleuren (2026-11-29)
 
 - Vraag Martijn: ‘helderdere, frissere kleuren, positiever’. Opening licht en zonnig (crème naar hemelsblauw, stralend merk in de lichte variant) in plaats van warm donker; helderder wijnrood (#b0304a) voor knoppen en het wisselende woord; terracotta voor tekst #b14f22; lichtere achtergronden; nieuwe tint `--hemel` achter Mattheüs 11:28. Logo-kleuren ongewijzigd. Voet blijft donker.

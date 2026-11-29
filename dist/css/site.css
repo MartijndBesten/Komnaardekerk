@@ -1748,6 +1748,41 @@ html:not(.js) .ochtend-punt {
   }
 }
 
+/* ---------- het Onze Vader ---------- */
+.gebed {
+  background: linear-gradient(180deg, var(--papier) 0%, var(--hemel) 100%);
+}
+.gebed-binnen {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--sectie) var(--goot);
+  text-align: center;
+}
+.gebed-binnen .lead {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+}
+.gebed-tekst {
+  margin: 2.25rem auto 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--papier-licht);
+  border-radius: var(--boog);
+  box-shadow: 0 0.8rem 2rem -1.4rem rgba(42, 27, 30, 0.35);
+}
+.gebed-tekst blockquote {
+  margin: 0;
+  font-family: var(--kop);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--inkt);
+}
+.gebed-tekst figcaption {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--inkt-2);
+}
+
 /* ---------- samen: tips, geen stappenplan ---------- */
 .tips-lijst {
   list-style: none;
