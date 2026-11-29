@@ -430,6 +430,11 @@ await scenario('Mattheüs 11:28: zichtbaar op de homepage, letterlijk citaat met
     }
     eis((await fig.locator('a').getAttribute('href')).startsWith('https://www.debijbel.nl/'), `${pad}: verwijzing naar debijbel.nl ontbreekt`);
   }
+  // het Onze Vader staat zichtbaar op de homepage
+  await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
+  const gebed = page.locator('#onze-vader');
+  eis((await gebed.locator('blockquote').textContent()).includes('Onze Vader die in de hemel zijt'), 'Onze Vader ontbreekt');
+  eis((await gebed.textContent()).includes('Jezus heeft het ons geleerd'), 'inleiding bij het Onze Vader ontbreekt');
   // op de homepage: een eigen plek direct onder de opening, niet in een uitklapper
   await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
   const blok = page.locator('section.uitnodiging');

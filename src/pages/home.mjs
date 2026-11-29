@@ -119,6 +119,23 @@ function zondagochtend() {
     </ol></div>`;
 }
 
+// Het Onze Vader: oecumenische tekst zoals voorgesteld door de Raad van Kerken in Nederland (Mattheüs 6:9-13).
+const ONZE_VADER = [
+  'Onze Vader die in de hemel zijt,',
+  'Uw naam worde geheiligd.',
+  'Uw koninkrijk kome.',
+  'Uw wil geschiede,',
+  'op aarde zoals in de hemel.',
+  'Geef ons heden ons dagelijks brood.',
+  'En vergeef ons onze schulden',
+  'zoals ook wij onze schuldenaars vergeven.',
+  'En leid ons niet in verzoeking,',
+  'maar verlos ons van de boze.',
+  'Want van U is het koninkrijk',
+  'en de kracht en de heerlijkheid',
+  'in eeuwigheid. Amen.'
+];
+
 const NIETS = [
   'Ook als je nog nooit in een kerk bent geweest.',
   'Ook als je vragen hebt over het geloof.',
@@ -248,6 +265,18 @@ export function inhoud(ctx) {
       <p>Christenen geloven dat Hij leeft, en dat je bij Hem mag komen. Dat noemen ze genade: je hoeft het niet te verdienen. De kerk is de plek waar mensen Hem samen leren kennen. Er is plek voor wie erbij wil komen.</p>
       <p class="knoppen"><a class="knop knop--vol" href="/ontdek-het-geloof/">Lees wie Jezus is</a> <a class="pijllink" href="/waarom-naar-de-kerk/">Waarom naar de kerk?</a></p>
     </div>
+  </div>
+</section>
+
+<section class="gebed" id="onze-vader" aria-labelledby="gebed-kop">
+  <div class="gebed-binnen">
+    <p class="bovenregel">Bidden</p>
+    <h2 class="kop-2" id="gebed-kop">Weet je niet wat je moet bidden?</h2>
+    <p class="lead">Jezus heeft het ons geleerd. Christenen over de hele wereld bidden dit gebed al tweeduizend jaar. Je mag het gewoon meebidden, hardop of in stilte.</p>
+    <figure class="gebed-tekst">
+      <blockquote><p>${ONZE_VADER.map((r, i) => html`${i ? raw('<br>') : ''}${r}`)}</p></blockquote>
+      <figcaption>Het Onze Vader · naar Mattheüs 6:9-13 · oecumenische tekst van de Raad van Kerken</figcaption>
+    </figure>
   </div>
 </section>
 
