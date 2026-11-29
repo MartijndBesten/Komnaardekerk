@@ -89,7 +89,7 @@
     ]
   },
   "het-kruispunt|https://www.ngkhetkruispunt.nl/actueel/agenda": {
-    "hash": "6f0f6f33ac2d8874a811",
+    "hash": "9be0f5277a7928ddc702",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
@@ -139,7 +139,7 @@
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/": {
-    "hash": "101ce762b45b725142ce",
+    "hash": "419a0ca919e12c3e6ea2",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
@@ -154,14 +154,14 @@
     "links": []
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/": {
-    "hash": "963495cea5ccfdccf033",
+    "hash": "72b438d7853e480f0779",
     "laatstGecontroleerd": "2026-11-29",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
     ]
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/agenda-voor-smartphone/": {
-    "hash": "a67492e88dad93797fac",
+    "hash": "40cb54f5374831a2bcd7",
     "laatstGecontroleerd": "2026-11-29",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
@@ -196,7 +196,7 @@
     ]
   },
   "de-lichtboog|https://www.proefhouten.nl/": {
-    "hash": "5efcdb21cf37f1241be4",
+    "hash": "27b1b74cdc50462bdf16",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
@@ -261,7 +261,7 @@
     "links": []
   },
   "sionkerk|https://www.hervormdhouten.nl/feed/": {
-    "hash": "3b969896c726feedcb2d",
+    "hash": "f41ae739bc23eae0c792",
     "laatstGecontroleerd": "2026-11-29",
     "links": [
       "https://www.hervormdhouten.nl/gebedsavonden/"
@@ -313,12 +313,12 @@
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/feed/": {
-    "hash": "c514a56118b94b80c3a7",
+    "hash": "79befa2d456179472d43",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/comments/feed/": {
-    "hash": "f19bae15686958981d49",
+    "hash": "8e01a1a68650d4edf568",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
@@ -354,7 +354,7 @@
   },
   "de-lichtboog|https://www.proefhouten.nl/feed/": {
     "hash": "18ea9746b8dea6de7c25",
-    "laatstGecontroleerd": "2026-11-27",
+    "laatstGecontroleerd": "2026-11-29",
     "links": []
   },
   "de-lichtboog|https://www.proefhouten.nl/comments/feed/": {
@@ -368,7 +368,7 @@
     "links": []
   },
   "maranatha-gemeente-houten|https://calendar.google.com/calendar/ical/q0un3r0lmagnqmkk96g29ucnos%40group.calendar.google.com/public/basic.ics": {
-    "hash": "8e3e16a6d9c061b0da6c",
+    "hash": "c6659edec65530fcbfee",
     "laatstGecontroleerd": "2026-11-29",
     "links": []
   }
