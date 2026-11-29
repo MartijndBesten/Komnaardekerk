@@ -61,7 +61,7 @@ function regels76(s) {
 export function bouwMail({ gegevens, van, aan, kerkNaam = null, datum = new Date(), id = 'onbekend' }) {
   const onderwerp = `Kom naar de kerk: ${SOORTEN[gegevens.soort].toLowerCase()} (${gegevens.voornaam})`;
   const tekst = [
-    'Nieuw contactverzoek via komnaardekerk.nl',
+    'Nieuw contactverzoek via komnaardekerk.nu',
     '',
     `Wat:        ${SOORTEN[gegevens.soort]}`,
     `Voornaam:   ${gegevens.voornaam}`,
@@ -83,7 +83,7 @@ export function bouwMail({ gegevens, van, aan, kerkNaam = null, datum = new Date
     gegevens.email ? `Reply-To: <${gegevens.email}>` : null,
     `Subject: =?UTF-8?B?${b64(onderwerp)}?=`,
     `Date: ${datum.toUTCString().replace('GMT', '+0000')}`,
-    `Message-ID: <${id}@komnaardekerk.nl>`,
+    `Message-ID: <${id}@komnaardekerk.nu>`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64'

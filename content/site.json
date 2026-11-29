@@ -60,7 +60,18 @@
   ],
   "verwerkingsverantwoordelijke": null,
   "domeinNaam": "komnaardekerk.nu",
-  "preview": "https://komnaardekerk.martijndenbesten.com",
+  "indexeren": false,
+  "_indexeren": "Centrale schakelaar voor zoekmachines. false = overal 'X-Robots-Tag: noindex' en <meta name=robots content=noindex>, op elk domein. Pas op true na de gezamenlijke lancering met de kerken (besluit Martijn).",
+  "hoofddomein": "komnaardekerk.nu",
+  "omleiden": {
+    "_uitleg": "Deze hostnamen sturen met een permanente 301 door naar https://komnaardekerk.nu (zelfde pad). 'altijd': direct; 'naActivering': pas als komnaardekerk.nu bij de uitrol gekoppeld en actief is (binding HOOFDDOMEIN_ACTIEF=ja).",
+    "altijd": [
+      "www.komnaardekerk.nu"
+    ],
+    "naActivering": [
+      "komnaardekerk.martijndenbesten.com"
+    ]
+  },
   "regio": "Houten en de omliggende dorpen",
   "verwant": {
     "_uitleg": "Verwante sites van dezelfde maker (Denckh), los van Kom naar de kerk en zonder samenwerking of gegevensuitwisseling. Op verzoek van Martijn (15-11-2026) onderaan elke pagina, zodat de sites naar elkaar verwijzen. Omschrijvingen gebaseerd op de eigen sites (gelezen 15-11-2026).",

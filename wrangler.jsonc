@@ -15,7 +15,7 @@
   "vars": {
     // Pas op "ja" zetten als de opvolging door de kerken geregeld is.
     "CONTACT_AAN": "nee"
-    // "MAIL_VAN": "formulier@komnaardekerk.nl",   // adres op het eigen domein (Email Routing)
+    // "MAIL_VAN": "formulier@komnaardekerk.nu",   // adres op het eigen domein (Email Routing)
     // "MAIL_AAN": "<geverifieerd adres van de coördinator>"
   }
   // Mail via Cloudflare Email Routing (alleen naar een geverifieerd bestemmingsadres):

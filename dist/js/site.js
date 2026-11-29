@@ -1,4 +1,4 @@
-/* komnaardekerk.nl — kleine, losse verbeteringen. Alles werkt ook zonder dit script.
+/* komnaardekerk.nu — kleine, losse verbeteringen. Alles werkt ook zonder dit script.
    Geen cookies, geen opslag, geen externe verzoeken (behalve het formulier naar /api/contact). */
 (function () {
   'use strict';
@@ -374,15 +374,15 @@
     var regels = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//komnaardekerk.nl//NL',
+      'PRODID:-//komnaardekerk.nu//NL',
       'BEGIN:VEVENT',
-      'UID:' + f(d) + '-' + kerk.replace(/\W+/g, '') + '@komnaardekerk.nl',
+      'UID:' + f(d) + '-' + kerk.replace(/\W+/g, '') + '@komnaardekerk.nu',
       'DTSTAMP:' + f(nu),
       'DTSTART:' + f(d),
       'DTEND:' + f(eind),
       'SUMMARY:' + schoon('Kerkdienst · ' + kerk),
       'LOCATION:' + schoon(knopEl.getAttribute('data-adres')),
-      'DESCRIPTION:' + schoon('Je bent welkom, zoals je bent. Meer info: https://komnaardekerk.nl/kerken/'),
+      'DESCRIPTION:' + schoon('Je bent welkom, zoals je bent. Meer info: https://komnaardekerk.nu/kerken/'),
       'END:VEVENT',
       'END:VCALENDAR'
     ];

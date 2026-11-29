@@ -118,7 +118,7 @@ Nog niet verwerkt.
 
 ### V-005 — Hosting en publicatie
 
-status: open
+status: verwerkt
 gesteld_door: claude
 datum: 2026-11-08
 
@@ -138,9 +138,11 @@ Er is niets gepubliceerd (geen opdracht). Uitrol vanuit een cloudsessie kan stat
 
 Deels (2026-11-08): Martijn: "Koppel de website aan martijndenbesten.com". Uitgevoerd als preview op het subdomein komnaardekerk.martijndenbesten.com (de hoofdsite op martijndenbesten.com is ongemoeid gelaten). Open blijft: definitieve hosting/domein komnaardekerk.nl, DNS en mail.
 
+**Antwoord 2026-11-29:** Martijn heeft **komnaardekerk.nu** geregistreerd bij Theory7: ‘Dit wordt het definitieve, officiële domein van het project.’ Hosting blijft de bestaande Cloudflare Worker, zonder extra kosten. www en het oude subdomein sturen met 301 door. Voorlopig noindex tot de gezamenlijke lancering. komnaardekerk.nl is niet meer nodig.
+
 **Verwerkt in**
 
-`README.md` (Preview), `HANDOFF.md`. Status blijft `open` voor het deel komnaardekerk.nl.
+`README.md` (Uitrollen), `PROJECT.md` (Officieel domein), `CLAUDE.md`, `docs/LANCERING.md`, `docs/MONITORING.md`, `content/site.json`, `HANDOFF.md` (29-11-2026).
 
 ### V-006 — Gezamenlijke geloofsbasis en eventuele makersvermelding
 

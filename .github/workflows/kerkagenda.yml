@@ -90,12 +90,13 @@ jobs:
           npm run check
           if test "$(jq -r .modus content/site.json)" = productie; then npm run poort; fi
           node scripts/bundel.mjs
-      - name: Publiceer op de bestaande preview en controleer de versie
+      - name: Publiceer op komnaardekerk.nu (en het oude adres) en controleer de versie
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          node scripts/uitrol-preview.mjs komnaardekerk.martijndenbesten.com
-          url=https://komnaardekerk.martijndenbesten.com
+          node scripts/uitrol-preview.mjs komnaardekerk.nu www.komnaardekerk.nu komnaardekerk.martijndenbesten.com
+          url="$(cat .uitrol/controle-url)"
+          echo "controle op $url"
           verwacht="$(git rev-parse --short=8 HEAD)"
           for poging in {1..6}; do
             if curl -fsS "$url/versie.json" | jq -e --arg commit "$verwacht" '.commit == $commit'; then

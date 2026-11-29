@@ -1,6 +1,6 @@
 # Claude Code-instructies — Kom naar de kerk.
 
-Website van **Kom naar de kerk.**: een uitnodiging van christenen uit Houten, Schalkwijk en ’t Goy om Jezus en de kerk te leren kennen. Beoogd domein: komnaardekerk.nu. Preview: https://komnaardekerk.martijndenbesten.com.
+Website van **Kom naar de kerk.**: een uitnodiging van christenen uit Houten, Schalkwijk en ’t Goy om Jezus en de kerk te leren kennen. Officieel domein: **https://komnaardekerk.nu** (geregistreerd door Martijn bij Theory7, 29-11-2026). Het oude previewadres komnaardekerk.martijndenbesten.com en www.komnaardekerk.nu sturen met een 301 door. Zoekmachines: centrale schakelaar `indexeren` in `content/site.json` (nu `false` = noindex tot de gezamenlijke lancering).
 
 Tot 15 november 2026 stond dit project in de map `komnaardekerk/` van `MartijndBesten/martijn-ai-workbench`. De algemene werkafspraken van Martijn blijven gelden; die staan op `main` van die repository (`CLAUDE.md`, `werkwijze/`, `bibliotheek/BOUWSTENEN.md`).
 
@@ -21,7 +21,7 @@ Tot 15 november 2026 stond dit project in de map `komnaardekerk/` van `MartijndB
 - Bijbeltekst Mattheüs 11:28 staat vast op de homepage (NBV21, letterlijk, met copyrightvermelding en ‘lees verder op debijbel.nl’). Vóór de lancering: toestemming van het NBG.
 - Teksten in helder Nederlands, maximaal B2.
 - Denckh alleen als bescheiden makervermelding onderaan, met het officiële signatuurlogo (hash wordt in de build gecontroleerd). Nooit in het logo.
-- Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord van Martijn. De preview pas bijwerken als Martijn daarom vraagt.
+- Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord van Martijn. Uitrollen naar komnaardekerk.nu via de bestaande GitHub/Cloudflare-uitrol mag binnen een opdracht van Martijn (toestemming 27-11 en 29-11-2026). `indexeren` alleen op `true` na zijn besluit.
 
 ## Bouwen, testen en uitrollen
 
@@ -32,8 +32,8 @@ node scripts/build.mjs --check           # controles; dist/ moet actueel zijn
 node --test test/*.test.mjs              # unit
 node scripts/test-browser.mjs            # eindgebruikersscenario's in Chromium (mobiel en desktop, axe)
 node scripts/bundel.mjs                  # Worker-bundel in .uitrol/
-node scripts/uitrol-preview.mjs komnaardekerk.martijndenbesten.com   # alleen op verzoek van Martijn
-TEST_BASE_URL=https://komnaardekerk.martijndenbesten.com node scripts/test-browser.mjs   # livecontrole
+node scripts/uitrol-preview.mjs komnaardekerk.nu www.komnaardekerk.nu komnaardekerk.martijndenbesten.com   # binnen een opdracht van Martijn
+TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs   # livecontrole
 ```
 
 Test als eindgebruiker (zie de teststraat in de workbench): echte scenario’s, mobiel en desktop, en rapporteer eerlijk wat niet getest is. `dist/` staat in git; commit het na elke build.

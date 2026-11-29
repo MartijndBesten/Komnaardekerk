@@ -7,6 +7,13 @@ created: 2026-11-08
 updated: 2026-11-15 (verhuisd naar eigen repository)
 repository: MartijndBesten/komnaardekerk (eigen repository sinds 15-11-2026; daarvoor de map `komnaardekerk/` in MartijndBesten/martijn-ai-workbench, branch `claude/kom-naar-kerk-website-e9e7sq`)
 
+## Officieel domein (vast besluit, 29-11-2026)
+
+- **https://komnaardekerk.nu** is het definitieve, officiële domein (geregistreerd door Martijn bij Theory7). Canonical, sitemap, Open Graph, manifest en agenda-items gebruiken alleen dit domein.
+- `www.komnaardekerk.nu` en het oude previewadres `komnaardekerk.martijndenbesten.com` sturen met een permanente 301 door; het oude adres wordt nergens als officiële site genoemd.
+- Hosting blijft de bestaande Cloudflare Worker `komnaardekerk-preview` (Free-plan, geen extra kosten).
+- Zoekmachines: voorlopig noindex, tot de gezamenlijke lancering met de kerken is afgestemd. Aanzetten met één schakelaar: `indexeren` in `content/site.json`.
+
 ## Scope-gate (werkwijze/01 §0)
 
 status: bevestigd
@@ -19,7 +26,7 @@ bevestigd_door_martijn: 2026-11-08, volledige opdracht in de Claude Code-sessie 
 
 ## Opdracht v2 (2026-11-08)
 
-Van eerste concept naar een hoogwaardige, werkende site voor een missionair initiatief: beoogd domein **komnaardekerk.nu**, preview op **komnaardekerk.martijndenbesten.com**. Jezus Christus staat centraal. Onderzoek van de kerken en missionaire initiatieven, een gezamenlijke geloofsbasis (geïnspireerd op de Sionkerk, niet exclusief gereformeerd), drie logoconcepten met één uitgewerkte richting, fotografie, een opzet om kerken uit te nodigen en een lanceerlijst. Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord.
+Van eerste concept naar een hoogwaardige, werkende site voor een missionair initiatief: beoogd domein **komnaardekerk.nu**, preview op **komnaardekerk.martijndenbesten.com** (zie ‘Officieel domein’ hieronder). Jezus Christus staat centraal. Onderzoek van de kerken en missionaire initiatieven, een gezamenlijke geloofsbasis (geïnspireerd op de Sionkerk, niet exclusief gereformeerd), drie logoconcepten met één uitgewerkte richting, fotografie, een opzet om kerken uit te nodigen en een lanceerlijst. Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord.
 
 ## Doel
 
