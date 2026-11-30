@@ -187,9 +187,9 @@ export function inhoud(ctx) {
         <a class="knop" href="#gevoel">Wat houdt je bezig?</a>
       </p>
     </div>
-    <div class="held-merk" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" class="held-merk-svg" focusable="false">${raw(beeldmerkInhoud({ donker: false, sterkte: 1.2 }))}</svg>
-    </div>
+    <a class="held-merk" href="/over-ons/#logo-betekenis" aria-label="De betekenis van ons logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" class="held-merk-svg" aria-hidden="true" focusable="false">${raw(beeldmerkInhoud({ donker: false, sterkte: 1.2 }))}</svg>
+    </a>
   </div>
 </section>
 

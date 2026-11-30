@@ -1,6 +1,6 @@
 # Teksten van komnaardekerk.nu — na de redactie (30-11-2026)
 
-Opgehaald op 30-11-2026, 09:09:58. Weergave zonder animaties: alle wisselende woorden, uitklappers en keuzes staan open. Menu en voettekst staan één keer onderaan.
+Opgehaald op 30-11-2026, 09:25:20. Weergave zonder animaties: alle wisselende woorden, uitklappers en keuzes staan open. Menu en voettekst staan één keer onderaan.
 
 ---
 
@@ -1193,6 +1193,8 @@ Deze website gaat uit van wat christenen van alle tradities door de eeuwen heen 
 - Christenen verwachten dat Jezus terugkomt, en geloven in de opstanding van de doden en het eeuwige leven.
 
 Er zijn ook echte verschillen tussen kerken, bijvoorbeeld over de sacramenten (zoals de doop, het avondmaal en de eucharistie), over de kerk en over de vorm van de diensten. Die verschillen poetsen we niet weg. Elke kerk vertelt op haar eigen website wat zij gelooft.
+
+Laat het opnieuw zien
 
 ### De betekenis van ons logo
 

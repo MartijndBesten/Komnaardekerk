@@ -513,12 +513,24 @@ await scenario('Redactie: zegen in de zondagochtend, geen formulierbeloftes, par
   eis(r.status() === 404, `bedankpagina bestaat terwijl er geen formulier is (${r.status()})`);
   await page.goto(BASIS + '/samen-naar-de-kerk/niet-gelukt/', { waitUntil: 'domcontentloaded' });
   eis(/geen contactformulier/i.test(await page.locator('main').textContent()), 'foutpagina noemt een formulier dat er niet is');
+  // het logo op de homepage leidt naar de uitleg
+  await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'De betekenis van ons logo' }).click();
+  await page.waitForURL(/\/over-ons\/#logo-betekenis$/);
   await page.goto(BASIS + '/over-ons/', { waitUntil: 'domcontentloaded' });
   eis(/betekent niet dat een kerk dit initiatief ondersteunt/.test(await page.locator('main').textContent()), 'over ons: onderscheid vermelding/steun ontbreekt');
   const logo = page.locator('#logo-betekenis');
   eis((await logo.getByRole('heading', { name: 'De betekenis van ons logo' }).count()) === 1, 'over ons: kop logo-uitleg ontbreekt');
-  eis(await logo.locator('img[src="/merk/logo/beeldmerk.svg"]').isVisible(), 'over ons: logo niet zichtbaar bij de uitleg');
-  eis(await logo.locator('img').evaluate((i) => i.complete && i.naturalWidth > 0), 'over ons: logo laadt niet');
+  const merk = logo.locator('svg[data-logo-animatie]');
+  eis(await merk.isVisible(), 'over ons: logo niet zichtbaar bij de uitleg');
+  eis((await merk.getAttribute('aria-label')).includes('wijnrode arm van boven'), 'over ons: logo zonder beschrijving');
+  eis(/God/.test(await merk.locator('.lb-label-god').textContent()) && /mens/.test(await merk.locator('.lb-label-mens').textContent()), 'over ons: God en de mens niet benoemd');
+  await merk.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(9000);
+  for (const deel of ['.lb-god', '.lb-mens', '.lb-licht', '.lb-kern']) {
+    eis((await merk.locator(deel).evaluate((e) => getComputedStyle(e).opacity)) === '1', `over ons: na de animatie is ${deel} niet zichtbaar`);
+  }
+  eis(await page.locator('[data-logo-opnieuw]').isVisible(), 'over ons: knop opnieuw afspelen ontbreekt');
   for (const zin of JSON.parse(await readFile(path.join(ROOT, 'content', 'logo.json'), 'utf8')).alineas) {
     eis((await logo.textContent()).replace(/\s+/g, ' ').includes(zin), `over ons: logo-uitleg wijkt af: ${zin.slice(0, 40)}`);
   }
@@ -619,6 +631,11 @@ await scenario('Minder beweging: woorden wisselen niet, merk en inhoud direct zi
   eis(await page.locator('.held-merk-svg').isVisible(), 'merk niet zichtbaar');
   const o = await page.locator('.uitnodiging-binnen').first().evaluate((el) => getComputedStyle(el).opacity);
   eis(o === '1', `inhoud niet direct zichtbaar (opacity ${o})`);
+  await page.goto(BASIS + '/over-ons/', { waitUntil: 'networkidle' });
+  await page.locator('[data-logo-animatie]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  eis((await page.locator('[data-logo-animatie] .lb-licht').evaluate((e) => getComputedStyle(e).opacity)) === '1', 'logo: licht niet direct zichtbaar bij minder beweging');
+  eis(!(await page.locator('[data-logo-animatie]').evaluate((e) => e.classList.contains('wacht'))), 'logo: beginstand bij minder beweging');
   await ctx.close();
 });
 

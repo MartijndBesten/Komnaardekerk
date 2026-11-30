@@ -533,4 +533,25 @@
         });
     });
   }
+  /* ---------- logo op Over ons: God van boven, de mens van onder, dan het licht ---------- */
+  var logoAnim = document.querySelector('[data-logo-animatie]');
+  if (logoAnim && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var opnieuw = document.querySelector('[data-logo-opnieuw]');
+    var speel = function () {
+      logoAnim.classList.remove('speel');
+      void logoAnim.getBoundingClientRect();
+      logoAnim.classList.remove('wacht');
+      logoAnim.classList.add('speel');
+    };
+    logoAnim.classList.add('wacht');
+    var logoIo = new IntersectionObserver(function (items) {
+      if (items.some(function (it) { return it.isIntersecting; })) {
+        speel();
+        logoIo.disconnect();
+        if (opnieuw) opnieuw.hidden = false;
+      }
+    }, { threshold: 0.6 });
+    logoIo.observe(logoAnim);
+    if (opnieuw) opnieuw.addEventListener('click', speel);
+  }
 })();

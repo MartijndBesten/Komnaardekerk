@@ -590,8 +590,19 @@ main:focus {
   margin-top: 1.6rem;
 }
 .held-merk {
+  display: block;
   justify-self: center;
   width: min(22rem, 78vw);
+  border-radius: 50%;
+  transition: filter 0.6s var(--zacht);
+}
+/* het logo op de homepage leidt naar de uitleg op Over ons (wens Martijn 30-11-2026) */
+.held-merk:hover {
+  filter: brightness(1.06) drop-shadow(0 0 1.5rem rgba(240, 194, 78, 0.35));
+}
+.held-merk:focus-visible {
+  outline: 3px solid var(--mos);
+  outline-offset: 0.5rem;
 }
 .held-merk-svg {
   width: 100%;
@@ -3870,9 +3881,48 @@ a.kerkenkaart-punt:focus-visible {
   margin: 0;
   justify-self: center;
 }
-.logo-betekenis-beeld img {
-  width: clamp(8rem, 30vw, 14rem);
+.logo-betekenis-beeld {
+  text-align: center;
+}
+.logo-anim {
+  display: block;
+  width: clamp(10rem, 40vw, 16rem);
   height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.logo-anim .lb-label {
+  font-family: var(--kop);
+  font-size: 10px;
+  font-style: italic;
+  fill: var(--inkt-2);
+}
+.logo-anim .lb-label-god { fill: #7a2e3b; }
+.logo-anim .lb-label-mens { fill: #a9582a; }
+.logo-anim :is(.lb-licht, .lb-kern) { transform-box: view-box; transform-origin: 60px 60px; }
+.logo-opnieuw {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+/* beginstand (alleen met JavaScript en zonder 'minder beweging'; site.js zet .wacht) */
+.logo-anim.wacht :is(.lb-god, .lb-mens, .lb-licht, .lb-kern, .lb-label) { opacity: 0; }
+/* God reikt van boven, de mens van onder; ze komen tot vlak bij elkaar */
+.logo-anim.speel .lb-god { animation: lb-god 3s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.logo-anim.speel .lb-mens { animation: lb-mens 3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s both; }
+.logo-anim.speel .lb-label-god { animation: lb-verschijn 1.6s ease 0.5s both; }
+.logo-anim.speel .lb-label-mens { animation: lb-verschijn 1.6s ease 1.1s both; }
+/* in de kier gaat het licht rustig open */
+.logo-anim.speel .lb-kern { animation: lb-kern 2.2s ease-out 3.4s both; }
+.logo-anim.speel .lb-licht { animation: lb-licht 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.8s both; }
+.logo-anim.speel .lb-gloed { animation: lb-adem 6s ease-in-out 8.5s infinite alternate; }
+@keyframes lb-god { from { opacity: 0; transform: translate(14px, -30px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes lb-mens { from { opacity: 0; transform: translate(-14px, 30px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes lb-verschijn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-kern { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes lb-licht { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes lb-adem { from { opacity: 1; } to { opacity: 0.78; } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-anim * { animation: none !important; }
 }
 .logo-betekenis-tekst {
   max-width: 40rem;

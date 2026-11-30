@@ -177,8 +177,9 @@ function attrs(tag) {
 export const VERPLICHT = [
   ['index.html', 'class="uitnodiging"', 'Mattheüs 11:28 op de homepage (besluit 14-11-2026)'],
   ['index.html', 'id="onze-vader"', 'het Onze Vader op de homepage (besluit 29-11-2026)'],
+  ['index.html', 'href="/over-ons/#logo-betekenis"', 'het logo op de homepage linkt naar de uitleg (wens 30-11-2026)'],
   ['over-ons/index.html', 'id="logo-betekenis"', 'de betekenis van het logo op Over ons (besluit 30-11-2026, content/logo.json)'],
-  ['over-ons/index.html', 'src="/merk/logo/beeldmerk.svg"', 'het logo bij de uitleg op Over ons'],
+  ['over-ons/index.html', 'data-logo-animatie', 'het logo bij de uitleg op Over ons'],
   ['over-ons/index.html', 'In de kier breekt hemels licht door.', 'de oorspronkelijke logo-uitleg (letterlijk)'],
   ['over-ons/index.html', 'De ontmoeting zelf is het beeld.', 'de oorspronkelijke logo-uitleg (letterlijk)']
 ];

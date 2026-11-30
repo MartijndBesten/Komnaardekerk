@@ -1,5 +1,6 @@
 import { html, raw, esc } from '../lib/html.mjs';
 import { paginaKop } from '../lib/onderdelen.mjs';
+import { beeldmerkGeanimeerd } from '../lib/logo.mjs';
 
 export const pagina = {
   pad: '/over-ons/',
@@ -23,7 +24,7 @@ function logoBetekenis(logo) {
   const [eerste, ...rest] = logo.alineas;
   return html`<section class="logo-betekenis" id="logo-betekenis" aria-labelledby="logo-kop">
   <div class="logo-betekenis-binnen">
-    <figure class="logo-betekenis-beeld"><img src="${logo.beeld.src}" alt="${logo.beeld.alt}" width="${logo.beeld.breedte * 2}" height="${logo.beeld.hoogte * 2}" loading="lazy" decoding="async"></figure>
+    <figure class="logo-betekenis-beeld">${raw(beeldmerkGeanimeerd({ titel: logo.beeld.alt }))}<figcaption><button type="button" class="tekstknop logo-opnieuw" data-logo-opnieuw hidden>Laat het opnieuw zien</button></figcaption></figure>
     <div class="logo-betekenis-tekst">
       <h2 class="kop-2" id="logo-kop">${logo.kop}</h2>
       <p class="bovenregel">${logo.naam}</p>

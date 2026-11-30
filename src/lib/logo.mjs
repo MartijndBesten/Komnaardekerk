@@ -80,6 +80,28 @@ export function beeldmerkInhoud({ donker = true, sterkte = 1, kerst = false } = 
     .map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${K.wit}" opacity=".9" d="M0 -3.2C.4 -1 1 -.4 3.2 0C1 .4 .4 1 0 3.2C-.4 1 -1 .4 -3.2 0C-1 -.4 -.4 -1 0 -3.2Z"/>`).join('');
   return `${defs}${gloed}${bundels}${krans}${hoofd}${armen({ god, mens })}${kern}${sterretjes}`;
 }
+
+// ---------- geanimeerd beeldmerk (Over ons, 30-11-2026) ----------
+// Zelfde beeld als beeldmerkInhoud, maar in groepen, zodat CSS het kan laten ontstaan: God reikt van boven,
+// de mens van onder, ze komen tot vlak bij elkaar en in de kier gaat het licht rustig open. Geen nieuwe symboliek.
+// Zonder JavaScript of bij 'minder beweging' staat het eindbeeld er meteen (de beginstand zet site.js).
+export function beeldmerkGeanimeerd({ titel = '' } = {}) {
+  const inhoud = beeldmerkInhoud({ donker: false });
+  const knip = (re) => { const m = inhoud.match(re); return m ? m[0] : ''; };
+  const defs = knip(/^<defs>[\s\S]*?<\/defs>/);
+  const rest = inhoud.slice(defs.length);
+  const armIdx = rest.indexOf(`<path d="M`, rest.lastIndexOf(`opacity=".9"/>`));
+  const licht = rest.slice(0, armIdx);
+  const gloedEind = licht.indexOf('/>') + 2;
+  const armenEnKern = rest.slice(armIdx);
+  const paden = armenEnKern.match(/<path [^>]*\/>/g);
+  const kern = armenEnKern.slice(armenEnKern.indexOf(paden[1]) + paden[1].length);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -26 148 172" class="logo-anim" data-logo-animatie role="img" aria-label="${titel}">${defs}`
+    + `<g class="lb-licht"><g class="lb-gloed">${licht.slice(0, gloedEind)}</g>${licht.slice(gloedEind)}</g>`
+    + `<g class="lb-mens">${paden[0]}</g><g class="lb-god">${paden[1]}</g><g class="lb-kern">${kern}</g>`
+    + `<text class="lb-label lb-label-god" x="120" y="-12" text-anchor="end">God</text>`
+    + `<text class="lb-label lb-label-mens" x="0" y="140" text-anchor="start">de mens</text></svg>`;
+}
 export const VIEWBOX = '-8 -20 136 156';
 const omhulsel = (vb, inhoud, { klasse = '', titel = 'Kom naar de kerk.' } = {}) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${klasse ? ` class="${klasse}"` : ''} ${titel ? `role="img" aria-label="${titel}"` : 'aria-hidden="true" focusable="false"'}>${inhoud}</svg>`;
