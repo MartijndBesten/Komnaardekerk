@@ -1,8 +1,23 @@
 # HANDOFF
 
-status: redactie, logo-uitleg en logo-animatie live op https://komnaardekerk.nu (PR #11, 30-11-2026); noindex blijft; wacht op V-022 t/m V-024
+status: tweede verbeterslag ‘rust en ruimte’ (korter, rustiger op mobiel, Over ons compact); zie hieronder voor uitrol en controle
 next_actor: martijn
-updated: 2026-11-30 (Claude Code-cloudsessie, redactie en logo-uitleg)
+updated: 2026-11-30 (Claude Code-cloudsessie, tweede verbeterslag)
+
+## Tweede verbeterslag: rust en ruimte (2026-11-30)
+
+**Opdracht Martijn:** veel kritischer inkorten (richting 40–50% op tekstpagina’s), meer visuele rust op mobiel (32–48 px tussen secties, 16–18 px tekst, regelhoogte 1,5–1,65, compactere tussenkoppen, regellengte 60–70 tekens, witruimte in plaats van lijnen), Over ons compact, hele site controleren; geloofsinhoud, logo-uitleg en -animatie, Mattheüs 11:28, Onze Vader, interactie, kaart, filters, activiteiten, hulpverwijzingen en noindex behouden.
+
+**Gedaan**
+- Teksten (zichtbare woorden, mobiel): Voor het eerst −58%, Waarom −61%, Over ons −43%, Privacy −37%, Ontdek −32%, Samen −26%, homepage −6% (na −30% in de eerste ronde). Kerken, kerkpagina’s en activiteiten zijn vooral gegevens en niet ingekort. Overzicht per pagina, met wat is geschrapt en waarom: `docs/RUST-2026-11-30.md`.
+- Over ons: vijf onderdelen (waarom, wat christenen verbindt, de kerken, logo-uitleg met animatie, één korte neutrale toelichting op de herkomst van de informatie). Logo-uitleg letterlijk ongewijzigd.
+- CSS: één structurele laag ‘Ritme en rust’ onderaan `src/static/css/site.css` (tokens `--ritme` en `--maat`, compactere `.kop-2`/`.kop-3`, vaste kopafstanden, regellengte 34em, lijnen → witruimte, stapnummer op mobiel boven de kop, meta-tekst ≥ 14 px). Herstelt ook koppen die op Over ons tegen de vorige alinea plakten (specificiteitsfout).
+- Screenshots vóór/na op 375, 390, 430 en 1440 px van tien pagina’s, visueel beoordeeld (in de sessie; niet in git).
+- Tekstoverzicht: `docs/teksten/2026-11-30-na-rust.md`.
+
+**Tests (lokaal):** build `--check` groen; unit 28/28; browser 36/36.
+
+**Open:** V-022, V-023, V-024, V-002, V-003, V-020, V-021 (ongewijzigd).
 
 ## Redactie en logo-uitleg (2026-11-30)
 

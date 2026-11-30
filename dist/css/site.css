@@ -3930,3 +3930,102 @@ a.kerkenkaart-punt:focus-visible {
 .logo-betekenis-tekst .bovenregel {
   margin-top: 0.5rem;
 }
+
+/* =====================================================================
+   Ritme en rust (30-11-2026, tweede verbeterslag)
+   Eén structurele laag voor alle pagina's: vaste afstanden tussen secties en koppen, compactere
+   tussenkoppen, regellengte rond 65 tekens, en witruimte in plaats van scheidingslijnen.
+   ===================================================================== */
+:root {
+  --ritme: clamp(2.5rem, 6vw, 4rem);      /* tussen inhoudelijke blokken: 40 px mobiel, 64 px desktop */
+  --ritme-klein: clamp(1.75rem, 4vw, 2.5rem);
+  --maat: 34em;                           /* regellengte lopende tekst: ± 60-70 tekens */
+}
+body {
+  line-height: 1.62;
+}
+p + p {
+  margin-top: 1em;
+}
+
+/* tussenkoppen: compacter en duidelijk kleiner dan de hoofdtitel */
+.kop-2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem);
+  line-height: 1.15;
+}
+.kop-3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+}
+
+/* vaste afstand onder een kop en vóór een kop die op tekst volgt.
+   Specificiteit bewust boven '.kop-2 { margin: 0 }' en 'p { margin: 0 }', onder losse componentregels zoals .lead. */
+main :is(h2, h3) + :is(p, ul, ol, dl) {
+  margin-top: 0.7rem;
+}
+main :is(p, ul, ol, dl, blockquote, figure) + :is(h2, h3, .kop-2, .kop-3) {
+  margin-top: var(--ritme);
+}
+main p + :is(ul, ol),
+main :is(ul, ol) + p {
+  margin-top: 1em;
+}
+.tekstpagina-binnen :where(ul, ol) {
+  padding-left: 1.2rem;
+}
+.tekstpagina-binnen li + li {
+  margin-top: 0.45em;
+}
+
+/* regellengte: overal in de inhoud maximaal ± 65 tekens; gecentreerde blokken centreren hun regels */
+main :where(p, li, dd, blockquote) {
+  max-width: var(--maat);
+}
+:where(.uitnodiging-binnen, .gebed-binnen, .slot, .doorvragen) :where(p, blockquote) {
+  margin-inline: auto;
+}
+
+/* kleine tekst niet kleiner dan nodig: meta-informatie leesbaar op een telefoon */
+.kerk-rooster,
+.act-meta {
+  font-size: 1rem;
+}
+.kerk-controle {
+  font-size: 0.875rem;
+}
+
+/* witruimte in plaats van lijnen tussen blokken (de uitklapvragen houden hun lijn: die is functioneel) */
+.route-stap,
+.waarom-item,
+.verhaal-deel,
+.woord {
+  border-top: 0;
+}
+.route-stap {
+  padding: 0 0 var(--ritme-klein);
+}
+.waarom-item,
+.verhaal-deel {
+  padding: 0 0 var(--ritme);
+}
+.woord {
+  padding: 0 0 var(--ritme-klein);
+}
+.waarom-lijst,
+.verhaal-lijst {
+  padding-top: var(--ritme);
+}
+
+/* stappen op een telefoon: het nummer klein boven de kop, zodat de tekst de volle breedte krijgt */
+@media (max-width: 47.99rem) {
+  .route-stap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .route-stap .stap-nr {
+    font-size: 1.05rem;
+    font-family: var(--tekst);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+}

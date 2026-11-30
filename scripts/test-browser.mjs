@@ -169,7 +169,7 @@ await scenario('Moeder die uitgeput is (mobiel): kiest "Moe?", leest, wisselt na
   const moe = page.locator('#gevoel-moe');
   await moe.locator('summary').click();
   eis(await moe.evaluate((d) => d.open), 'moe niet open');
-  eis(await moe.getByText('Een kerkdienst is een uur om te zitten, te luisteren en op adem te komen.').isVisible(), 'tekst niet zichtbaar');
+  eis(await moe.getByText('Een kerkdienst is een uur om op adem te komen.').isVisible(), 'tekst niet zichtbaar');
   eis((await moe.getByRole('link', { name: 'Ontdek Jezus' }).count()) === 1, 'vervolgstap Ontdek Jezus ontbreekt');
   eis((await moe.locator('a[href^="https://www.debijbel.nl/"]').count()) === 1, 'Bijbelverwijzing ontbreekt');
   const alleen = page.locator('#gevoel-alleen');

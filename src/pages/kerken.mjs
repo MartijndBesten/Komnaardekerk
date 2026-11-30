@@ -40,7 +40,7 @@ ${kerkenkaart(lijst, { legenda: false, kopNiveau: 1 })}
 
 <section class="kerkenlijst" aria-labelledby="lijst-kop">
   <div class="kerkenlijst-binnen">
-    <p>De informatie komt van de websites van de kerken zelf. Bekijk hun agenda voor wijzigingen en diensten op feestdagen. Een vermelding op deze website betekent niet dat een kerk dit initiatief ondersteunt.</p>
+    <p>De informatie komt van de websites van de kerken. Kijk bij feestdagen in hun agenda.</p>
     <h2 class="sr" id="lijst-kop">Alle kerken</h2>
     <div class="filter" data-filter hidden>
       <div class="filter-groep">
@@ -67,7 +67,7 @@ ${kerkenkaart(lijst, { legenda: false, kopNiveau: 1 })}
       ${lijst.map((k) => kerkKaart(k, { kop: 'h3', nummer: nummers.get(k.id) }))}
     </ul>
     <p class="geen-resultaat" data-geen-resultaat hidden>Geen kerk past bij al deze keuzes. Zet een van de filters uit.</p>
-    <p class="klein kerken-eerlijk">De volgorde wisselt bij elk bezoek, zodat geen kerk vooraan staat. De traditie is een grove indeling om je op weg te helpen; elke kerk vertelt op haar eigen website wie zij is.</p>
+    <p class="klein kerken-eerlijk">De volgorde wisselt bij elk bezoek. Een vermelding betekent niet dat een kerk dit initiatief ondersteunt.</p>
   </div>
 </section>
 

@@ -13,36 +13,35 @@ const VERHAAL = [
   {
     kop: 'God heeft je gemaakt en kent je',
     tekst: [
-      'Het christelijk geloof begint niet bij wat wij doen, maar bij wie God is. Hij heeft de wereld gemaakt, en jou ook. Je bent geen toeval: God kent je en houdt van je, nog voordat je iets hebt gepresteerd.',
-      'De Bijbel vertelt dat God de mens maakte om met Hem te leven: om Hem te eren en lief te hebben, en in vrede te leven met elkaar en met de schepping.'
+      'Het christelijk geloof begint bij wie God is. Hij heeft de wereld gemaakt, en jou ook. God kent je en houdt van je, nog voordat je iets hebt gepresteerd. Hij maakte de mens om met Hem te leven: om Hem te eren en in vrede te leven met elkaar.'
     ]
   },
   {
     kop: 'Er is iets kapot',
     tekst: [
-      'Toch is de wereld niet zoals God haar bedoeld heeft. Er is pijn, onrecht en eenzaamheid. En als we eerlijk zijn, zit het ook in onszelf: we doen wat verkeerd is en laten na wat goed is. Vaak kunnen we het zelf niet meer goedmaken.',
-      'De Bijbel noemt dat zonde. Zonde is meer dan een fout of een slechte gewoonte: het betekent dat mensen hun eigen weg gaan, zonder God. Daardoor raakt de relatie met God beschadigd, en ook onze relaties met elkaar. We staan bij God in de schuld.'
+      'De wereld is niet zoals God haar bedoelde. Er is pijn en onrecht, ook in onszelf: we doen wat verkeerd is en laten na wat goed is.',
+      'De Bijbel noemt dat zonde: je eigen weg gaan, zonder God. Het beschadigt onze relatie met God en met elkaar, en we staan bij God in de schuld.'
     ]
   },
   {
     kop: 'God komt ons zoeken in Jezus',
     tekst: [
-      'God laat het daar niet bij. In Jezus Christus, zijn Zoon, kwam Hij zelf naar ons toe. Jezus leefde zoals God het bedoeld heeft: vol liefde, waarheid en trouw. Hij zocht mensen op die de weg kwijt waren.',
-      'Aan het kruis gaf Jezus zijn leven voor ons. Hij droeg de zonde van de wereld, zodat wij vergeving kunnen ontvangen en met God verzoend worden. Op de derde dag stond Hij op uit de dood. Daarmee overwon Hij de dood, en opende Hij voor iedereen die bij Hem hoort de weg naar een nieuw leven met God.'
+      'God laat het daar niet bij. In Jezus Christus, zijn Zoon, kwam Hij zelf naar ons toe.',
+      'Aan het kruis gaf Jezus zijn leven voor ons. Hij droeg de zonde van de wereld, zodat wij vergeving ontvangen en met God verzoend worden. Op de derde dag stond Hij op uit de dood en overwon Hij de dood.'
     ]
   },
   {
     kop: 'Genade: een geschenk',
     tekst: [
-      'Vergeving en een nieuw leven kun je niet verdienen. God geeft ze uit genade, als een geschenk. Je ontvangt dat geschenk door te geloven: door op Jezus te vertrouwen. Geloven betekent ook dat je je afkeert van je eigen weg en Jezus gaat volgen. De Bijbel noemt dat bekering.',
-      'Wie God om vergeving vraagt, mag erop vertrouwen dat Hij vergeeft, omdat Jezus voor ons gestorven is. De Heilige Geest, God die dichtbij is, werkt dat geloof in mensen. Hij geeft troost en kracht, en verandert mensen van binnenuit.'
+      'Vergeving en een nieuw leven kun je niet verdienen. God geeft ze uit genade. Je ontvangt dat geschenk door op Jezus te vertrouwen, je af te keren van je eigen weg en Hem te volgen. De Bijbel noemt dat bekering.',
+      'De Heilige Geest werkt dat geloof in mensen. Hij geeft troost en kracht, en verandert mensen van binnenuit.'
     ]
   },
   {
-    kop: 'Samen geloven, en hoop voor de toekomst',
+    kop: 'Samen geloven, en hoop',
     tekst: [
-      'Wie Jezus volgt, leert God eren en liefhebben, en ook de mensen om zich heen. Dat doe je samen met anderen. In de kerk luisteren christenen naar de Bijbel, bidden en zingen ze, en helpen ze elkaar om te blijven vertrouwen, ook als het moeilijk is.',
-      'En er is hoop die verder reikt dan dit leven. Christenen verwachten dat Jezus terugkomt en dat God alles nieuw maakt: een wereld zonder dood, verdriet en pijn.'
+      'Wie Jezus volgt, leert God eren en de mensen om zich heen liefhebben. Dat doe je samen, in de kerk.',
+      'Christenen verwachten dat Jezus terugkomt en dat God alles nieuw maakt: een wereld zonder dood, verdriet en pijn.'
     ]
   }
 ];
@@ -50,35 +49,23 @@ const VERHAAL = [
 const VRAGEN = [
   {
     vraag: 'Bestaat God eigenlijk?',
-    antwoord: [
-      'Dat kun je niet bewijzen zoals een rekensom, en ook niet weerleggen. Christenen geloven dat God zich laat kennen: in de schepping, in de Bijbel en vooral in Jezus.',
-      'Veel gelovigen vertellen dat ze God niet eerst begrepen, maar wel leerden kennen. Je kunt het zelf onderzoeken: lees een evangelie, bezoek een kerkdienst of doe mee aan een kennismakingscursus.'
-    ]
+    antwoord: ['Bewijzen kan niemand het, weerleggen ook niet. Christenen geloven dat God zich laat kennen: in de schepping, in de Bijbel en vooral in Jezus. Onderzoek het zelf: lees een evangelie of bezoek een dienst.']
   },
   {
     vraag: 'Waarom laat God lijden toe?',
-    antwoord: [
-      'Misschien wel de moeilijkste vraag die er is. Er is geen antwoord dat alle pijn wegneemt, en wie dat belooft, neemt je verdriet niet serieus.',
-      'Wat christenen wel geloven: God staat niet aan de zijlijn. In Jezus heeft Hij zelf pijn, verlatenheid en de dood gedragen. En de Bijbel belooft een toekomst waarin God alle tranen afwist (Openbaring 21:4).'
-    ]
+    antwoord: ['Er is geen antwoord dat alle pijn wegneemt. Wel geloven christenen dat God niet aan de zijlijn staat: in Jezus droeg Hij zelf pijn en dood. En Hij belooft een toekomst waarin Hij alle tranen afwist (Openbaring 21:4).']
   },
   {
     vraag: 'Moet ik eerst geloven voordat ik naar de kerk ga?',
-    antwoord: ['Nee. De kerk is er juist ook voor mensen die zoeken. Kom luisteren en kijken, en neem je vragen mee.']
+    antwoord: ['Nee. De kerk is er juist ook voor mensen die zoeken.']
   },
   {
     vraag: 'Hoe word je christen?',
-    antwoord: [
-      'Door Jezus te gaan vertrouwen en Hem te volgen. Dat begint vaak klein: met een eerlijk gebed, een goed gesprek of het lezen van een evangelie. Het groeit verder in de gemeenschap van de kerk. Wie christen wordt, wordt ook gedoopt; hoe dat gaat, verschilt per kerk.',
-      'Wil je erover praten? In Houten zijn er kennismakingscursussen en gespreksgroepen. Kijk bij Activiteiten, of vraag het in een kerk.'
-    ]
+    antwoord: ['Door Jezus te gaan vertrouwen en Hem te volgen. Dat begint vaak klein, met een gebed of een gesprek, en groeit in de kerk. Wie christen wordt, wordt ook gedoopt.']
   },
   {
     vraag: 'Waarom zijn er zoveel verschillende kerken?',
-    antwoord: [
-      'In tweeduizend jaar zijn christenen op verschillende manieren gaan samenkomen: rooms-katholiek, protestants, reformatorisch, evangelisch. Ze verschillen in liturgie en muziek, in hun opvattingen over de sacramenten, zoals de doop en het avondmaal of de eucharistie, en in de manier waarop de kerk geleid wordt. Die verschillen zijn echt en worden hier niet weggepoetst.',
-      'Wat deze kerken verbindt, is de kern: het geloof in God de Vader, de Zoon en de Heilige Geest, en in Jezus Christus als Heer en Verlosser.'
-    ]
+    antwoord: ['Door de eeuwen heen zijn christenen op verschillende manieren gaan samenkomen. Ze verschillen in vorm en opvattingen, bijvoorbeeld over doop, avondmaal en eucharistie. Ze delen het geloof in God de Vader, de Zoon en de Heilige Geest.']
   }
 ];
 
@@ -130,7 +117,7 @@ ${g.status === 'vastgesteld' ? html`<section class="basis" aria-labelledby="basi
   <div class="vragenblok-binnen">
     <div class="sectiekop">
       <h2 class="kop-2" id="geloofsvragen-kop">Vragen die mensen stellen</h2>
-      <p class="lead">Korte antwoorden op grote vragen. Erover praten helpt vaak meer dan lezen; dat kan in een kerk of bij een kennismakingscursus.</p>
+      <p class="lead">Korte antwoorden op grote vragen.</p>
     </div>
     ${faqLijst(VRAGEN, 'geloofsvraag')}
   </div>
@@ -139,7 +126,7 @@ ${g.status === 'vastgesteld' ? html`<section class="basis" aria-labelledby="basi
 <section class="doorvragen" aria-labelledby="doorvragen-kop">
   <div class="doorvragen-binnen">
     <h2 class="kop-2" id="doorvragen-kop">Een volgende stap?</h2>
-    <p class="lead">Lees een evangelie, bijvoorbeeld dat van Marcus. Bezoek een kerkdienst, of doe mee aan een avond waar ruimte is voor al je vragen.</p>
+    <p class="lead">Lees het evangelie van Marcus, bezoek een dienst, of praat verder bij een kennismakingsavond.</p>
     <p class="knoppen"><a class="knop knop--vol" href="/activiteiten/">Kennismaken met het geloof</a> <a class="knop" href="/kerken/">Een kerk bezoeken</a></p>
   </div>
 </section>

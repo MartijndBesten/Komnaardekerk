@@ -27,7 +27,7 @@ export function inhoud({ initiatieven }) {
 ${paginaKop({
   boven: 'Activiteiten',
   titel: 'Wat is er <em>te doen</em>?',
-  lead: 'Van een viering met kerst tot samen eten of praten over het geloof. Kijk bij de organisator voor wijzigingen en om te zien of je je moet aanmelden.',
+  lead: 'Van kerstviering tot samen eten of praten over het geloof. Aanmelden en wijzigingen: zie de organisator.',
   lijnNaam: 'koffie'
 })}
 <section class="activiteiten" aria-label="Activiteiten">
