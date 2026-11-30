@@ -22,10 +22,10 @@ ${paginaKop({
     ${vv ? html`<h2 class="kop-3">Wie is verantwoordelijk?</h2><p>${vv.naam}, ${vv.adres}. Contact: ${vv.email}.</p>` : ''}
 
     <h2 class="kop-3">Bezoek aan de site</h2>
-    <p>We plaatsen geen cookies en gebruiken geen tracking. Lettertypen, foto’s en kaarten komen van deze site zelf, niet van externe diensten. Er worden geen advertenties of sociale-mediaknoppen geladen.</p>
-    <p>De site draait bij Cloudflare. Om de site te kunnen tonen en te beschermen tegen misbruik, verwerkt Cloudflare technisch noodzakelijke gegevens, zoals je IP-adres. In het beheer van Cloudflare zien wij totalen, zoals het aantal bezoeken per dag. We gebruiken deze gegevens niet om je te volgen of te herkennen.</p>
-    <p>Wat je op de homepage kiest (‘Wat houdt je bezig?’ en de keuzes bij de zondagochtend), blijft in je eigen browser. Het wordt niet opgeslagen en niet verstuurd. Zet je een kerkdienst in je agenda, dan maakt je browser dat bestand zelf aan; er gaat niets naar ons.</p>
-    ${site.contact.status === 'uit' ? html`<p>Deze site heeft geen contactformulier en vraagt je nergens om je naam, e-mailadres of telefoonnummer.</p>` : ''}
+    <p>Geen cookies, geen tracking, geen advertenties. Lettertypen, foto’s en kaarten komen van deze site zelf.</p>
+    <p>De site draait bij Cloudflare, dat technisch noodzakelijke gegevens zoals je IP-adres verwerkt om de site te tonen en te beveiligen. Wij zien daarvan totalen, zoals het aantal bezoeken per dag, en volgen niemand.</p>
+    <p>Wat je op de homepage kiest, blijft in je eigen browser. Een agenda-afspraak maakt je browser zelf aan.</p>
+    ${site.contact.status === 'uit' ? html`<p>Deze site heeft geen contactformulier en vraagt nergens om je gegevens.</p>` : ''}
 
     ${site.contact.status === 'aan' ? html`<h2 class="kop-3">Als je het contactformulier invult</h2>
     <p>We vragen alleen wat nodig is om contact met je op te nemen: je voornaam, een e-mailadres of telefoonnummer, en wat je wilt (samen gaan, een gesprek of een vraag). Een bericht en een voorkeurskerk zijn niet verplicht.</p>
@@ -39,10 +39,10 @@ ${paginaKop({
     <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten verbeteren of laten verwijderen. Neem daarvoor contact op met de verantwoordelijke hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>` : ''}
 
     <h2 class="kop-3">Contact met een kerk</h2>
-    <p>Via deze site kun je doorklikken naar de kerk die je wilt bezoeken. Als je die kerk mailt of belt, ontvangt de kerk je bericht rechtstreeks. Wij krijgen het niet te zien.</p>
+    <p>Mail of bel je een kerk, dan gaat je bericht rechtstreeks naar die kerk, niet naar ons.</p>
 
     <h2 class="kop-3">Links naar andere sites</h2>
-    <p>Klik je door naar de website van een kerk, naar OpenStreetMap voor een route of naar debijbel.nl, dan gelden de privacyregels van die site.</p>
+    <p>Op andere sites, zoals die van een kerk, OpenStreetMap of debijbel.nl, gelden hun eigen privacyregels.</p>
   </div>
 </section>
 `;

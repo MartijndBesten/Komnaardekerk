@@ -8,15 +8,14 @@ export const pagina = {
   omschrijving: 'Waarom Kom naar de kerk. bestaat, wat christenen samen geloven, hoe kerken zijn vermeld en waar de informatie vandaan komt.'
 };
 
-// Redactie 30-11-2026. Herkomst (Sionkerk) volgens de opdracht van Martijn. Geen formele samenwerking claimen
-// zolang die niet bevestigd is (VRAGEN V-001, V-006); naam en contactadres van de verantwoordelijke volgen (V-002).
+// Tweede verbeterslag (30-11-2026, opdracht Martijn): compact. Vijf onderdelen: waarom, wat christenen verbindt,
+// de kerken, de betekenis van het logo (content/logo.json, met animatie) en één korte neutrale toelichting op de
+// herkomst van de informatie. Geen samenwerking claimen (V-001, V-006); herkomst Sionkerk zie V-024.
 const KERN = [
-  'Er is één God: Vader, Zoon en Heilige Geest. Hij heeft hemel en aarde gemaakt.',
-  'Jezus Christus is de Zoon van God. Hij werd mens, stierf aan het kruis voor onze zonden en stond op uit de dood. Hij is de Heer.',
-  'God vergeeft zonden uit genade, als een geschenk dat niemand kan verdienen.',
-  'De Heilige Geest brengt mensen tot geloof en vernieuwt hun leven.',
-  'De Bijbel is het Woord van God.',
-  'Christenen verwachten dat Jezus terugkomt, en geloven in de opstanding van de doden en het eeuwige leven.'
+  'Er is één God: Vader, Zoon en Heilige Geest, de Schepper van hemel en aarde.',
+  'Jezus Christus is Gods Zoon. Hij stierf aan het kruis voor onze zonden en stond op uit de dood.',
+  'God vergeeft uit genade. De Heilige Geest brengt mensen tot geloof.',
+  'Jezus komt terug; er is een eeuwig leven bij God.'
 ];
 
 // De logo-uitleg komt uit content/logo.json (één bron, ook gebruikt door /ontwerp/). Niet weghalen: de build eist hem.
@@ -40,38 +39,34 @@ export function inhoud({ fotos, kerken, logo }) {
 ${paginaKop({
   boven: 'Over ons',
   titel: 'Een uitnodiging om <em>Jezus</em> en de kerk te leren kennen.',
-  lead: 'Kom naar de kerk. is een initiatief van christenen uit Houten en de omliggende dorpen.',
+  lead: 'Van christenen uit Houten en de omliggende dorpen.',
   beeld: fotos.toren
 })}
 
 <section class="tekstpagina" aria-label="Over Kom naar de kerk.">
   <div class="tekstpagina-binnen">
     <h2 class="kop-2" id="aanleiding">Waarom deze website?</h2>
-    <p>Veel mensen komen zelden of nooit in een kerk. Sommigen zijn er ooit mee gestopt, anderen zijn er nooit geweest. Toch hebben veel mensen vragen over zin, schuld, verdriet, hoop of God. Wie een keer een kerk wil binnenlopen, weet vaak niet waar en wanneer dat kan, of wat je er kunt verwachten.</p>
-    <p>Het idee voor deze website is ontstaan in de Sionkerk in Houten. Het initiatief is bedoeld voor samenwerking tussen christelijke kerken in Houten en de omliggende dorpen: rooms-katholiek, protestants, reformatorisch en evangelisch.</p>
+    <p>Veel mensen komen zelden of nooit in een kerk, maar hebben wel vragen over zin, verdriet, hoop of God. Deze website wil de stap naar de kerk kleiner maken, en laten zien waar het om draait: Jezus Christus.</p>
+    <p>Het idee ontstond in de Sionkerk in Houten.</p>
 
-    <h2 class="kop-2" id="missie">Wat willen we?</h2>
-    <p>We willen mensen uitnodigen om Jezus Christus te leren kennen, en de stap naar de kerk kleiner maken. Daarom vertellen we in begrijpelijke woorden waar het christelijk geloof om draait, wat er in een kerkdienst gebeurt en welke kerken er in de buurt zijn.</p>
-
-    <h2 class="kop-2" id="geloof">Wat christenen samen geloven</h2>
-    <p>Deze website gaat uit van wat christenen van alle tradities door de eeuwen heen samen belijden, zoals verwoord in de Apostolische Geloofsbelijdenis en de Geloofsbelijdenis van Nicea:</p>
+    <h2 class="kop-2" id="geloof">Wat christenen verbindt</h2>
+    <p>Katholieke, protestantse, reformatorische en evangelische christenen belijden samen:</p>
     <ul>
       ${KERN.map((r) => html`<li>${r}</li>`)}
     </ul>
-    <p>Er zijn ook echte verschillen tussen kerken, bijvoorbeeld over de sacramenten (zoals de doop, het avondmaal en de eucharistie), over de kerk en over de vorm van de diensten. Die verschillen poetsen we niet weg. Elke kerk vertelt op haar eigen website wat zij gelooft.</p>
+    <p>In de vorm van de diensten en over doop, avondmaal en eucharistie verschillen kerken. Die verschillen zijn echt.</p>
 
+    <h2 class="kop-2" id="kerken">De kerken in Houten en omgeving</h2>
+    <p>${kerken.kerken.length} kerken in Houten, Schalkwijk, ’t Goy en Tull en ’t Waal, van katholiek tot evangelisch. <a href="/kerken/">Bekijk ze op de kaart</a>.</p>
   </div>
 </section>
 
 ${logoBetekenis(logo)}
 
-<section class="tekstpagina" aria-label="Kerken en bronnen">
+<section class="tekstpagina" aria-labelledby="status">
   <div class="tekstpagina-binnen">
-    <h2 class="kop-2" id="kerken">Welke kerken staan op deze website?</h2>
-    <p>Op deze website staan ${kerken.kerken.length} christelijke kerken in Houten, Schalkwijk, ’t Goy en Tull en ’t Waal, met openbare informatie van hun eigen websites. Een vermelding betekent niet dat een kerk dit initiatief ondersteunt of de teksten op deze website heeft goedgekeurd. Welke kerken het initiatief ondersteunen, maken we hier bekend zodra zij daarmee hebben ingestemd.</p>
-
-    <h2 class="kop-2" id="status">Waar komt de informatie vandaan?</h2>
-    <p>De tijden, adressen en activiteiten komen van de websites van de kerken en de organisatoren zelf. Bij elke kerk staan een link naar de bron en de datum waarop die is gecontroleerd; bij elke activiteit een link naar de aankondiging. We controleren de bronnen regelmatig, maar een tijd kan altijd veranderen, bijvoorbeeld op feestdagen. Kijk bij twijfel in de agenda van de kerk. Voor wijzigingen en vragen over een kerk kun je terecht bij die kerk zelf.</p>
+    <h2 class="kop-3" id="status">Waar komt de informatie vandaan?</h2>
+    <p>Tijden, adressen en activiteiten komen van de websites van de kerken en organisatoren, met bron en controledatum. Kijk bij twijfel in hun agenda. Een vermelding betekent niet dat een kerk dit initiatief ondersteunt.</p>
   </div>
 </section>
 `;

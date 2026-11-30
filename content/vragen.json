@@ -1,89 +1,73 @@
 {
-  "_uitleg": "Praktische vragen van eerste bezoekers. 'home': niet meer gebruikt sinds de redactie van 30-11-2026; de homepage verwijst naar Voor het eerst. Houd antwoorden algemeen; wat per kerk verschilt hoort bij de kerk zelf (kerken.json).",
+  "_uitleg": "Praktische vragen van eerste bezoekers, op Voor het eerst. Kort houden (tweede verbeterslag 30-11-2026): wat elders al staat, staat hier niet nog eens. Wat per kerk verschilt hoort bij de kerk zelf (kerken.json).",
   "vragen": [
     {
       "vraag": "Kan ik zomaar binnenlopen?",
       "antwoord": [
-        "Ja. Kerkdiensten zijn openbaar en voor iedereen toegankelijk. Aanmelden is niet nodig, en niemand vraagt waarom je er bent."
+        "Ja. Kerkdiensten zijn openbaar. Aanmelden is niet nodig."
       ],
       "home": false
     },
     {
       "vraag": "Kost het iets?",
       "antwoord": [
-        "Nee. Tijdens de dienst is er vaak een collecte: er gaat een zak of schaal rond, of je kunt met je telefoon geven. Dat is vrijwillig. Wil je niets geven, dan geef je de zak of schaal door aan je buurman of buurvrouw."
-      ],
-      "home": false
-    },
-    {
-      "vraag": "Kan ik achterin zitten?",
-      "antwoord": [
-        "Natuurlijk. Veel mensen die voor het eerst komen, doen dat. Je kunt ook vragen of iemand naast je komt zitten."
+        "Nee. Er is vaak een collecte, maar geven is vrijwillig."
       ],
       "home": false
     },
     {
       "vraag": "Moet ik meezingen of meebidden?",
       "antwoord": [
-        "Nee. Meezingen, meelezen en meebidden kan, maar alleen luisteren is ook goed. Bij het bidden sluiten sommige mensen hun ogen; anderen zijn stil of kijken voor zich uit."
+        "Nee. Luisteren is ook goed."
       ],
       "home": false
     },
     {
       "vraag": "Wat trek ik aan?",
       "antwoord": [
-        "Wat je prettig vindt. In de meeste kerken zie je zowel spijkerbroeken als nette kleren. In sommige kerken kleden mensen zich wat formeler."
+        "Wat je prettig vindt. In sommige kerken kleden mensen zich wat formeler."
       ],
       "home": false
     },
     {
       "vraag": "Zijn kinderen welkom?",
       "antwoord": [
-        "Ja, heel graag. In veel kerken is er tijdens de dienst oppas voor de kleinsten of een eigen programma voor kinderen. Bij elke kerk op deze site staat wat er bekend is.",
-        "Een huilende baby of een kind dat niet stil kan zitten? Daar kijkt in de kerk niemand van op."
+        "Ja, heel graag. Veel kerken hebben oppas of een kinderprogramma; bij elke kerk staat wat bekend is."
       ],
       "home": false
     },
     {
       "vraag": "Kan ik iemand spreken?",
       "antwoord": [
-        "Ja. Na de dienst kun je de voorganger of iemand bij de deur aanspreken. Wil je liever vooraf contact, bijvoorbeeld met een predikant, pastor of pastoor? Bij elke kerk staat hoe je contact opneemt."
+        "Ja, na de dienst. Of neem vooraf contact op met de kerk; bij elke kerk staat hoe."
       ],
       "home": false
     },
     {
       "vraag": "Wat als ik helemaal niets geloof?",
       "antwoord": [
-        "Dan ben je net zo welkom. Om te komen luisteren hoef je niets te geloven. Veel mensen in de kerk hebben zelf twijfels en vragen gehad, of hebben die nog steeds."
+        "Dan ben je net zo welkom. Veel kerkgangers hebben zelf vragen en twijfels."
       ],
       "home": false
     },
     {
       "vraag": "Wat als er brood en wijn worden gedeeld?",
       "antwoord": [
-        "In de katholieke kerk heet dat de eucharistie; die wordt elke zondag gevierd. Katholieken geloven dat Jezus Christus in het brood en de wijn werkelijk aanwezig is. De communie (het ontvangen van de hostie) is bedoeld voor katholieken. Ben je niet katholiek, dan kun je blijven zitten, of met je armen gekruist naar voren gaan om een zegen te ontvangen.",
-        "In protestantse kerken heet het het avondmaal. Het wordt in veel kerken een paar keer per jaar gevierd, in sommige vaker. Christenen gedenken dan dat Jezus zijn leven voor hen gaf. Wie mag deelnemen, verschilt per kerk. Twijfel je, blijf dan zitten of vraag het iemand naast je."
-      ],
-      "home": false
-    },
-    {
-      "vraag": "Hoe lang duurt een dienst?",
-      "antwoord": [
-        "Meestal een uur tot anderhalf uur. Daarna is er vaak koffie of thee. Je kunt blijven of naar huis gaan."
+        "Twijfel je of het voor jou bedoeld is? Blijf dan zitten. Wat eucharistie, communie en avondmaal zijn, staat hieronder bij de kerkelijke woorden."
       ],
       "home": false
     },
     {
       "vraag": "Kan ik eerst online meekijken?",
       "antwoord": [
-        "Veel kerken zenden hun diensten uit via internet. Bij de kerken op deze site staat het als dat zo is; anders vind je het op de website van de kerk."
+        "Bij veel kerken wel. Bij de kerken op deze site staat het als dat zo is."
       ],
       "home": false
     },
     {
       "vraag": "Ik loop slecht of hoor slecht. Kan ik toch komen?",
       "antwoord": [
-        "Ja. Bij een deel van de kerken staat op deze site wat er geregeld is, zoals een drempelvrije ingang of een ringleiding. Staat het er niet bij? Vraag het dan aan de kerk zelf."
+        "Ja. Waar bekend staat bij de kerk wat er geregeld is, zoals een ringleiding. Anders: vraag het de kerk."
       ],
       "home": false
     }

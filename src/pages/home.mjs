@@ -217,7 +217,7 @@ export function inhoud(ctx) {
     <div class="gevoel-intro">
       <p class="bovenregel">Kies wat bij je past</p>
       <h2 class="kop-2" id="gevoel-kop">Wat houdt je bezig?</h2>
-      <p class="gevoel-uitleg">Je keuze blijft op je eigen scherm; we bewaren niets.</p>
+      <p class="gevoel-uitleg">We bewaren niets van wat je kiest.</p>
     </div>
     <div class="gevoel-keuzes">
       ${woorden.woorden.map((w) => woordKeuze(w, site))}
@@ -232,9 +232,9 @@ export function inhoud(ctx) {
       <h2 class="kop-2" id="kern-kop">Wie is <em>Jezus?</em></h2>
     </div>
     <div class="kern-tekst">
-      <p>Jezus genas zieken, zocht mensen op die anderen links lieten liggen en vertelde over God als een Vader die op zijn kinderen wacht. Christenen geloven dat Hij de Zoon van God is.</p>
-      <p>Aan het kruis gaf Hij zijn leven voor onze zonden, zodat wij met God verzoend kunnen worden. Op de derde dag stond Hij op uit de dood: de dood heeft niet het laatste woord.</p>
-      <p>Vergeving en een nieuw leven kun je niet verdienen; God geeft ze uit genade. Wie Jezus vertrouwt en volgt, leert God eren en de mensen om zich heen liefhebben.</p>
+      <p>Jezus genas zieken en zocht mensen op die anderen links lieten liggen. Christenen geloven dat Hij de Zoon van God is.</p>
+      <p>Aan het kruis gaf Hij zijn leven voor onze zonden, zodat wij met God verzoend worden. Op de derde dag stond Hij op: de dood heeft niet het laatste woord.</p>
+      <p>Vergeving is een geschenk van God. Wie Jezus volgt, leert God en de mensen liefhebben.</p>
       <p class="knoppen"><a class="knop knop--vol" href="/ontdek-het-geloof/">Lees meer over Jezus</a> <a class="pijllink" href="/waarom-naar-de-kerk/">Waarom naar de kerk?</a></p>
     </div>
   </div>
@@ -244,7 +244,7 @@ export function inhoud(ctx) {
   <div class="gebed-binnen">
     <p class="bovenregel">Bidden</p>
     <h2 class="kop-2" id="gebed-kop">Weet je niet wat je moet bidden?</h2>
-    <p class="lead">Jezus heeft het ons geleerd. Christenen over de hele wereld bidden het al bijna tweeduizend jaar. Bid het mee, hardop of in stilte.</p>
+    <p class="lead">Jezus heeft het ons geleerd. Bid het mee, hardop of in stilte.</p>
     <figure class="gebed-tekst">
       <blockquote><p>${ONZE_VADER.map((r, i) => html`${i ? raw('<br>') : ''}${r}`)}</p></blockquote>
       <figcaption>Het Onze Vader, naar Mattheüs 6:9-13 · oecumenische tekst (Raad van Kerken)</figcaption>
@@ -257,7 +257,7 @@ export function inhoud(ctx) {
     <div class="sectiekop">
       <p class="bovenregel">Wat gebeurt er in de kerk?</p>
       <h2 class="kop-2" id="dienst-kop">Een zondagochtend, ongeveer zo.</h2>
-      <p class="lead">Elke kerk doet het op haar eigen manier, maar dit kom je meestal tegen. Een dienst duurt een uur tot anderhalf uur.</p>
+      <p class="lead">Elke kerk doet het anders, maar dit kom je meestal tegen. Een dienst duurt een uur tot anderhalf uur.</p>
     </div>
     ${zondagochtend()}
     <p class="dienst-meer"><a class="pijllink pijllink--sterk" href="/voor-het-eerst/">Vragen over een eerste keer, en kerkelijke woorden uitgelegd</a></p>
@@ -269,7 +269,7 @@ export function inhoud(ctx) {
 <section class="slot" aria-labelledby="slot-kop">
   <div class="slot-binnen">
     <h2 class="slot-kop" id="slot-kop">Er is plek voor jou.</h2>
-    <p class="lead">Je hoeft niet te weten waar je uitkomt. Begin met één keer komen, alleen of met iemand die je kent.</p>
+    <p class="lead">Je hoeft niet te weten waar je uitkomt. Begin met één keer komen.</p>
     <p class="knoppen"><a class="knop knop--vol" href="/kerken/">Kies een kerk voor komende zondag</a> <a class="knop" href="/activiteiten/">Bekijk de activiteiten</a></p>
   </div>
 </section>
