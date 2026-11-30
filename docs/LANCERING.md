@@ -1,51 +1,39 @@
-# Vóór de officiële lancering — wat nog geregeld moet worden
+# Lanceringschecklist — Kom naar de kerk.
 
-De productiepoort (`npm run poort`) bewaakt de technische punten. Deze lijst is breder.
+Stand 30-11-2026: de ontwikkelfase is afgesloten. https://komnaardekerk.nu staat live met noindex, als definitieve versie voor de feedbackronde. Details en achtergrond per punt staan in `VRAGEN.md` (V-nummer).
 
-## Organisatie en kerken
+## 1. Feedback en inhoud
 
-- [ ] Kerngroep uit meerdere kerken (docs/KERKEN-UITNODIGEN.md)
-- [ ] Verantwoordelijke organisatie (stichting of kerk namens anderen) → privacyverklaring, domeinhouder (VRAGEN V-002)
-- [ ] Minstens één, liefst meerdere kerken als `deelnemer` met schriftelijke toestemming en eigen gecontroleerde gegevens (V-001)
-- [ ] Gezamenlijke geloofsbasis vastgesteld door de deelnemende kerken (V-006)
-- [ ] Afspraak over gelijke presentatie (volgorde wisselt al; foto's voor alle kerken of voor geen)
-- [ ] PROEF! en andere organisatoren van activiteiten: toestemming voor vermelding
+- [ ] Feedbackronde met de kerken én met 3–5 mensen die zelf niet naar de kerk gaan (`docs/FEEDBACK.md`)
+- [ ] Theologische meelezing door een pastoor of pastoraal werker en een predikant (V-023)
+- [ ] Gezamenlijke geloofskern laten vaststellen door de kerken die meedoen (V-006)
 
-## Inhoud en rechten
+## 2. Rechten
 
-- [ ] Mattheüs 11:28 (NBV21, letterlijk geciteerd): het NBG om toestemming vragen voor missionair gebruik op uitgebreide schaal; daarna `bijbel.gecontroleerd` op true (V-003)
-- [ ] Foto's: per kerk een eigen foto met toestemming; hero eventueel afwisselend, zodat niet één kerk (nu de Pleinkerk) het gezicht van het initiatief is (V-007)
-- [ ] Commons-foto's: CC BY-SA-naamsvermelding blijft staan; let op 'gelijk delen' bij bewerkte versies
-- [ ] Hulplijnnummers (113, De Luisterlijn) controleren op de officiële sites
-- [ ] Teksten laten lezen door iemand zonder kerkelijke achtergrond en door iemand van elke traditie
-- [ ] Naam: `komnaardekerk.nl` is al geregistreerd door een ander (Wix, geen site). Beslissen of dat een probleem is
+- [ ] Mattheüs 11:28: toestemming van het NBG voor letterlijk citeren (NBV21), of de eigen weergave houden (V-003)
+- [ ] Onze Vader: gebruiksrechten van de oecumenische tekst navragen bij de Raad van Kerken (V-022)
+- [ ] Activiteiten van andere organisatoren (o.a. PROEF!): akkoord met de vermelding (V-008)
 
-## Contact en privacy
+## 3. Organisatie
 
-- [ ] Wie ontvangt contactverzoeken, verdeling over kerken, reactietermijn, bewaartermijn (V-004)
-- [ ] Cloudflare Email Routing + geverifieerd bestemmingsadres, `CONTACT_AAN=ja`, rate-limit-binding (README)
-- [ ] Privacyverklaring definitief (verantwoordelijke, termijnen, rechten)
-- [ ] Echte proefverzending met toestemming (alleen intern)
+- [ ] Verantwoordelijke: naam en contactadres op Over ons en in de privacyverklaring (V-002)
+- [ ] Welke kerken doen mee en geven toestemming om als ‘ondersteunend’ vermeld te worden (V-001)
+- [ ] Welke versie gaat live: alle kerken met openbare informatie (modus `overzicht`, zoals nu) of alleen deelnemende kerken (modus `productie`) (V-021)
+- [ ] Contactformulier: blijft uit, tenzij opvolging, ontvanger en bewaartermijn geregeld zijn (V-004)
+- [ ] Foto’s van de kerken: voor alle kerken of voor geen, met toestemming (V-007)
 
-## Vóór de lancering afhandelen (besluit Martijn 30-11-2026)
+## 4. Technisch, op de dag van de lancering
 
-- [ ] V-022: gebruiksrechten van de oecumenische tekst van het Onze Vader (Raad van Kerken)
-- [ ] V-023: theologische beoordeling van de geloofsteksten door een pastoor of pastoraal werker en een predikant
-- [ ] Feedbackronde volgens `docs/FEEDBACK.md`: kerken én enkele mensen die zelf niet naar de kerk gaan
-- [ ] V-003: NBG-toestemming (Mattheüs 11:28 letterlijk) of de eigen weergave houden
+- [ ] `indexeren` op `true` in `content/site.json`, bouwen, testen, uitrollen (README → Uitrollen)
+- [ ] Browsertest tegen https://komnaardekerk.nu; Safari (iPhone) en Firefox met de hand
+- [ ] Sitemap aanmelden bij Google Search Console (geen tracking nodig)
 
-## Domein en techniek
+## Niet nodig voor de lancering (later, alleen na feedback)
 
-- [x] `komnaardekerk.nu` geregistreerd door Martijn bij Theory7 (29-11-2026)
-- [x] Zone komnaardekerk.nu in Cloudflare, nameservers bij Theory7; apex en www gekoppeld met certificaat; www en oud adres → 301 (live 29-11-2026)
-- [ ] Bij de lancering: `indexeren` op `true` in `content/site.json`
-- [ ] `site.modus` op `productie`, `npm run poort` groen, browsertest tegen het echte domein
-- [x] Oud previewadres `komnaardekerk.martijndenbesten.com` stuurt met 301 door naar komnaardekerk.nu
-- [ ] Google Search Console / sitemap aanmelden (geen tracking nodig)
-- [ ] Safari (iPhone) en Firefox handmatig of in CI testen — in de cloudsessie niet beschikbaar
-- [ ] Hoge-resolutieversie van de heldfoto (Wikimedia gaf rate-limit; nu 543 px breed)
+Keuzehulp op postcode (V-020), nog te verifiëren gemeenschappen (V-009), hogere resolutie van de openingsfoto, telling per spandoekadres (V-013), drukwerk.
 
-## Na de lancering
+## Al geregeld
 
-- [ ] Elk kwartaal: kerkgegevens en activiteiten opnieuw controleren (de poort weigert gegevens ouder dan 90 dagen / activiteiten ouder dan 60 dagen)
-- [ ] Drukwerk: visitekaartjes, uitnodigingskaarten, poster (zie /ontwerp/)
+- Domein komnaardekerk.nu (Theory7, DNS bij Cloudflare), SSL (verlengt automatisch). www en het oude previewadres sturen met 301 door. Noindex staat op elk adres.
+- Hulplijnnummers gecontroleerd (30-11-2026). Commons-foto’s staan met naamsvermelding (CC BY-SA).
+- De wekelijkse broncontrole van de kerkagenda’s draait via GitHub Actions; zie `docs/MONITORING.md`.

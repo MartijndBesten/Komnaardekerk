@@ -1,8 +1,26 @@
 # HANDOFF
 
-status: live op https://komnaardekerk.nu (PR #15); ontwikkeling bevroren tot de feedbackronde (besluit Martijn 30-11-2026); noindex blijft
+status: ontwikkelfase afgesloten (30-11-2026). Definitieve versie voor de feedbackronde staat live op https://komnaardekerk.nu met noindex. Wijzigingen alleen na concrete feedback of geconstateerde fouten.
 next_actor: martijn
-updated: 2026-11-30 (Claude Code-cloudsessie, bezoekerscontrole)
+updated: 2026-11-30 (Claude Code-cloudsessie, technische en redactionele afronding)
+
+## Definitieve technische status (30-11-2026)
+
+| Onderdeel | Status (gecontroleerd 30-11-2026) |
+|---|---|
+| Code | Alles in `main` van `MartijndBesten/Komnaardekerk`: PR #1 t/m #16 gemerged; geen tak met werk dat niet in `main` staat. |
+| Centraal register | Workbench-PR #190 gemerged (`register/projecten.json`, `PROJECTEN.md`, `bibliotheek/START_HIER.md`): eigen repo, komnaardekerk.nu, ontwikkelfase afgesloten. Workbench-PR’s #147/#148 (oude broncontrole in de workbench) zijn vervangen door de broncontrole in deze repo en kunnen dicht. |
+| Hosting | Cloudflare Worker `komnaardekerk-preview` (Free-plan), custom domains komnaardekerk.nu, www.komnaardekerk.nu, komnaardekerk.martijndenbesten.com. |
+| Domein en DNS | komnaardekerk.nu bij Theory7; nameservers `kayden`/`sloan.ns.cloudflare.com`; zone actief (Free). |
+| SSL | Google Trust Services, komnaardekerk.nu + www geldig tot 27-02-2027, oud subdomein tot 06-02-2027; verlengt automatisch via Cloudflare. HSTS aan. |
+| Omleidingen | www → apex 301 (pad en query blijven); oud subdomein → komnaardekerk.nu 301; onbekende pagina 404. |
+| Zoekmachines | `indexeren: false` → `X-Robots-Tag: noindex` en robots-meta op elke pagina. Aanzetten bij de lancering (README → Uitrollen). |
+| Tests | build `--check`, unit 28/28, browser 36/36 (ook live). |
+| Kerkagenda | Workflow ‘Wekelijkse kerkagenda’ actief, cron maandag 07:17 UTC. Alle handmatige runs geslaagd (laatste 30-11, met bijgewerkte gegevens en uitrol). **Let op:** de eerste geplande run (maandag 30-11) is niet gestart; de workflow is geldig en ‘active’, oorzaak ligt bij GitHub (geplande runs kunnen bij drukte vervallen). Deze week is de controle wel gedaan via de handmatige runs. Controle op 7-12 ingepland. Of een geplande run ook zelf uitrolt, hangt af van de repositoryvariabele `KNDK_AUTOMATISCHE_PREVIEW=ja` (niet uitleesbaar vanuit de sessie; zie Settings → Secrets and variables → Actions → Variables). |
+| GitHub Actions-budget | Kom naar de kerk is publiek: geen budgetlimiet. De **workbench** (privé) heeft op 30-11 geen Actions-budget meer: daar starten controles niet (PR #190 is lokaal gecontroleerd: dashboard, bibliotheek, register groen). |
+| Documentatie | `README.md` (beheer, bouwen, uitrollen, onderhoud), `docs/LANCERING.md` (compacte lanceringschecklist), `docs/FEEDBACK.md`, `docs/MONITORING.md`, `docs/REDACTIE-2026-11-30.md`, `docs/RUST-2026-11-30.md`, `docs/teksten/` (tekstoverzichten), `VRAGEN.md`. |
+
+**Laatste afronding (deze sessie):** register in de workbench samengevoegd; lanceringschecklist compact gemaakt (alle open punten met V-nummer); README aangevuld met een onderhoudsblok; label van de uitrolknop in de workflow (‘previewadres’ → komnaardekerk.nu). Geen wijzigingen aan de website zelf.
 
 ## Bezoekerscontrole en bevriezing (2026-11-30)
 
