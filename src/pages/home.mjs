@@ -184,7 +184,7 @@ export function inhoud(ctx) {
       <p class="lead held-lead onthul">Een uitnodiging van christenen uit Houten en omgeving om Jezus Christus en de kerk te leren kennen. Kom zoals je bent.</p>
       <p class="knoppen onthul">
         <a class="knop knop--vol" href="#kerken">Vind een kerk</a>
-        <a class="knop" href="#gevoel">Wat houdt je bezig?</a>
+        <a class="knop" href="/ontdek-het-geloof/">Leer Jezus kennen</a>
       </p>
     </div>
     <a class="held-merk" href="/over-ons/#logo-betekenis" aria-label="De betekenis van ons logo">

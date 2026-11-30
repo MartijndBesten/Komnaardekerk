@@ -153,12 +153,18 @@ await scenario('Eerste indruk (5 seconden): kop, uitleg en twee acties direct zi
   await page.waitForTimeout(1500);
   const h1 = page.getByRole('heading', { level: 1 });
   eis((await h1.textContent()).includes('Er is plek voor jou'), 'hoofdtitel');
-  for (const naam of ['Vind een kerk', 'Wat houdt je bezig?']) {
+  for (const naam of ['Vind een kerk', 'Leer Jezus kennen']) {
     const knop = page.getByRole('link', { name: naam });
     const box = await knop.boundingBox();
     eis(box && box.y + box.height <= 844 + 20, `'${naam}' niet in beeld zonder scrollen (y=${box?.y})`);
     eis(box.height >= 44, `'${naam}' te klein om te tikken (${box.height}px)`);
   }
+  // de knoppen leiden naar de twee centrale mogelijkheden
+  eis((await page.getByRole('link', { name: 'Leer Jezus kennen' }).getAttribute('href')) === '/ontdek-het-geloof/', 'knop Leer Jezus kennen wijst verkeerd');
+  // hoofdmenu: vijf heldere keuzes, Jezus en de kerken voorop; de overige pagina's blijven bereikbaar via de voet
+  const menu = (await page.locator('#hoofdmenu a').allTextContents()).map((s) => s.trim());
+  eis(menu.length === 5 && menu[0] === 'Wie is Jezus?' && menu[1] === 'Kerken', `hoofdmenu: ${menu.join(', ')}`);
+  for (const href of ['/waarom-naar-de-kerk/', '/samen-naar-de-kerk/', '/privacy/']) eis((await page.locator(`footer a[href="${href}"]`).count()) === 1, `voet mist ${href}`);
   await page.screenshot({ path: path.join(UIT, 'mobiel-eerste-scherm.png') });
   await ctx.close();
 });
@@ -414,7 +420,7 @@ await scenario('Geen fictieve of onbevestigde gegevens: elke kerk heeft een bron
 await scenario('Mattheüs 11:28: zichtbaar op de homepage, letterlijk citaat met bronvermelding (of gemarkeerde eigen weergave)', async () => {
   const { ctx, page } = await nieuwePagina({ viewport: { width: 390, height: 844 } });
   const bijbel = JSON.parse(await readFile(path.join(ROOT, 'content', 'site.json'), 'utf8')).bijbel;
-  for (const pad of ['/', '/waarom-naar-de-kerk/', '/ontdek-het-geloof/']) {
+  for (const pad of ['/', '/ontdek-het-geloof/']) {
     await page.goto(BASIS + pad, { waitUntil: 'networkidle' });
     const fig = page.locator('.bijbeltekst').first();
     const tekst = (await fig.textContent()).replace(/\s+/g, ' ');

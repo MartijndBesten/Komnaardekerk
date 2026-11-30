@@ -47,7 +47,7 @@ ${paginaKop({
   <div class="tekstpagina-binnen">
     <h2 class="kop-2" id="aanleiding">Waarom deze website?</h2>
     <p>Veel mensen komen zelden of nooit in een kerk, maar hebben wel vragen over zin, verdriet, hoop of God. Deze website wil de stap naar de kerk kleiner maken, en laten zien waar het om draait: Jezus Christus.</p>
-    <p>Het idee ontstond in de Sionkerk in Houten.</p>
+    <p>Het initiatief is ontstaan vanuit betrokkenheid bij de Sionkerk in Houten, met de wens om samen met andere kerken mensen uit te nodigen.</p>
 
     <h2 class="kop-2" id="geloof">Wat christenen verbindt</h2>
     <p>Katholieke, protestantse, reformatorische en evangelische christenen belijden samen:</p>

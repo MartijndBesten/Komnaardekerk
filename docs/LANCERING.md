@@ -27,6 +27,13 @@ De productiepoort (`npm run poort`) bewaakt de technische punten. Deze lijst is 
 - [ ] Privacyverklaring definitief (verantwoordelijke, termijnen, rechten)
 - [ ] Echte proefverzending met toestemming (alleen intern)
 
+## Vóór de lancering afhandelen (besluit Martijn 30-11-2026)
+
+- [ ] V-022: gebruiksrechten van de oecumenische tekst van het Onze Vader (Raad van Kerken)
+- [ ] V-023: theologische beoordeling van de geloofsteksten door een pastoor of pastoraal werker en een predikant
+- [ ] Feedbackronde volgens `docs/FEEDBACK.md`: kerken én enkele mensen die zelf niet naar de kerk gaan
+- [ ] V-003: NBG-toestemming (Mattheüs 11:28 letterlijk) of de eigen weergave houden
+
 ## Domein en techniek
 
 - [x] `komnaardekerk.nu` geregistreerd door Martijn bij Theory7 (29-11-2026)

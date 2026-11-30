@@ -1,5 +1,5 @@
 import { html, raw } from '../lib/html.mjs';
-import { paginaKop, bijbeltekst } from '../lib/onderdelen.mjs';
+import { paginaKop } from '../lib/onderdelen.mjs';
 
 export const pagina = {
   pad: '/waarom-naar-de-kerk/',
@@ -49,8 +49,7 @@ const VRAGEN = [
   }
 ];
 
-export function inhoud(ctx) {
-  const { site } = ctx;
+export function inhoud() {
   return html`
 ${paginaKop({
   boven: 'Waarom naar de kerk?',
@@ -72,10 +71,6 @@ ${paginaKop({
       </article>`
     )}
   </div>
-</section>
-
-<section class="vers-blok" aria-label="Een woord van Jezus">
-  <div class="vers-blok-binnen">${bijbeltekst(site)}</div>
 </section>
 
 <section class="doorvragen" aria-labelledby="doorvragen-kop">

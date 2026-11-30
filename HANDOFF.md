@@ -1,8 +1,23 @@
 # HANDOFF
 
-status: tweede verbeterslag ‘rust en ruimte’ live op https://komnaardekerk.nu (PR #13, 30-11-2026); noindex blijft; wacht op V-022 t/m V-024
+status: bezoekerscontrole verwerkt; ontwikkeling bevroren tot de feedbackronde (besluit Martijn 30-11-2026); zie hieronder voor uitrol
 next_actor: martijn
-updated: 2026-11-30 (Claude Code-cloudsessie, tweede verbeterslag)
+updated: 2026-11-30 (Claude Code-cloudsessie, bezoekerscontrole)
+
+## Bezoekerscontrole en bevriezing (2026-11-30)
+
+**Opdracht Martijn:** één laatste controle vanuit een nieuwe bezoeker (vijf seconden, navigatie, mobiel scrollen, Jezus en een kerk als twee centrale mogelijkheden, herhaling), zonder alles opnieuw te herschrijven. V-024 met zijn formulering. V-022 en V-023 vóór de lancering. Daarna bevriezen en eerst feedback verzamelen.
+
+**Bevindingen (eerste scherm live op 375, 390, 430, 1440 px) en wat er veranderde**
+- Doel binnen vijf seconden helder (kop en zin over Jezus en de kerk staan in beeld). Maar de knoppen boden ‘Vind een kerk’ en ‘Wat houdt je bezig?’: Jezus leren kennen stond niet in het eerste scherm. → Knoppen nu **‘Vind een kerk’** en **‘Leer Jezus kennen’** (naar Ontdek het geloof). ‘Wat houdt je bezig?’ blijft bereikbaar via het grote wisselende woord en lager op de pagina.
+- Menu had zeven keuzes, met twee paren die op elkaar leken (‘Waarom de kerk?’/‘Het geloof’, ‘Voor het eerst’/‘Samen gaan’). → Vijf keuzes: **Wie is Jezus? · Kerken · Voor het eerst · Activiteiten · Over ons**. ‘Waarom naar de kerk?’ en ‘Samen naar de kerk’ staan in de voet en blijven via links bereikbaar.
+- Mobiel: 128 px wit tussen secties. → Sectiewit op mobiel 48 px boven en onder (`--sectie`), structureel.
+- Herhaling: Mattheüs 11:28 stond als groot blok op drie pagina’s. → Van Waarom gehaald; blijft op de homepage (vast) en op Ontdek (verdieping).
+- V-024 verwerkt: Over ons zegt nu letterlijk ‘Het initiatief is ontstaan vanuit betrokkenheid bij de Sionkerk in Houten, met de wens om samen met andere kerken mensen uit te nodigen.’
+- V-022 en V-023 gemarkeerd als ‘vóór de lancering’ (`VRAGEN.md`, `docs/LANCERING.md`).
+- Feedbackplan voor kerken en niet-kerkgangers: `docs/FEEDBACK.md`.
+
+**Bevroren:** tot de feedbackronde alleen nog de automatische kerkagenda-update en herstel van fouten. Volgende stap: Martijn verzamelt feedback volgens `docs/FEEDBACK.md`.
 
 ## Tweede verbeterslag: rust en ruimte (2026-11-30)
 

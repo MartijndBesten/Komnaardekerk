@@ -1,13 +1,17 @@
 import { esc, render } from './html.mjs';
 
+// Bezoekerscontrole 30-11-2026: vijf heldere keuzes in het hoofdmenu, de twee centrale (Jezus, een kerk) voorop.
+// ‘Waarom de kerk?’ en ‘Samen gaan’ overlapten met ‘Het geloof’ en ‘Voor het eerst’; ze staan nog in de voet.
 export const NAVIGATIE = [
-  { pad: '/waarom-naar-de-kerk/', tekst: 'Waarom de kerk?' },
-  { pad: '/voor-het-eerst/', tekst: 'Voor het eerst' },
+  { pad: '/ontdek-het-geloof/', tekst: 'Wie is Jezus?' },
   { pad: '/kerken/', tekst: 'Kerken' },
-  { pad: '/ontdek-het-geloof/', tekst: 'Het geloof' },
+  { pad: '/voor-het-eerst/', tekst: 'Voor het eerst' },
   { pad: '/activiteiten/', tekst: 'Activiteiten' },
-  { pad: '/samen-naar-de-kerk/', tekst: 'Samen gaan' },
   { pad: '/over-ons/', tekst: 'Over ons' }
+];
+const VOET_EXTRA = [
+  { pad: '/waarom-naar-de-kerk/', tekst: 'Waarom naar de kerk?' },
+  { pad: '/samen-naar-de-kerk/', tekst: 'Samen naar de kerk' }
 ];
 
 function navLinks(pad, klasse) {
@@ -88,6 +92,7 @@ ${render(inhoud)}
       <ul>
         <li><a href="/">Home</a></li>
         ${navLinks(pad, '')}
+        ${VOET_EXTRA.map((n) => `<li><a href="${n.pad}"${pad === n.pad ? ' aria-current="page"' : ''}>${esc(n.tekst)}</a></li>`).join('')}
         <li><a href="/privacy/">Privacy</a></li>
         ${concept ? '<li><a href="/ontwerp/">Ontwerp en merk (concept)</a></li>' : ''}
       </ul>

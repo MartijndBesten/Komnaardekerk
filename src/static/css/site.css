@@ -51,7 +51,7 @@
   --breedte: 78rem;
   --smal: 44rem;
   --goot: clamp(1rem, 4vw, 3rem);
-  --sectie: clamp(4rem, 9vw, 9rem);
+  --sectie: clamp(3rem, 9vw, 9rem);   /* mobiel 48 px boven en onder (bezoekerscontrole 30-11-2026) */
   --boog: 1.25rem;
   --zacht: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
