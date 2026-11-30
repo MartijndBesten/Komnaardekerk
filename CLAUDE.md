@@ -19,7 +19,10 @@ Tot 15 november 2026 stond dit project in de map `komnaardekerk/` van `MartijndB
 - De site is nooit een vervanging voor professionele hulp; verwijs bij zware onderwerpen naar huisarts of hulplijn.
 - Geen verzonnen foto’s of AI-personen als echte bezoekers. Foto’s van herkenbare mensen alleen met hun toestemming.
 - Bijbeltekst Mattheüs 11:28 staat vast op de homepage (NBV21, letterlijk, met copyrightvermelding en ‘lees verder op debijbel.nl’). Vóór de lancering: toestemming van het NBG.
-- Teksten in helder Nederlands, maximaal B2.
+- Teksten in helder Nederlands, B1/B2. Spaarzaam met ‘gewoon’, ‘je mag’, ‘je hoeft niet’; geen ‘kies er gewoon één’ of ‘geen verkeerde kerk’ (redactie 30-11-2026, zie `docs/REDACTIE-2026-11-30.md`).
+- Bijbelparafrases altijd als ‘Eigen woorden, naar …’ in indirecte rede, nooit als citaat; vindplaats in de context controleren.
+- Een kerk op de site is ‘vermeld’, niet ‘ondersteunend’; claim geen samenwerking zonder bevestiging.
+- **Vaste inhoud die niet mag verdwijnen** staat in `VERPLICHT` in `scripts/build.mjs` (de build faalt anders): Mattheüs 11:28 en het Onze Vader op de homepage, en **de betekenis van het logo op Over ons** (tekst in `content/logo.json`, letterlijk de oorspronkelijke uitleg; geen nieuwe symboliek). Haal niets uit die lijst zonder besluit van Martijn; voeg nieuwe vaste afspraken eraan toe.
 - Denckh alleen als bescheiden makervermelding onderaan, met het officiële signatuurlogo (hash wordt in de build gecontroleerd). Nooit in het logo.
 - Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord van Martijn. Uitrollen naar komnaardekerk.nu via de bestaande GitHub/Cloudflare-uitrol mag binnen een opdracht van Martijn (toestemming 27-11 en 29-11-2026). `indexeren` alleen op `true` na zijn besluit.
 

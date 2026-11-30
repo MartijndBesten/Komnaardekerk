@@ -46,7 +46,7 @@ export function faqLijst(vragen, naam = 'vraag') {
 export function hulplijnen(site, { kop = 'Heb je nú iemand nodig?' } = {}) {
   return html`<section class="hulplijnen" aria-labelledby="hulp-kop">
     <h2 class="hulplijnen-kop" id="hulp-kop">${kop}</h2>
-    <p>Als het zo zwaar is dat je niet meer weet hoe je verder moet: praat er vandaag nog over met iemand.</p>
+    <p>Is het zo zwaar dat je niet meer weet hoe je verder moet? Praat er vandaag nog over met iemand.</p>
     <ul>
       ${site.hulplijnen.map(
         (h) => html`<li><strong>${h.naam}</strong>: bel <a href="tel:${h.tel}">${h.nummer}</a>, ${h.uitleg}. <a href="${h.web}" rel="noopener">Website</a></li>`
@@ -203,8 +203,8 @@ export function samenGaanTeaser() {
       <div class="samen-tekst">
         <p class="bovenregel">Samen naar de kerk</p>
         <h2 id="samen-kop" class="kop-2">Vind je het spannend om alleen te gaan?</h2>
-        <p class="lead">Nieuwsgierig naar een kerkdienst? Je mag gewoon binnenlopen. Wil je liever samen met iemand gaan? Dat kan natuurlijk ook.</p>
-        <p><a class="knop knop--vol" href="/samen-naar-de-kerk/">Ga gerust eens kijken</a></p>
+        <p class="lead">Neem iemand mee die je kent: een vriend, je buurvrouw of je partner. Samen binnenlopen is vaak makkelijker.</p>
+        <p><a class="knop knop--vol" href="/samen-naar-de-kerk/">Tips om samen te gaan</a></p>
       </div>
     </div>
   </section>`;

@@ -32,7 +32,7 @@ export function inhoud(ctx) {
 ${paginaKop({
   boven: 'Kerken in Houten',
   titel: 'Vind een <em>kerk</em> bij jou in de buurt.',
-  lead: 'Rooms-katholiek, protestants, reformatorisch, evangelisch: de kerken verschillen in vorm en traditie.',
+  lead: 'Rooms-katholiek, protestants, reformatorisch en evangelisch: de kerken verschillen in traditie en vorm.',
   beeld: fotos.dorp
 })}
 
@@ -40,7 +40,7 @@ ${kerkenkaart(lijst, { legenda: false, kopNiveau: 1 })}
 
 <section class="kerkenlijst" aria-labelledby="lijst-kop">
   <div class="kerkenlijst-binnen">
-    <p>De informatie komt van de kerken zelf. Bekijk hun agenda voor wijzigingen en diensten op feestdagen.</p>
+    <p>De informatie komt van de websites van de kerken zelf. Bekijk hun agenda voor wijzigingen en diensten op feestdagen. Een vermelding op deze website betekent niet dat een kerk dit initiatief ondersteunt.</p>
     <h2 class="sr" id="lijst-kop">Alle kerken</h2>
     <div class="filter" data-filter hidden>
       <div class="filter-groep">
@@ -66,7 +66,7 @@ ${kerkenkaart(lijst, { legenda: false, kopNiveau: 1 })}
     <ul class="kerkkaarten" data-schud data-kerkenlijst>
       ${lijst.map((k) => kerkKaart(k, { kop: 'h3', nummer: nummers.get(k.id) }))}
     </ul>
-    <p class="geen-resultaat" data-geen-resultaat hidden>Geen kerk past bij al deze keuzes. Haal er eentje weg.</p>
+    <p class="geen-resultaat" data-geen-resultaat hidden>Geen kerk past bij al deze keuzes. Zet een van de filters uit.</p>
     <p class="klein kerken-eerlijk">De volgorde wisselt bij elk bezoek, zodat geen kerk vooraan staat. De traditie is een grove indeling om je op weg te helpen; elke kerk vertelt op haar eigen website wie zij is.</p>
   </div>
 </section>
@@ -107,8 +107,8 @@ export function paginas(content) {
 </section>
 <section class="kerkpagina-verder" aria-labelledby="verder-kop">
   <div class="kerkpagina-verder-binnen">
-    <h2 class="kop-3" id="verder-kop">Je mag gewoon binnenlopen</h2>
-    <p>Je hoeft je niet aan te melden. Liever niet alleen? Neem iemand mee die je kent.</p>
+    <h2 class="kop-3" id="verder-kop">Welkom om een keer te komen</h2>
+    <p>Voor een zondagsdienst is aanmelden niet nodig. Kom je liever niet alleen? Neem iemand mee die je kent.</p>
     <p class="knoppen"><a class="knop knop--vol" href="/#ochtend">Hoe gaat een kerkdienst ongeveer?</a> <a class="pijllink" href="/#kerken">Andere kerken op de kaart</a></p>
   </div>
 </section>`,

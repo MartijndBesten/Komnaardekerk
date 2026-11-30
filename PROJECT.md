@@ -14,6 +14,12 @@ repository: MartijndBesten/komnaardekerk (eigen repository sinds 15-11-2026; daa
 - Hosting blijft de bestaande Cloudflare Worker `komnaardekerk-preview` (Free-plan, geen extra kosten).
 - Zoekmachines: voorlopig noindex, tot de gezamenlijke lancering met de kerken is afgestemd. Aanzetten met één schakelaar: `indexeren` in `content/site.json`.
 
+## Redactie en vaste inhoud (30-11-2026)
+
+- Inhoudelijke en redactionele verbeterslag op opdracht van Martijn; overzicht en reden van elke wijziging in `docs/REDACTIE-2026-11-30.md`, volledige teksten vóór en na in `docs/teksten/`.
+- De betekenis van het logo staat publiek op Over ons (`content/logo.json`), letterlijk de oorspronkelijke uitleg. Verdween eerder doordat `/ontwerp/` alleen in conceptmodus werd gebouwd; nu bewaakt door `VERPLICHT` in `scripts/build.mjs` en door tests.
+- Open: V-022 (rechten Onze Vader), V-023 (theologische meeleesronde), V-024 (herkomst en organisatie op Over ons).
+
 ## Scope-gate (werkwijze/01 §0)
 
 status: bevestigd

@@ -82,7 +82,7 @@ ${render(inhoud)}
     <div class="voet-merk">
       <img class="voet-logo" src="/merk/logo/logo-staand-donker.svg" width="150" height="153" alt="${esc(site.naam)}">
       <p class="voet-zin">Een uitnodiging om Jezus Christus en de christelijke gemeente te leren kennen, in ${esc(site.regio)}.</p>
-      <p class="voet-klein">Geen cookies. Geen tracking. Je hoeft je nergens voor aan te melden.</p>
+      <p class="voet-klein">Zonder cookies en zonder tracking.</p>
     </div>
     <nav class="voet-nav" aria-label="Onderaan de pagina">
       <ul>

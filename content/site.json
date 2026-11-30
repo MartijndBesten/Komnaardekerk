@@ -4,7 +4,7 @@
   "naam": "Kom naar de kerk.",
   "domein": "https://komnaardekerk.nu",
   "plaats": "Houten",
-  "omschrijving": "Vind een kerk in Houten of een dorp in de buurt. Bekijk de tijden van kerkdiensten, ontdek wat je kunt verwachten en lees over het christelijk geloof.",
+  "omschrijving": "Vind een kerk in Houten of een dorp in de buurt, lees wat er in een kerkdienst gebeurt en ontdek wie Jezus Christus is.",
   "contact": {
     "_uitleg": "status: 'uit' = geen formulier. 'voorbeeld' = formulier ingeklapt als voorbeeld, verstuurt niets (alleen concept). 'aan' = verstuurt naar /api/contact. Pas op 'aan' als er een verantwoordelijke organisatie is en de opvolging echt geregeld is (VRAGEN V-002, V-004).",
     "status": "uit",
@@ -47,15 +47,17 @@
       "naam": "113 Zelfmoordpreventie",
       "nummer": "0800-0113",
       "tel": "08000113",
-      "uitleg": "gratis en anoniem, dag en nacht, ook via chat op 113.nl",
-      "web": "https://www.113.nl"
+      "uitleg": "gratis en anoniem, dag en nacht; chatten kan via 113.nl",
+      "web": "https://www.113.nl",
+      "gecontroleerd": "2026-11-30: 0800-0113 gratis, dag en nacht (Rijksoverheid-contactgids, 113-folders, telecompaper)"
     },
     {
       "naam": "De Luisterlijn",
       "nummer": "088 0767 000",
       "tel": "0880767000",
-      "uitleg": "voor een luisterend oor, dag en nacht, ook via chat",
-      "web": "https://www.deluisterlijn.nl"
+      "uitleg": "voor een luisterend oor, dag en nacht; chatten kan via de website",
+      "web": "https://www.deluisterlijn.nl",
+      "gecontroleerd": "2026-11-30: 088 0767 000, dag en nacht bereikbaar; chat niet 24 uur (persbericht De Luisterlijn, findahelpline)"
     }
   ],
   "verwerkingsverantwoordelijke": null,
@@ -74,17 +76,12 @@
   },
   "regio": "Houten en de omliggende dorpen",
   "verwant": {
-    "_uitleg": "Verwante sites van dezelfde maker (Denckh), los van Kom naar de kerk en zonder samenwerking of gegevensuitwisseling. Op verzoek van Martijn (15-11-2026) onderaan elke pagina, zodat de sites naar elkaar verwijzen. Omschrijvingen gebaseerd op de eigen sites (gelezen 15-11-2026).",
+    "_uitleg": "Verwante sites van dezelfde maker (Denckh), los van Kom naar de kerk en zonder samenwerking of gegevensuitwisseling. Onderaan elke pagina. Redactie 30-11-2026 (opdracht Martijn): Raadkoord verwijderd, Bijbelreis blijft als inhoudelijke verwijzing. Omschrijving gebaseerd op de eigen site (gelezen 15-11-2026).",
     "sites": [
       {
         "naam": "Bijbelreis",
         "url": "https://bijbelreis.nl/",
         "zin": "Op reis door de Bijbel: een atlas voor kinderen en ouders, met 150 verhalen op de kaart."
-      },
-      {
-        "naam": "Raadkoord",
-        "url": "https://raadkoord.nl/",
-        "zin": "Samen christelijke liederen raden: thuis, in de kerk, de klas of het koor."
       }
     ]
   }

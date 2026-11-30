@@ -1,29 +1,29 @@
 {
-  "_uitleg": "De woorden op de homepage (\"Wat houdt je bezig?\"), taalniveau B2. Bijbelteksten zijn vrij weergegeven (\"vrij naar\"), met vindplaats en link naar debijbel.nl; letterlijk citeren vraagt toestemming van het NBG (VRAGEN V-003). \"wissel\": komt voor in de wisselende woorden bovenaan. \"extra\": een eigen vervolgstap naast de drie vaste knoppen. Wat een bezoeker kiest, blijft op het eigen scherm.",
+  "_uitleg": "De woorden op de homepage (\"Wat houdt je bezig?\"), taalniveau B1/B2. 'hoop' is een eigen weergave in indirecte rede, nooit een letterlijk Bijbelcitaat; 'bijbel' is de vindplaats (gecontroleerd in de context, redactie 30-11-2026) en wordt getoond als 'In eigen woorden, naar …' met een link naar debijbel.nl. Letterlijk citeren vraagt toestemming van het NBG (VRAGEN V-003). \"wissel\": komt voor in de wisselende woorden bovenaan. \"extra\": een eigen vervolgstap naast de drie vaste knoppen. Wat een bezoeker kiest, blijft op het eigen scherm.",
   "woorden": [
     {
       "id": "moe",
       "woord": "Moe",
       "wissel": true,
       "herkenning": "Moe van je werk, van zorgen of van altijd maar doorgaan. Soms helpt slapen niet meer.",
-      "hoop": "Jezus zegt dat je bij Hem mag komen als je moe bent en veel te dragen hebt. Hij belooft rust. Dat is geen extra taak. Je mag komen zoals je bent.",
-      "bijbel": "vrij naar Mattheüs 11:28",
+      "hoop": "Jezus nodigt mensen die moe zijn en zwaar te dragen hebben uit om bij Hem te komen. Hij belooft hun rust.",
+      "bijbel": "Mattheüs 11:28",
       "code": "MAT.11",
-      "kerk": "In de kerk hoef je niets te doen. Je mag gewoon zitten en luisteren.",
-      "hulp": "Ben je al lang uitgeput of somber? Ga dan ook naar je huisarts."
+      "kerk": "Een kerkdienst is een uur om te zitten, te luisteren en op adem te komen.",
+      "hulp": "Ben je al lang uitgeput of somber? Praat er dan ook over met je huisarts."
     },
     {
       "id": "alleen",
       "woord": "Alleen",
       "wissel": true,
-      "herkenning": "Je kunt je alleen voelen in een stil huis. Maar ook als er veel mensen om je heen zijn.",
-      "hoop": "God zegt: Ik laat je nooit los en Ik laat je nooit in de steek. Jezus zocht juist mensen op die aan de kant stonden.",
-      "bijbel": "vrij naar Hebreeën 13:5",
+      "herkenning": "Je kunt je alleen voelen in een stil huis, maar ook tussen veel mensen.",
+      "hoop": "God belooft dat Hij je niet loslaat en niet in de steek laat. Jezus zocht zelf mensen op die aan de kant stonden.",
+      "bijbel": "Hebreeën 13:5",
       "code": "HEB.13",
-      "kerk": "In de kerk zitten mensen die je nog niet kent. Na afloop drinken ze vaak samen koffie. Blijf even, of ga gewoon naar huis.",
+      "kerk": "Na de dienst is er vaak koffie: een goed moment om kennis te maken.",
       "hulp": null,
       "extra": {
-        "tekst": "Liever niet alleen? Ga samen",
+        "tekst": "Samen met iemand naar de kerk",
         "href": "/samen-naar-de-kerk/"
       }
     },
@@ -31,14 +31,14 @@
       "id": "zoekend",
       "woord": "Zoekend",
       "wissel": true,
-      "herkenning": "Er moet meer zijn dan werken, slapen en scrollen. Je weet nog niet wat. Maar je zoekt.",
-      "hoop": "Jezus zegt: zoek, en je zult vinden. Christenen geloven dat God ook naar jou zoekt.",
-      "bijbel": "vrij naar Mattheüs 7:7",
+      "herkenning": "Er moet meer zijn dan werken, slapen en scrollen. Je weet nog niet wat, maar je zoekt.",
+      "hoop": "Jezus zegt dat wie God zoekt, zal vinden. Volgens de Bijbel zoekt God zelf ook naar mensen (Lukas 15).",
+      "bijbel": "Mattheüs 7:7-8",
       "code": "MAT.7",
-      "kerk": "Je mag je vragen meenemen. Ook als je nog niet weet wat je gelooft.",
+      "kerk": "Neem je vragen mee, naar een kerkdienst of een kennismakingsavond.",
       "hulp": null,
       "extra": {
-        "tekst": "Praat erover bij Alpha",
+        "tekst": "Kennismaken met het geloof",
         "href": "/activiteiten/"
       }
     },
@@ -46,25 +46,25 @@
       "id": "gelukkig",
       "woord": "Gelukkig",
       "wissel": true,
-      "herkenning": "Het gaat goed met je. Mooi. Misschien vraag je je af waar al dat goede vandaan komt.",
-      "hoop": "Jezus zegt dat Hij gekomen is om mensen leven te geven: een vol en rijk leven. De kerk is er niet alleen voor slechte dagen.",
-      "bijbel": "vrij naar Johannes 10:10",
+      "herkenning": "Het gaat goed met je. Misschien vraag je je af waar al dat goede vandaan komt.",
+      "hoop": "Jezus noemt zichzelf de goede herder, die gekomen is om mensen leven te geven: leven in overvloed.",
+      "bijbel": "Johannes 10:10-11",
       "code": "JHN.10",
-      "kerk": "Elke zondag vieren christenen dat het leven een geschenk is. Vier het mee.",
+      "kerk": "In de kerk wordt ook gevierd, met liederen vol vreugde en dank aan God.",
       "hulp": null
     },
     {
       "id": "nieuwsgierig",
       "woord": "Nieuwsgierig",
       "wissel": true,
-      "herkenning": "Je komt vaak langs een kerk. Wat gebeurt daar eigenlijk? Goede vraag.",
-      "hoop": "Twee mannen vroegen Jezus waar Hij woonde. Hij zei: kom maar mee, dan zie je het. Dat mag jij ook.",
-      "bijbel": "vrij naar Johannes 1:39",
+      "herkenning": "Je komt vaak langs een kerk en vraagt je af wat er binnen gebeurt.",
+      "hoop": "Twee mannen vroegen Jezus waar Hij verbleef. Hij nodigde hen uit om mee te komen en het zelf te zien.",
+      "bijbel": "Johannes 1:38-39",
       "code": "JHN.1",
-      "kerk": "Kom gewoon een keer kijken. Je hoeft niets te zeggen of mee te doen.",
+      "kerk": "Kom een keer kijken. Achterin zit je rustig en zie je hoe het gaat.",
       "hulp": null,
       "extra": {
-        "tekst": "Hoe gaat een kerkdienst ongeveer?",
+        "tekst": "Zo gaat een kerkdienst ongeveer",
         "href": "/voor-het-eerst/"
       }
     },
@@ -72,74 +72,74 @@
       "id": "gescheiden",
       "woord": "Gescheiden",
       "wissel": false,
-      "herkenning": "Een relatie die stopt. Een huis dat ineens anders voelt. Misschien kinderen die heen en weer gaan.",
-      "hoop": "Jezus begon niet met een oordeel. Hij zocht mensen op bij wie het leven anders liep dan ze hoopten. God geneest mensen die gebroken zijn.",
-      "bijbel": "vrij naar Psalm 147:3",
+      "herkenning": "Een relatie die stopt. Een huis dat anders voelt. Misschien kinderen die heen en weer gaan.",
+      "hoop": "Jezus zocht mensen op bij wie het leven anders liep dan gehoopt. God geneest wie gebroken is en verbindt hun wonden.",
+      "bijbel": "Psalm 147:3",
       "code": "PSA.147",
-      "kerk": "Je hoeft niets uit te leggen. Je bent welkom.",
+      "kerk": "In de kerk ben je welkom zoals je bent, met je verhaal en je vragen.",
       "hulp": null,
       "extra": {
-        "tekst": "Iemand die met je meegaat",
-        "href": "/samen-naar-de-kerk/"
+        "tekst": "Praten met een predikant of pastor",
+        "href": "/samen-naar-de-kerk/#samen"
       }
     },
     {
       "id": "baan-kwijt",
       "woord": "Baan kwijt",
       "wissel": false,
-      "herkenning": "Je baan kwijt. Dat raakt je geld. Maar ook je ritme, je collega’s en hoe je over jezelf denkt.",
-      "hoop": "Voor God hangt je waarde niet af van je werk. Jezus zegt: maak je geen zorgen over morgen. Je Vader in de hemel weet wat je nodig hebt.",
-      "bijbel": "vrij naar Mattheüs 6:31-34",
+      "herkenning": "Je baan kwijt. Dat raakt je inkomen, maar ook je ritme en hoe je over jezelf denkt.",
+      "hoop": "Jezus leert ons onze zorgen bij God te brengen: de Vader weet wat je nodig hebt. Je waarde hangt voor Hem niet af van je werk.",
+      "bijbel": "Mattheüs 6:31-34",
       "code": "MAT.6",
-      "kerk": "In de kerk ben je welkom, met of zonder baan. Niemand vraagt wat je doet.",
-      "hulp": "Voor werk en geld heb je ook praktische hulp nodig. Daarvoor kun je bij de gemeente terecht. De kerk komt daar niet voor in de plaats."
+      "kerk": "In de kerk ben je welkom, met of zonder baan.",
+      "hulp": "Voor werk, inkomen en schulden kun je ook terecht bij de gemeente Houten."
     },
     {
       "id": "verdriet",
       "woord": "Verdriet",
       "wissel": false,
-      "herkenning": "Om iemand die er niet meer is. Om iets wat kapot is gegaan. Verdriet hoeft niet weg. Het mag er zijn.",
-      "hoop": "Jezus huilde toen zijn vriend Lazarus was gestorven. Christenen geloven dat Hij de dood heeft overwonnen. Daarom is er hoop, ook als het pijn doet.",
-      "bijbel": "vrij naar Johannes 11",
+      "herkenning": "Om iemand die er niet meer is, of om iets wat kapot is gegaan. Verdriet heeft tijd nodig.",
+      "hoop": "Jezus huilde om zijn gestorven vriend Lazarus. Hij noemde zichzelf de opstanding en het leven. Daarom is er hoop, ook als het pijn doet.",
+      "bijbel": "Johannes 11:25-35",
       "code": "JHN.11",
-      "kerk": "In de kerk mag je stil zijn. Er wordt gebeden voor mensen die verdriet hebben.",
+      "kerk": "In de kerk is ruimte voor verdriet, en er wordt gebeden voor wie iemand verloor.",
       "hulp": "hulplijnen",
       "extra": {
-        "tekst": "Wil je met iemand praten?",
-        "href": "/samen-naar-de-kerk/"
+        "tekst": "Met iemand praten",
+        "href": "/samen-naar-de-kerk/#samen"
       }
     },
     {
       "id": "vastgelopen",
       "woord": "Vastgelopen",
       "wissel": false,
-      "herkenning": "Het lukt niet meer. In je werk, in je relatie of in je hoofd. Je weet niet welke kant je op moet.",
-      "hoop": "Jezus zegt: Ik ben de weg. Je hoeft niet eerst alles op orde te hebben om bij Hem te komen.",
-      "bijbel": "vrij naar Johannes 14:6",
+      "herkenning": "Het lukt niet meer, in je werk, je relatie of je hoofd. Je weet niet welke kant je op moet.",
+      "hoop": "Jezus noemt zichzelf de weg, de waarheid en het leven. Je kunt bij Hem komen, ook als je leven niet op orde is.",
+      "bijbel": "Johannes 14:6",
       "code": "JHN.14",
-      "kerk": "Een kerkdienst is een uur om even stil te staan. Zonder dat iemand iets van je vraagt.",
-      "hulp": "Kom je er echt niet uit? Praat er dan ook over met je huisarts."
+      "kerk": "Een kerkdienst is een uur om stil te staan, te luisteren en te bidden.",
+      "hulp": "Kom je er echt niet uit? Bespreek het dan ook met je huisarts."
     },
     {
       "id": "dankbaar",
       "woord": "Dankbaar",
       "wissel": true,
-      "herkenning": "Je hebt meer gekregen dan je ooit kon verdienen. En je zou iemand willen bedanken.",
-      "hoop": "Christenen geloven dat alles wat goed is van God komt. Hij gaf ons zelfs zijn Zoon, Jezus.",
-      "bijbel": "vrij naar Jakobus 1:17",
+      "herkenning": "Je hebt meer gekregen dan je kon verdienen, en je wilt daar iemand voor bedanken.",
+      "hoop": "Volgens de Bijbel komt al het goede van God. Zijn grootste geschenk is zijn Zoon, Jezus (Johannes 3:16).",
+      "bijbel": "Jakobus 1:17",
       "code": "JAS.1",
-      "kerk": "In de kerk zeggen mensen samen dank. Je mag meedoen of gewoon luisteren.",
+      "kerk": "In de kerk danken mensen God samen, in gebeden en liederen.",
       "hulp": null
     },
     {
       "id": "opnieuw-beginnen",
       "woord": "Opnieuw beginnen",
       "wissel": false,
-      "herkenning": "Een nieuwe plek of een nieuwe fase. Of gewoon de wens om het anders te doen.",
-      "hoop": "Wie bij Jezus hoort, mag opnieuw beginnen. Het oude is voorbij. Dat is geen project om jezelf beter te maken. Je krijgt vergeving, als een cadeau.",
-      "bijbel": "vrij naar 2 Korintiërs 5:17",
+      "herkenning": "Een nieuwe woonplaats, een nieuwe fase, of de wens om het anders te doen.",
+      "hoop": "Wie bij Christus hoort, is een nieuwe schepping: het oude is voorbij. Dat nieuwe begin geeft God zelf, met vergeving voor wat er fout ging.",
+      "bijbel": "2 Korintiërs 5:17",
       "code": "2CO.5",
-      "kerk": "Nieuw in Houten? Hieronder vind je een kerk bij jou in de buurt.",
+      "kerk": "Nieuw hier? Op de kaart hierboven zie je de kerken bij jou in de buurt.",
       "hulp": null
     }
   ]

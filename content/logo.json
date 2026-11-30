@@ -1,0 +1,15 @@
+{
+  "_uitleg": "Betekenis van het logo 'Het raakpunt'. Letterlijk de oorspronkelijke uitleg van de ontwerppagina (src/pages/ontwerp.mjs, commit 4e35b6d, 9-11-2026; gelijk aan docs/LOGO.md § Betekenis). Alleen de vindplaats Genesis 2:7 is toegevoegd bij 'uit aarde gemaakt'. Geen nieuwe symboliek toevoegen; wijzigen alleen na besluit van Martijn. De build controleert dat deze uitleg met het logo op /over-ons/ staat (scripts/build.mjs, VERPLICHT).",
+  "kop": "De betekenis van ons logo",
+  "naam": "Het raakpunt",
+  "beeld": {
+    "src": "/merk/logo/beeldmerk.svg",
+    "alt": "Het logo: een wijnrode arm van boven en een terracotta arm van onder, met stralend licht in de kier ertussen",
+    "breedte": 136,
+    "hoogte": 156
+  },
+  "alineas": [
+    "Naar De schepping van Adam van Michelangelo: God reikt van boven, de mens van onder. Ze raken elkaar bijna. In de kier breekt hemels licht door.",
+    "De bovenste arm is wijnrood: God. De onderste is terracotta: de mens, die in de Bijbel uit aarde wordt gemaakt (Genesis 2:7). Het licht ertussen bestaat uit een gloed, brede bundels, een krans van fijne stralen en lange hoofdstralen, iets sterker omhoog dan omlaag: de hemel gaat open. Geen kruis en geen gebouw. De ontmoeting zelf is het beeld. De punt achter ‘kerk’ is een gouden lichtpunt."
+  ]
+}

@@ -1,8 +1,33 @@
 # HANDOFF
 
-status: live op het officiële domein https://komnaardekerk.nu (noindex tot de lancering); www en het oude previewadres sturen met 301 door
+status: redactionele en inhoudelijke verbeterslag op komnaardekerk.nu, met de betekenis van het logo terug op Over ons; zie hieronder voor uitrol en controle
 next_actor: martijn
-updated: 2026-11-29 23:15 UTC (Claude Code-cloudsessie, domeinmigratie afgerond)
+updated: 2026-11-30 (Claude Code-cloudsessie, redactie en logo-uitleg)
+
+## Redactie en logo-uitleg (2026-11-30)
+
+**Opdrachten Martijn (30-11):** (1) volledige inhoudelijke en redactionele verbeterslag (B1/B2, minder ‘gewoon/je mag/je hoeft niet’, homepage ±25% korter, Jezus centraal, schepping–zonde–verlossing–genade–geloof–Geest–toekomst, zegen in de dienstuitleg, geen onbevestigde beloften of samenwerking, privacy tegen de techniek, Raadkoord uit de voet, hulplijnen controleren); (2) de betekenis van het logo terugzetten op Over ons, met het logo, zonder nieuwe symboliek, en voorkomen dat het weer verdwijnt.
+
+**Gedaan**
+- Alle teksten herschreven volgens de opdracht; overzicht per punt, cijfers en reden in `docs/REDACTIE-2026-11-30.md`. Volledige teksten vóór en na: `docs/teksten/2026-11-30-voor-redactie.md` en `docs/teksten/2026-11-30-na-redactie.md`.
+- Homepage: alle tekst −30% (2546 → 1793 woorden), eerste weergave −19% (1068 → 860). Weg: ‘In het kort’, ‘Ook als je nog nooit…’, blok Activiteiten en teaser Samen gaan (samengevoegd in het slot), de vragen onder de zondagochtend (link naar Voor het eerst). Alle interactie blijft.
+- Zondagochtend: nieuwe stap ‘De zegen’ (ook in de getekende zaal: voorganger heft de handen). Collecte en brood en wijn bij het gebed.
+- Elf woorden behouden; parafrases nu ‘Eigen woorden, naar …’ in indirecte rede; vindplaatsen in context gecontroleerd. Build controleert: `bijbel` is alleen een vindplaats en `hoop` bevat geen aanhalingstekens.
+- Over ons uitgebreid (aanleiding, herkomst Sionkerk, missie, gezamenlijke geloofskern, verschillen, vermeld ≠ ondersteunend, herkomst informatie) en **‘De betekenis van ons logo’** met het logo, letterlijk de oorspronkelijke tekst uit `/ontwerp/` (commit `4e35b6d`, = `docs/LOGO.md`), alleen ‘(Genesis 2:7)’ toegevoegd.
+- Oorzaak verdwijnen logo-uitleg: commit `421dd37` (27-11, PR #1) maakte `/ontwerp/` alleen-concept bij de nieuwe modus ‘overzicht’. Preventie: één bron `content/logo.json`; `VERPLICHT` in `scripts/build.mjs` (build faalt zonder logo-uitleg, Mattheüs 11:28 of Onze Vader); unit-mutatietest; browsertest; vaste afspraak in `CLAUDE.md`.
+- Samen naar de kerk belooft geen begeleiding meer. Bedankpagina niet gebouwd zolang er geen formulier is; foutpagina zegt dat er geen formulier is.
+- Privacy afgestemd op de techniek (Cloudflare, alleen totalen, keuzes en .ics in de browser, geen formulier).
+- Raadkoord uit de voet; Bijbelreis blijft. Hulplijnnummers gecontroleerd (30-11): 0800-0113 en 088 0767 000; chattijden De Luisterlijn niet 24 uur, tekst aangepast.
+- Onze Vader: tekst letterlijk gelijk aan de oecumenische tekst van de Raad van Kerken (PDF gecontroleerd 30-11); geen rechtenvermelding gevonden → V-022.
+- Netwerk cloudomgeving: raadvankerken.nl toegevoegd (voor deze controle).
+
+**Gewijzigde bestanden:** `content/woorden.json`, `content/vragen.json`, `content/site.json`, nieuw `content/logo.json`; `src/pages/home.mjs`, `ontdek.mjs`, `waarom.mjs`, `voor-het-eerst.mjs`, `samen.mjs`, `over-ons.mjs`, `privacy.mjs`, `extra.mjs`, `kerken.mjs`, `ontwerp.mjs`; `src/lib/onderdelen.mjs`, `layout.mjs`, `zondag-scene.mjs`; `src/static/css/site.css`; `scripts/build.mjs`, `scripts/test-browser.mjs`; `test/build.test.mjs`, `test/headers.test.mjs`; `dist/`; docs (`REDACTIE-2026-11-30.md`, `teksten/`), `CLAUDE.md`, `PROJECT.md`, `VRAGEN.md`.
+
+**Tests (lokaal):** build `--check` groen; unit 28/28 (incl. mutatie ‘logo-uitleg weg’); browser 36/36 (12 pagina’s × 6 breedtes, axe, kaart, filters, kerkpagina’s, zondagochtend met zegen, logo-uitleg, 404 bedankpagina). Visueel gecontroleerd: logo-uitleg en zegen op 390 en 1440 px.
+
+**Niet gedaan / open:** V-022 (rechten Onze Vader), V-023 (theologische meeleesronde door kerken), V-024 (herkomst en organisatie op Over ons), V-002, V-003, V-020, V-021. Bibliotheek: geen nieuwe bouwsteen; de les ‘vaste inhoud bewaken met een VERPLICHT-lijst in de build’ staat in dit project (geen aparte bibliotheek-PR gemaakt).
+
+**Volgende stap:** Martijn leest `docs/teksten/2026-11-30-na-redactie.md` en beantwoordt V-022 t/m V-024.
 
 ## Domein komnaardekerk.nu — live (2026-11-29)
 
