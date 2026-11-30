@@ -13,6 +13,7 @@ Voor de actuele liveversie, toegang met een ander GitHub-account en uitrol op ve
 | `content/geloofsbasis.json` | gezamenlijke geloofstekst (status `concept` tot vastgesteld) |
 | `content/fotos.json` | foto's met maker, licentie, bron en uitsnede |
 | `content/site.json` | algemene instellingen, Bijbeltekst, contactformulier, hulplijnen |
+| `content/logo.json` | betekenis van het logo (vaste tekst, op Over ons; de build eist hem) |
 | `content/woorden.json`, `content/vragen.json` | de woorden op de homepage (‘Wat houdt je bezig?’), met Bijbelgedachte en vervolgstappen; praktische vragen |
 
 In modus `overzicht` staan gecontroleerde openbare bezoekgegevens zonder deelnamelabel. Modus `productie` toont deelnemers met toestemming en heeft een aparte publicatiepoort. Zie [de wekelijkse broncontrole](docs/MONITORING.md) voor de verwerking van agenda’s en de uitrol.
@@ -27,9 +28,9 @@ In modus `overzicht` staan gecontroleerde openbare bezoekgegevens zonder deelnam
 | `merk/bron/` | woordmerk als letterpaden (gemaakt met `scripts/merk_paden.py`) |
 | `ontwerp/`, `ontwerpen/`, `voorstellen/` | ontwerprondes 4–12 (voorstellen en logoverkenning); het definitieve logo staat in `src/lib/logo.mjs` |
 | `fotos/bron/` | originele foto's (Wikimedia Commons, CC BY-SA) |
-| `worker/` | Cloudflare Worker: `/api/contact` (fail-closed), bundel-Worker voor de preview |
+| `worker/` | Cloudflare Worker: bundel-Worker voor de site (omleidingen, headers), `/api/contact` (fail-closed) |
 | `scripts/` | build, merk, fotos, overzicht, bundel, uitrol-preview, serve, test-browser, controleer-links |
-| `docs/` | LOGO (definitief merk), MERK (geschiedenis), FOTOGRAFIE, GELOOFSBASIS, KERKEN-OVERZICHT, INITIATIEVEN, KERKEN-UITNODIGEN, LANCERING, onderzoek/ |
+| `docs/` | LANCERING (lanceringschecklist), FEEDBACK (feedbackronde), MONITORING (wekelijkse broncontrole en uitrol), REDACTIE en RUST (verbeterslagen 30-11-2026), teksten/ (volledige tekstoverzichten), LOGO, MERK, FOTOGRAFIE, GELOOFSBASIS, KERKEN-OVERZICHT, INITIATIEVEN, KERKEN-UITNODIGEN, onderzoek/ |
 | `dist/` | gegenereerde site; nooit met de hand wijzigen, altijd mee committen |
 
 ## Bouwen en testen
@@ -73,3 +74,10 @@ Drie standen in `content/site.json` → `contact.status`: `voorbeeld` (interne d
 - Foto's: Wikimedia Commons, CC BY-SA 4.0; naamsvermelding bij elke foto.
 - Bijbeltekst: Mattheüs 11:28 in eigen woorden, met verwijzing naar debijbel.nl. Het letterlijke NBV21-citaat is voorbereid met bron- en rechtenvermelding. Toestemming voor de formele lancering blijft open in VRAGEN V-003.
 - Denckh-signatuurlogo: officieel bestand uit `MartijndBesten/denckh`, byte-identiek (hash in de build).
+
+## Onderhoud na de afronding (30-11-2026)
+
+- **Status:** de ontwikkelfase is afgesloten. Wijzigingen alleen na concrete feedback of een fout. Actuele status: `HANDOFF.md`; wat er vóór de lancering nog moet: `docs/LANCERING.md`.
+- **Vanzelf:** elke maandag (07:17 UTC) controleert GitHub Actions (`.github/workflows/kerkagenda.yml`) de agenda’s van de kerken, werkt de gegevens bij, test en rolt uit. Handmatig starten kan via Actions → ‘Wekelijkse kerkagenda’ → Run workflow (met ‘publiceer’ aan). Zie `docs/MONITORING.md`.
+- **Een wijziging doen:** `content/` of `src/` aanpassen → `node scripts/build.mjs` → tests (zie boven) → PR naar `main` → na merge de workflow starten met ‘publiceer’ aan → `TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs`.
+- **Bewaakt door de build:** vaste inhoud (`VERPLICHT` in `scripts/build.mjs`: Mattheüs 11:28, Onze Vader, logo-uitleg en de link ernaartoe), het Denckh-logo (hash), dode links en toegankelijkheidsbasis. Opmaakritme staat centraal in de laag ‘Ritme en rust’ onderaan `src/static/css/site.css`.

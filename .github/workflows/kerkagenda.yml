@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publiceer_preview:
-        description: Publiceer de geteste versie op het bestaande previewadres
+        description: Publiceer de geteste versie op komnaardekerk.nu
         type: boolean
         default: false
   pull_request:
