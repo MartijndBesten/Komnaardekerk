@@ -513,6 +513,8 @@ Mag de oecumenische tekst van het Onze Vader zonder toestemming op de site staan
 
 De tekst op de homepage is letterlijk gelijk aan de oecumenische tekst die de Raad van Kerken in Nederland publiceert (raadvankerken.nl/files/2020/01/Onze-Vader.pdf, gecontroleerd 30-11-2026). In dat document en in de zoekresultaten staat geen rechten- of gebruiksvermelding. De tekst wordt breed gebruikt in kerken, maar of hij vrij is voor een publieke website is niet vastgesteld. Nu staat er: ‘oecumenische tekst (Raad van Kerken)’. Advies: kort navragen bij de Raad van Kerken, tegelijk met de NBG-aanvraag (V-003).
 
+**Planning (Martijn, 30-11-2026):** afhandelen vóór de officiële lancering.
+
 **Antwoord**
 
 Nog niet beantwoord.
@@ -535,6 +537,8 @@ Wie leest de nieuwe geloofsteksten inhoudelijk mee voordat de kerken worden bena
 
 Na de redactie van 30-11-2026 staan op de site eigen formuleringen over de verzoening (‘Hij gaf zijn leven voor onze zonden … zodat wij met God verzoend kunnen worden’), zonde en schuld, bekering, de doop, en een beschrijving van eucharistie, communie (inclusief de zegen met gekruiste armen) en avondmaal. Ze zijn zo oecumenisch mogelijk geschreven en gecontroleerd tegen de bekende kerkelijke praktijk, maar geen enkele kerk heeft ze gelezen. Vooral de katholieke beschrijving (communie alleen voor katholieken, zegen met gekruiste armen) en de gezamenlijke geloofskern op Over ons verdienen een blik van een pastoor of pastoraal werker en van een predikant. Zie `docs/REDACTIE-2026-11-30.md`.
 
+**Planning (Martijn, 30-11-2026):** afhandelen vóór de officiële lancering.
+
 **Antwoord**
 
 Nog niet beantwoord.
@@ -545,7 +549,7 @@ Nog niet verwerkt.
 
 ### V-024 — Herkomst en organisatie op Over ons
 
-status: open
+status: verwerkt
 gesteld_door: claude
 datum: 2026-11-30
 
@@ -559,10 +563,10 @@ De herkomst komt uit de opdracht van 30-11-2026. ‘Ontstaan in de Sionkerk’ k
 
 **Antwoord**
 
-Nog niet beantwoord.
+Martijn, 30-11-2026: ‘Het initiatief is ontstaan vanuit betrokkenheid bij de Sionkerk in Houten, met de wens om samen met andere kerken mensen uit te nodigen. Daarmee voorkom je dat je namens de kerkenraad spreekt.’
 
 **Verwerkt in**
 
-Nog niet verwerkt.
+`src/pages/over-ons.mjs` (letterlijk die zin), 30-11-2026. Wie het initiatief draagt (naam, contact) blijft V-002.
 
 ## Beantwoorde en verwerkte vragen
