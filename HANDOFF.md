@@ -1,6 +1,6 @@
 # HANDOFF
 
-status: tweede verbeterslag ‘rust en ruimte’ (korter, rustiger op mobiel, Over ons compact); zie hieronder voor uitrol en controle
+status: tweede verbeterslag ‘rust en ruimte’ live op https://komnaardekerk.nu (PR #13, 30-11-2026); noindex blijft; wacht op V-022 t/m V-024
 next_actor: martijn
 updated: 2026-11-30 (Claude Code-cloudsessie, tweede verbeterslag)
 
@@ -16,6 +16,8 @@ updated: 2026-11-30 (Claude Code-cloudsessie, tweede verbeterslag)
 - Tekstoverzicht: `docs/teksten/2026-11-30-na-rust.md`.
 
 **Tests (lokaal):** build `--check` groen; unit 28/28; browser 36/36.
+
+**Live (30-11-2026, ±09:31 UTC):** PR #13 gemerged (`6a1e01b`), uitrol geslaagd; live `63eb90a` (= `6a1e01b` + automatische kerkagenda-update). Browsertests tegen https://komnaardekerk.nu 36/36; noindex aanwezig; live opgehaalde teksten identiek aan `docs/teksten/2026-11-30-na-rust.md`. Niet getest: Safari en Firefox.
 
 **Open:** V-022, V-023, V-024, V-002, V-003, V-020, V-021 (ongewijzigd).
 
