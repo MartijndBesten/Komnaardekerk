@@ -26,7 +26,7 @@ try {
 const { chromium, devices } = playwright;
 const AXE = await readFile(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 
-const PAGINAS = ['/', '/waarom-naar-de-kerk/', '/voor-het-eerst/', '/kerken/', '/kerken/sionkerk/', '/kerken/t-waal-en-honswijk/', '/ontdek-het-geloof/', '/activiteiten/', '/samen-naar-de-kerk/', '/over-ons/', '/privacy/', '/samen-naar-de-kerk/bedankt/', '/samen-naar-de-kerk/niet-gelukt/'];
+const PAGINAS = ['/', '/waarom-naar-de-kerk/', '/voor-het-eerst/', '/kerken/', '/kerken/sionkerk/', '/kerken/t-waal-en-honswijk/', '/ontdek-het-geloof/', '/activiteiten/', '/samen-naar-de-kerk/', '/over-ons/', '/privacy/', '/samen-naar-de-kerk/niet-gelukt/'];
 const BREEDTES = [320, 360, 390, 768, 1024, 1440];
 
 let geslaagd = 0;
@@ -169,7 +169,7 @@ await scenario('Moeder die uitgeput is (mobiel): kiest "Moe?", leest, wisselt na
   const moe = page.locator('#gevoel-moe');
   await moe.locator('summary').click();
   eis(await moe.evaluate((d) => d.open), 'moe niet open');
-  eis(await moe.getByText('In de kerk hoef je niets te doen. Je mag gewoon zitten en luisteren.').isVisible(), 'tekst niet zichtbaar');
+  eis(await moe.getByText('Een kerkdienst is een uur om te zitten, te luisteren en op adem te komen.').isVisible(), 'tekst niet zichtbaar');
   eis((await moe.getByRole('link', { name: 'Ontdek Jezus' }).count()) === 1, 'vervolgstap Ontdek Jezus ontbreekt');
   eis((await moe.locator('a[href^="https://www.debijbel.nl/"]').count()) === 1, 'Bijbelverwijzing ontbreekt');
   const alleen = page.locator('#gevoel-alleen');
@@ -177,9 +177,9 @@ await scenario('Moeder die uitgeput is (mobiel): kiest "Moe?", leest, wisselt na
   eis(await alleen.evaluate((d) => d.open), 'alleen niet open');
   eis(!(await moe.evaluate((d) => d.open)), 'vorige keuze bleef open (niet exclusief)');
   await page.screenshot({ path: path.join(UIT, 'mobiel-keuze-alleen.png') });
-  await alleen.getByRole('link', { name: /Ga samen/ }).click();
+  await alleen.getByRole('link', { name: /Samen met iemand naar de kerk/ }).click();
   await page.waitForURL(/\/samen-naar-de-kerk\/$/);
-  eis(await page.getByRole('heading', { name: 'Handig om te weten, maar niets moet' }).isVisible(), 'kop met tips niet zichtbaar');
+  eis(await page.getByRole('heading', { name: 'Handig om te weten', exact: true }).isVisible(), 'kop met tips niet zichtbaar');
   eis(page._fouten.length === 0, page._fouten.join('\n'));
   await ctx.close();
 });
@@ -499,16 +499,53 @@ await scenario('Kerkkaartjes: één samenvatting per kerk, klik leidt naar de ei
   }
 });
 
-await scenario('Verwijzing naar Bijbelreis en Raadkoord onderaan elke pagina', async () => {
+await scenario('Redactie: zegen in de zondagochtend, geen formulierbeloftes, parafrases gemarkeerd, vermelding is geen steun', async () => {
+  const { ctx, page } = await nieuwePagina({ viewport: { width: 1280, height: 800 } });
+  await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
+  eis(await page.locator('#ochtend-zegen .ochtend-kop').isVisible(), 'stap ‘De zegen’ ontbreekt');
+  await page.locator('.scene-stip[data-naar="zegen"]').click();
+  await page.waitForTimeout(300);
+  eis((await page.locator('[data-ochtend-scene] svg').getAttribute('data-stap')) === 'zegen', 'zaal toont de zegen niet');
+  const bronnen = page.locator('.keuze-bron');
+  eis((await bronnen.count()) === 11, `verwacht 11 woorden met bron (${await bronnen.count()})`);
+  for (const b of await bronnen.all()) eis(/^Eigen woorden, naar /.test((await b.textContent()).trim()), 'parafrase niet gemarkeerd als eigen woorden');
+  const r = await page.goto(BASIS + '/samen-naar-de-kerk/bedankt/');
+  eis(r.status() === 404, `bedankpagina bestaat terwijl er geen formulier is (${r.status()})`);
+  await page.goto(BASIS + '/samen-naar-de-kerk/niet-gelukt/', { waitUntil: 'domcontentloaded' });
+  eis(/geen contactformulier/i.test(await page.locator('main').textContent()), 'foutpagina noemt een formulier dat er niet is');
+  // het logo op de homepage leidt naar de uitleg
+  await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'De betekenis van ons logo' }).click();
+  await page.waitForURL(/\/over-ons\/#logo-betekenis$/);
+  await page.goto(BASIS + '/over-ons/', { waitUntil: 'domcontentloaded' });
+  eis(/betekent niet dat een kerk dit initiatief ondersteunt/.test(await page.locator('main').textContent()), 'over ons: onderscheid vermelding/steun ontbreekt');
+  const logo = page.locator('#logo-betekenis');
+  eis((await logo.getByRole('heading', { name: 'De betekenis van ons logo' }).count()) === 1, 'over ons: kop logo-uitleg ontbreekt');
+  const merk = logo.locator('svg[data-logo-animatie]');
+  eis(await merk.isVisible(), 'over ons: logo niet zichtbaar bij de uitleg');
+  eis((await merk.getAttribute('aria-label')).includes('wijnrode arm van boven'), 'over ons: logo zonder beschrijving');
+  eis(/God/.test(await merk.locator('.lb-label-god').textContent()) && /mens/.test(await merk.locator('.lb-label-mens').textContent()), 'over ons: God en de mens niet benoemd');
+  await merk.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(9000);
+  for (const deel of ['.lb-god', '.lb-mens', '.lb-licht', '.lb-kern']) {
+    eis((await merk.locator(deel).evaluate((e) => getComputedStyle(e).opacity)) === '1', `over ons: na de animatie is ${deel} niet zichtbaar`);
+  }
+  eis(await page.locator('[data-logo-opnieuw]').isVisible(), 'over ons: knop opnieuw afspelen ontbreekt');
+  for (const zin of JSON.parse(await readFile(path.join(ROOT, 'content', 'logo.json'), 'utf8')).alineas) {
+    eis((await logo.textContent()).replace(/\s+/g, ' ').includes(zin), `over ons: logo-uitleg wijkt af: ${zin.slice(0, 40)}`);
+  }
+  await ctx.close();
+});
+
+await scenario('Verwijzing naar Bijbelreis onderaan elke pagina (Raadkoord niet meer)', async () => {
   const { ctx, page } = await nieuwePagina({ viewport: { width: 390, height: 844 } });
   for (const pad of ['/', '/kerken/', '/privacy/']) {
     await page.goto(BASIS + pad, { waitUntil: 'domcontentloaded' });
     const blok = page.locator('footer .voet-verwant');
-    for (const [naam, url] of [['Bijbelreis', 'https://bijbelreis.nl/'], ['Raadkoord', 'https://raadkoord.nl/']]) {
-      const a = blok.getByRole('link', { name: naam, exact: true });
-      eis((await a.count()) === 1, `${pad}: link naar ${naam} ontbreekt`);
-      eis((await a.getAttribute('href')) === url, `${pad}: ${naam} wijst naar ${await a.getAttribute('href')}`);
-    }
+    const a = blok.getByRole('link', { name: 'Bijbelreis', exact: true });
+    eis((await a.count()) === 1, `${pad}: link naar Bijbelreis ontbreekt`);
+    eis((await a.getAttribute('href')) === 'https://bijbelreis.nl/', `${pad}: Bijbelreis wijst naar ${await a.getAttribute('href')}`);
+    eis((await page.locator('a[href*="raadkoord"]').count()) === 0, `${pad}: Raadkoord staat er nog`);
   }
   await ctx.close();
 });
@@ -570,11 +607,11 @@ await scenario('Zonder JavaScript: alle inhoud, menu en uitklappers bruikbaar', 
   await page.goto(BASIS + '/', { waitUntil: 'networkidle' });
   eis(await page.locator('#hoofdmenu').isVisible(), 'menu niet zichtbaar zonder JavaScript');
   eis(await page.locator('#hoofdmenu a[href="/kerken/"]').isVisible(), 'menu-links niet zichtbaar');
-  eis(await page.getByText('Je mag gewoon komen.').isVisible(), 'onthul-inhoud verborgen zonder JS');
+  eis(await page.locator('.uitnodiging-binnen blockquote').isVisible(), 'onthul-inhoud verborgen zonder JS');
   await page.locator('#gevoel-moe summary').click();
   eis(await page.locator('#gevoel-moe').evaluate((d) => d.open), 'details werkt niet');
   // zondagochtend: gewone lijst met alle stappen, uitklappers werken, keuzes (die JS nodig hebben) verborgen
-  eis((await page.locator('.ochtend-stap').count()) === 6, 'zondagochtend: niet alle stappen');
+  eis((await page.locator('.ochtend-stap').count()) === 7, 'zondagochtend: niet alle stappen');
   for (const st of await page.locator('.ochtend-kop').all()) eis(await st.isVisible(), 'zondagochtend: stap niet zichtbaar zonder JS');
   eis(!(await page.locator('[data-ochtend-keuzes]').isVisible()), 'zondagochtend: keuzes zichtbaar zonder JS');
   eis(!(await page.locator('[data-ochtend-scene]').isVisible()), 'zondagochtend: tekening zonder JS zichtbaar');
@@ -592,8 +629,13 @@ await scenario('Minder beweging: woorden wisselen niet, merk en inhoud direct zi
   eis(w1 === (await page.locator('.wissel').textContent()), 'woord wisselt ondanks minder beweging');
   eis(!(await page.locator('[data-pauze]').isVisible()), 'pauzeknop overbodig bij minder beweging');
   eis(await page.locator('.held-merk-svg').isVisible(), 'merk niet zichtbaar');
-  const o = await page.locator('.niets-lijst li').first().evaluate((el) => getComputedStyle(el).opacity);
+  const o = await page.locator('.uitnodiging-binnen').first().evaluate((el) => getComputedStyle(el).opacity);
   eis(o === '1', `inhoud niet direct zichtbaar (opacity ${o})`);
+  await page.goto(BASIS + '/over-ons/', { waitUntil: 'networkidle' });
+  await page.locator('[data-logo-animatie]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  eis((await page.locator('[data-logo-animatie] .lb-licht').evaluate((e) => getComputedStyle(e).opacity)) === '1', 'logo: licht niet direct zichtbaar bij minder beweging');
+  eis(!(await page.locator('[data-logo-animatie]').evaluate((e) => e.classList.contains('wacht'))), 'logo: beginstand bij minder beweging');
   await ctx.close();
 });
 

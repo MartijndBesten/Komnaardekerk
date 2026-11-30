@@ -127,7 +127,9 @@ function controleerInhoud({ site, kerken, woorden, vragen, initiatieven, fotos, 
   if (!(woorden.woorden?.length >= 6)) fouten.push('woorden.json: minstens zes woorden');
   for (const w of woorden.woorden || []) {
     for (const veld of ['id', 'woord', 'herkenning', 'hoop', 'bijbel', 'code', 'kerk']) if (!w[veld]) fouten.push(`woord '${w.id || '?'}': ${veld} ontbreekt`);
-    if (w.bijbel && !/^vrij naar /.test(w.bijbel)) fouten.push(`woord '${w.id}': Bijbeltekst moet 'vrij naar …' zijn zolang het NBG geen toestemming gaf (V-003)`);
+    // 'hoop' is altijd een eigen weergave (de site toont 'In eigen woorden, naar …'); 'bijbel' is alleen de vindplaats (V-003).
+    if (w.bijbel && !/^(\d )?\p{Lu}[\p{L}’]+ \d+(:\d+(-\d+)?)?$/u.test(w.bijbel)) fouten.push(`woord '${w.id}': 'bijbel' moet alleen een vindplaats zijn, zoals 'Mattheüs 11:28' (V-003)`);
+    if (/[“”"„]/.test(w.hoop || '')) fouten.push(`woord '${w.id}': geen aanhalingstekens in 'hoop'; het is een eigen weergave, geen citaat (V-003)`);
   }
   if (!woorden.woorden.some((w) => w.wissel)) fouten.push('woorden.json: geen woorden gemarkeerd voor de wisseling (wissel: true)');
   for (const v of vragen.vragen) if (!v.vraag || !v.antwoord?.length) fouten.push(`vraag zonder tekst of antwoord: ${v.vraag}`);
@@ -170,7 +172,27 @@ function attrs(tag) {
   return uit;
 }
 
+// Vaste inhoud die nooit ongemerkt mag verdwijnen (besluiten Martijn). Uitbreiden bij nieuwe vaste afspraken.
+// Aanleiding: de logo-uitleg verdween op 27-11-2026 toen /ontwerp/ alleen nog in conceptmodus werd gebouwd.
+export const VERPLICHT = [
+  ['index.html', 'class="uitnodiging"', 'Mattheüs 11:28 op de homepage (besluit 14-11-2026)'],
+  ['index.html', 'id="onze-vader"', 'het Onze Vader op de homepage (besluit 29-11-2026)'],
+  ['index.html', 'href="/over-ons/#logo-betekenis"', 'het logo op de homepage linkt naar de uitleg (wens 30-11-2026)'],
+  ['over-ons/index.html', 'id="logo-betekenis"', 'de betekenis van het logo op Over ons (besluit 30-11-2026, content/logo.json)'],
+  ['over-ons/index.html', 'data-logo-animatie', 'het logo bij de uitleg op Over ons'],
+  ['over-ons/index.html', 'In de kier breekt hemels licht door.', 'de oorspronkelijke logo-uitleg (letterlijk)'],
+  ['over-ons/index.html', 'De ontmoeting zelf is het beeld.', 'de oorspronkelijke logo-uitleg (letterlijk)']
+];
+
+function controleerVerplicht(bestanden, fouten) {
+  for (const [bestand, moet, wat] of VERPLICHT) {
+    const h = bestanden[bestand]?.toString('utf8') || '';
+    if (!h.includes(moet)) fouten.push(`${bestand}: verplichte inhoud ontbreekt: ${wat}`);
+  }
+}
+
 function controleerHtml(bestanden, fouten) {
+  controleerVerplicht(bestanden, fouten);
   const paginas = Object.keys(bestanden).filter((f) => f.endsWith('.html'));
   const idsPerPagina = {};
   for (const f of paginas) {
@@ -235,7 +257,8 @@ async function bouw() {
     vragen: await json('vragen.json'),
     initiatieven: await json('initiatieven.json'),
     fotos: await json('fotos.json'),
-    geloofsbasis: await json('geloofsbasis.json')
+    geloofsbasis: await json('geloofsbasis.json'),
+    logo: await json('logo.json')
   };
   const fouten = [];
   controleerInhoud(ruw, fouten);
@@ -265,7 +288,9 @@ async function bouw() {
 
   const sitemap = [];
   const htmlPaden = [];
-  const allePaginas = PAGINAS.flatMap((mod) => [mod, ...(mod.paginas ? mod.paginas(content) : [])]);
+  const allePaginas = PAGINAS.flatMap((mod) => [mod, ...(mod.paginas ? mod.paginas(content) : [])])
+    // Formulierpagina's alleen bouwen als er een formulier is (redactie 30-11-2026).
+    .filter((mod) => !(mod.pagina?.alleenMetFormulier && content.site.contact.status === 'uit'));
   for (const mod of allePaginas) {
     const pagina = { ...mod.pagina };
     if (pagina.alleenConcept && content.site.modus !== 'concept') continue;

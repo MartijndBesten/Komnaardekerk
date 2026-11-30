@@ -5,17 +5,16 @@ import { raw } from '../lib/html.mjs';
 export const pagina = {
   pad: '/samen-naar-de-kerk/',
   titel: 'Samen naar de kerk',
-  omschrijving: 'Je mag gewoon binnenlopen in een kerk. Alleen of samen met iemand. Een paar dingen die handig zijn om te weten, en de kerken in Houten en omgeving.'
+  omschrijving: 'Samen met iemand naar een kerk in Houten of omgeving: tips, contact met een kerk en andere plekken om kennis te maken.'
 };
 
-// Handig om te weten, maar niets moet: tips, geen stappenplan.
+// Handig om te weten: tips, geen stappenplan. Redactie 30-11-2026: geen begeleiding beloven die niet georganiseerd is.
 const TIPS = [
-  ['Welke kerk?', 'Op de kaart zie je waar de kerken zijn. Bij elke kerk staan de tijden van de diensten.'],
-  ['Samen gaan kan ook', 'Een vriend, een buurvrouw, je partner of je kind. Kerken zijn gewend aan nieuwe gezichten.'],
-  ['Eerst even online kijken?', 'Veel kerken zenden hun diensten uit. Zo zie je alvast hoe het eruitziet, als je dat wilt.'],
-  ['Een paar minuten eerder', 'Dan zoek je rustig een plek. Achterin is prima. Ben je later? Dan schuif je gewoon aan.'],
-  ['Zeggen dat je nieuw bent?', 'Mag, hoeft niet. Je kunt ook gewoon gaan zitten.'],
-  ['Koffie of naar huis', 'Na de dienst kun je blijven voor een kop koffie, of naar huis gaan. Allebei is goed.']
+  ['Met wie?', 'Een vriend, een buurvrouw, je partner of je kind. Samen binnenlopen is vaak makkelijker dan alleen.'],
+  ['Welke kerk?', 'Op de kaart zie je waar de kerken zijn. Bij elke kerk staan de tijden van de diensten en een link naar de eigen website.'],
+  ['Eerst online kijken?', 'Veel kerken zenden hun diensten uit. Zo zie je vooraf hoe het eruitziet.'],
+  ['Op tijd', 'Kom een paar minuten eerder, dan kies je rustig een plek. Ben je later, dan schuif je achteraan aan.'],
+  ['Zeggen dat je nieuw bent?', 'Dat kan bij de deur. Dan kunnen mensen je wegwijs maken.']
 ];
 
 function formulier(ctx) {
@@ -108,14 +107,14 @@ export function inhoud(ctx) {
   return html`
 ${paginaKop({
   boven: 'Samen naar de kerk',
-  titel: 'Je bent welkom. <em>Ook als je voor het eerst komt.</em>',
-  lead: 'Je mag gewoon binnenlopen. Je hoeft niets voor te bereiden. Wil je liever samen met iemand gaan? Dat kan natuurlijk ook.',
+  titel: 'Samen gaan is vaak <em>makkelijker.</em>',
+  lead: 'Neem iemand mee die je kent. Wil je dat iemand van een kerk je ontvangt of met je meegaat? Vraag het dan aan die kerk zelf. Via deze website kun je dat niet aanvragen.',
   lijnNaam: 'samen'
 })}
 
 <section class="voorbereiden" aria-labelledby="handig-kop">
   <div class="voorbereiden-binnen">
-    <h2 class="kop-2" id="handig-kop">Handig om te weten, maar niets moet</h2>
+    <h2 class="kop-2" id="handig-kop">Handig om te weten</h2>
     <ul class="tips-lijst">
       ${TIPS.map(([kop, tekst]) => html`<li class="tip onthul"><h3 class="kop-3">${kop}</h3><p>${tekst}</p></li>`)}
     </ul>
@@ -126,9 +125,8 @@ ${paginaKop({
 <section class="praten" aria-labelledby="contact-kop">
   <div class="praten-binnen">
     <div class="praten-uitleg" id="samen">
-      
       <h2 class="kop-2" id="contact-kop">Een vraag aan een kerk?</h2>
-      <p>Dat hoeft niet, maar het mag. Elke kerk heeft een eigen website met contactgegevens. Je kunt mailen of bellen met je vraag.</p>
+      <p>Elke kerk heeft een eigen website met contactgegevens. Daar kun je terecht met een vraag, of als je een gesprek wilt met een predikant, pastor of pastoor.</p>
       <p><a class="pijllink pijllink--sterk" href="/kerken/">Naar de kerken en hun contactgegevens</a></p>
     </div>
     ${site.contact.status === 'uit' ? '' : html`<div class="praten-formulier">${formulier(ctx)}</div>`}
@@ -139,7 +137,7 @@ ${paginaKop({
   <div class="anders-binnen">
     <div>
       <h2 class="kop-3" id="anders-kop">Ben je nieuwsgierig, maar nog niet toe aan een dienst?</h2>
-      <p>Er zijn ook laagdrempelige plekken om kennis te maken: een maaltijd, een cursus, een avond met vragen.</p>
+      <p>Er zijn ook andere plekken om kennis te maken: een maaltijd, een cursus of een avond waar ruimte is voor vragen.</p>
       <p><a class="pijllink pijllink--sterk" href="/activiteiten/">Bekijk de activiteiten</a></p>
     </div>
     ${hulplijnen(site)}
