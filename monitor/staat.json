@@ -1,6 +1,6 @@
 {
   "sionkerk|https://www.hervormdhouten.nl/": {
-    "hash": "63256f356352c80833f0",
+    "hash": "fb7f0b2dab26e5371f2b",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.hervormdhouten.nl/wijkgericht-werken-en-bijbelkringen/",
@@ -8,7 +8,7 @@
     ]
   },
   "sionkerk|https://www.hervormdhouten.nl/diensten/": {
-    "hash": "b3a90308ae4d8ee78f58",
+    "hash": "d944d03c13dd1febc785",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.hervormdhouten.nl/wijkgericht-werken-en-bijbelkringen/",
@@ -24,7 +24,7 @@
     ]
   },
   "pleinkerk|https://hhghouten.nl/": {
-    "hash": "a9294ae227cd424e28f6",
+    "hash": "91c4f94427606e0e00c5",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://hhghouten.nl/creche"
@@ -38,36 +38,33 @@
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/": {
-    "hash": "1bdf53dbc39dc0bbfe1e",
+    "hash": "3ea344d7346ebd43b0e8",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/kerkdiensten": {
-    "hash": "2527fc7e5246ac22e02e",
+    "hash": "79923ee65e34d322afa8",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren"
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/hoe_vieren_we_onze_kerkdiensten": {
-    "hash": "1683c459e14379fc1cb1",
+    "hash": "047f43fa976765eb5b4d",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/tijdens_kerkdienst/": {
-    "hash": "1148edb837f31c5f5a3f",
+    "hash": "11282aa4b83e5840406d",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
@@ -97,12 +94,12 @@
     ]
   },
   "het-kruispunt|https://www.ngkhetkruispunt.nl/actueel/agenda": {
-    "hash": "0aedbd36fceca0c5a94a",
+    "hash": "5f5d4e98ac8161bd0d53",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/": {
-    "hash": "c1e21d0a0dbab5dca92b",
+    "hash": "d78b43fc9282b9e0954e",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -110,7 +107,7 @@
     ]
   },
   "eskol-kerk|https://eskol-kerk.nl/kerktijden/": {
-    "hash": "2e74e2a6de06b0fd793a",
+    "hash": "8e1b53f2747a0f9f579d",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -118,7 +115,7 @@
     ]
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/": {
-    "hash": "8453e70df02a6a0dd5a9",
+    "hash": "911529e2af67fc0425d9",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -127,7 +124,7 @@
     ]
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/kinderbijbelclub/": {
-    "hash": "8fb420b5dcf146ef7511",
+    "hash": "5ed762ac99b4d3e63917",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -135,7 +132,7 @@
     ]
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/maaltijd/": {
-    "hash": "f68348326c1b218b5ed5",
+    "hash": "d3726b1dd38e6114e50e",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -143,7 +140,7 @@
     ]
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/koffieochtend/": {
-    "hash": "e51e7b1003aa08ea5612",
+    "hash": "cfafd0c5afdf3a70c55b",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://eskol-kerk.nl/kinderbijbeltijd/",
@@ -151,12 +148,12 @@
     ]
   },
   "evangelie-gemeente-houten|https://evangeliegemeentehouten.nl/": {
-    "hash": "bf81be160d4b11e33236",
+    "hash": "b58870e9c142ee08289a",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
   "olv-houten|https://pj23.nl/kerken/houten/": {
-    "hash": "7f64537e32d89066d659",
+    "hash": "bc02bdd8e24dc185d2ad",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/",
@@ -175,7 +172,7 @@
     ]
   },
   "olv-houten|https://pj23.nl/blog/agenda/bijbellezen-nu-3/": {
-    "hash": "0b81cc8dfe0005bb5b91",
+    "hash": "7e58b93e40ea8445c039",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/",
@@ -186,12 +183,12 @@
     ]
   },
   "de-rivier|https://www.derivierhouten.nl/": {
-    "hash": "5fe2305b1f5bf3907d68",
+    "hash": "54f2f0aa58394cde7630",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
   "h-michael-schalkwijk|https://pj23.nl/kerken/schalkwijk/": {
-    "hash": "c91279e2a8fd79e5ef81",
+    "hash": "0c24b319c8139b362b5b",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/",
@@ -201,7 +198,7 @@
     ]
   },
   "olv-t-goy|https://pj23.nl/kerken/t-goy/": {
-    "hash": "11b1c8937263342e48c1",
+    "hash": "f0a0984ef262eb0ea918",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/",
@@ -209,14 +206,14 @@
     ]
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/": {
-    "hash": "b8149faa6650021f74ba",
+    "hash": "bd3d50fd12eaf6c5409c",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
     ]
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/agenda-voor-smartphone/": {
-    "hash": "6fb8c63a367547663056",
+    "hash": "66d42d64df11b834fb36",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
@@ -251,12 +248,12 @@
     ]
   },
   "de-lichtboog|https://www.proefhouten.nl/": {
-    "hash": "05f7147faf47821ea1dc",
+    "hash": "0899d16afc26ce4cd798",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
   "sionkerk|https://www.hervormdhouten.nl/eetjemee/": {
-    "hash": "2456d70f063899c89931",
+    "hash": "54cdbd5bcdcd7aa60e21",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.hervormdhouten.nl/wijkgericht-werken-en-bijbelkringen/",
@@ -272,34 +269,31 @@
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/leerenleeskring/": {
-    "hash": "206be958d2e23c2bb946",
+    "hash": "9f8bcf2fca67f74292b8",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/adventskring_1/": {
-    "hash": "459881a8132722a95055",
+    "hash": "76a2781bfb97b3dab1e2",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/meer_weten_over_geloven_3f/": {
-    "hash": "fcf63c4fefe300397c9b",
+    "hash": "0bf899484ce80cb501c2",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.protestantsegemeentehouten.nl/kinderen_en_jongeren",
-      "https://www.protestantsegemeentehouten.nl/kerkdienst.aspx?lIntNavId=24214&lIntEntityId=497936",
       "https://www.protestantsegemeentehouten.nl/agenda.aspx?lIntNavId=24215&lIntEntityId=420637"
     ]
   },
   "olv-houten|https://pj23.nl/blog/agenda/kerstconcert/": {
-    "hash": "2eeed247740357035d2c",
+    "hash": "bb0d9fbf364d6c0db141",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/",
@@ -310,28 +304,29 @@
     ]
   },
   "h-michael-schalkwijk|https://pj23.nl/blog/viering/kerst-gezinsviering-schalkwijk/": {
-    "hash": "4095ddd601f674eb5b88",
+    "hash": "0480899942d7fca85e05",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/"
+      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
+      "https://pj23.nl/blog/viering/eucharistieviering-153/"
     ]
   },
   "olv-t-goy|https://pj23.nl/blog/viering/kerstavond-t-goy-2/": {
-    "hash": "400b97d06e2943ed8048",
+    "hash": "1c283b12c11f5337eec3",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/"
     ]
   },
   "h-michael-schalkwijk|https://pj23.nl/blog/viering/kerstdag-schalkwijk/": {
-    "hash": "0ed44bcb27291f2d1257",
+    "hash": "6f331ca60395da82ab35",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://pj23.nl/wat-wij-doen/voor-jongeren/"
     ]
   },
   "sionkerk|https://www.hervormdhouten.nl/feed/": {
-    "hash": "d23eab092513485fe54b",
+    "hash": "98bb883a541290eaa947",
     "laatstGecontroleerd": "2026-11-30",
     "links": [
       "https://www.hervormdhouten.nl/gebedsavonden/"
@@ -363,7 +358,7 @@
     "links": []
   },
   "de-lichtboog|https://www.delichtboog.nl/artikelen/rss.xml": {
-    "hash": "47e2ed7e519af130d50a",
+    "hash": "56404261eafd7a8fa346",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
@@ -383,12 +378,12 @@
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/feed/": {
-    "hash": "bbbe19bff8fd8e3a01a8",
+    "hash": "7f53ec7372635c33d8da",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/comments/feed/": {
-    "hash": "3cb378db71b091c51c0a",
+    "hash": "64eaf5d8111a0b3e58bb",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   },
@@ -438,7 +433,7 @@
     "links": []
   },
   "maranatha-gemeente-houten|https://calendar.google.com/calendar/ical/q0un3r0lmagnqmkk96g29ucnos%40group.calendar.google.com/public/basic.ics": {
-    "hash": "1893b4d3abb58d59ae21",
+    "hash": "a4c195120ea80931e2e9",
     "laatstGecontroleerd": "2026-11-30",
     "links": []
   }
