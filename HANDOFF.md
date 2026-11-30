@@ -1,6 +1,6 @@
 # HANDOFF
 
-status: bezoekerscontrole verwerkt; ontwikkeling bevroren tot de feedbackronde (besluit Martijn 30-11-2026); zie hieronder voor uitrol
+status: live op https://komnaardekerk.nu (PR #15); ontwikkeling bevroren tot de feedbackronde (besluit Martijn 30-11-2026); noindex blijft
 next_actor: martijn
 updated: 2026-11-30 (Claude Code-cloudsessie, bezoekerscontrole)
 
@@ -16,6 +16,8 @@ updated: 2026-11-30 (Claude Code-cloudsessie, bezoekerscontrole)
 - V-024 verwerkt: Over ons zegt nu letterlijk ‘Het initiatief is ontstaan vanuit betrokkenheid bij de Sionkerk in Houten, met de wens om samen met andere kerken mensen uit te nodigen.’
 - V-022 en V-023 gemarkeerd als ‘vóór de lancering’ (`VRAGEN.md`, `docs/LANCERING.md`).
 - Feedbackplan voor kerken en niet-kerkgangers: `docs/FEEDBACK.md`.
+
+**Live (30-11-2026, ±10:43 UTC):** PR #15 gemerged (`3ced9e9`), uitrol geslaagd; live `4fbd132` (= `3ced9e9` + automatische kerkagenda-update). Browsertests tegen https://komnaardekerk.nu 36/36 (incl. menu en twee knoppen in het eerste scherm); noindex aanwezig. Tekstoverzicht van deze stand: `docs/teksten/2026-11-30-stand-feedbackronde.md`. Niet getest: Safari en Firefox.
 
 **Bevroren:** tot de feedbackronde alleen nog de automatische kerkagenda-update en herstel van fouten. Volgende stap: Martijn verzamelt feedback volgens `docs/FEEDBACK.md`.
 
