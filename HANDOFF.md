@@ -1,6 +1,6 @@
 # HANDOFF
 
-status: redactionele en inhoudelijke verbeterslag op komnaardekerk.nu, met de betekenis van het logo terug op Over ons; zie hieronder voor uitrol en controle
+status: redactie, logo-uitleg en logo-animatie live op https://komnaardekerk.nu (PR #11, 30-11-2026); noindex blijft; wacht op V-022 t/m V-024
 next_actor: martijn
 updated: 2026-11-30 (Claude Code-cloudsessie, redactie en logo-uitleg)
 
@@ -25,6 +25,8 @@ updated: 2026-11-30 (Claude Code-cloudsessie, redactie en logo-uitleg)
 **Gewijzigde bestanden:** `content/woorden.json`, `content/vragen.json`, `content/site.json`, nieuw `content/logo.json`; `src/pages/home.mjs`, `ontdek.mjs`, `waarom.mjs`, `voor-het-eerst.mjs`, `samen.mjs`, `over-ons.mjs`, `privacy.mjs`, `extra.mjs`, `kerken.mjs`, `ontwerp.mjs`; `src/lib/onderdelen.mjs`, `layout.mjs`, `zondag-scene.mjs`; `src/static/css/site.css`; `scripts/build.mjs`, `scripts/test-browser.mjs`; `test/build.test.mjs`, `test/headers.test.mjs`; `dist/`; docs (`REDACTIE-2026-11-30.md`, `teksten/`), `CLAUDE.md`, `PROJECT.md`, `VRAGEN.md`.
 
 **Tests (lokaal):** build `--check` groen; unit 28/28 (incl. mutatie ‘logo-uitleg weg’); browser 36/36 (12 pagina’s × 6 breedtes, axe, kaart, filters, kerkpagina’s, zondagochtend met zegen, logo-uitleg, 404 bedankpagina). Visueel gecontroleerd: logo-uitleg en zegen op 390 en 1440 px.
+
+**Live (30-11-2026, ±08:35 UTC):** PR #11 gemerged (squash `f51c897`), uitrol via de workflow geslaagd; live versie `4de4d89` (= `f51c897` + de automatische kerkagenda-update). Livecontrole: browsertests tegen https://komnaardekerk.nu 36/36; `x-robots-tag: noindex` aanwezig; `/samen-naar-de-kerk/bedankt/` geeft 404; de live opgehaalde teksten zijn identiek aan `docs/teksten/2026-11-30-na-redactie.md`. Niet getest: Safari en Firefox.
 
 **Niet gedaan / open:** V-022 (rechten Onze Vader), V-023 (theologische meeleesronde door kerken), V-024 (herkomst en organisatie op Over ons), V-002, V-003, V-020, V-021. Bibliotheek: geen nieuwe bouwsteen; de les ‘vaste inhoud bewaken met een VERPLICHT-lijst in de build’ staat in dit project (geen aparte bibliotheek-PR gemaakt).
 
