@@ -4,6 +4,10 @@ status: ontwikkelfase afgesloten (30-11-2026). Definitieve versie voor de feedba
 next_actor: martijn
 updated: 2026-12-01 (Claude Code-cloudsessie, reactieformulier voor kerken)
 
+## Contactadressen op de site (2026-12-01)
+
+**Opdracht Martijn:** beide mailadressen op de site. `content/site.json` → `contact.emailInitiatief` (info@: vragen, reacties en meedenken over het initiatief) en `contact.emailWebsite` (denckh@: correcties, aanvullingen en technische vragen over de website), rolverdeling uit de kennismakingsnotitie. Op Over ons (`#contact`), als correctieregel op elke kerkpagina, in de privacyverklaring (info@) en via ‘Contact’ in de voet. De publicatiepoort meldt ‘contactadres ontbreekt’ niet meer. Tests: unit 40/40, browser 44/44 (nieuw: contactadressen). **Let op:** info@ is nog niet getest (V-025); stuur er zelf een testmail naartoe.
+
 ## Reactie- en bevestigingspagina voor de kerken (2026-12-01)
 
 **Opdracht Martijn:** eenvoudige pagina waarmee kerken (via Gerard) in 1–2 minuten hun vermelding controleren, instemming geven en betrokkenheid aangeven; algemene link + link per kerk; mail naar denckh@komnaardekerk.nu; ontvangstbevestiging; beveiligd overzicht per kerk; geen automatische verwerking; spam- en dubbelbescherming; geen openbare lijst; mailtekst voor Gerard. Zelf geen uitnodigingen versturen.

@@ -3230,7 +3230,8 @@ button[disabled] {
   font-size: 0.8125rem;
   color: var(--inkt-2);
 }
-.kerk-controle {
+.kerk-controle,
+.kerk-correctie {
   margin-top: 1.25rem !important;
   font-size: 0.8125rem;
   color: var(--inkt-2);
@@ -3990,7 +3991,8 @@ main :where(p, li, dd, blockquote) {
 .act-meta {
   font-size: 1rem;
 }
-.kerk-controle {
+.kerk-controle,
+.kerk-correctie {
   font-size: 0.875rem;
 }
 
@@ -4265,4 +4267,20 @@ main .meedoen {
 }
 .meedoen-noot {
   max-width: none;
+}
+
+/* ---------- contactadressen op Over ons (1-12-2026) ---------- */
+.contactlijst div {
+  padding: 0.4rem 0;
+}
+.contactlijst dt {
+  color: var(--inkt-2);
+}
+.contactlijst dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.kerk-controle + .kerk-correctie {
+  margin-top: 0.35rem !important;
 }

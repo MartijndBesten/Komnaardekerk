@@ -102,7 +102,7 @@ export function paginas(content) {
 <nav class="kruimel" aria-label="Kruimelpad"><div class="kruimel-binnen"><a href="/kerken/">← Alle kerken</a></div></nav>
 <section class="kerkpagina">
   <div class="kerkpagina-binnen">
-    ${kerkDetail(kerk, { concept })}
+    ${kerkDetail(kerk, { concept, correctieMail: ctx.site.contact.emailWebsite })}
   </div>
 </section>
 <section class="kerkpagina-verder" aria-labelledby="verder-kop">

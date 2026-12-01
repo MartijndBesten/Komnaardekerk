@@ -665,6 +665,18 @@ await scenario('Privacy: geen cookies, geen opslag, geen verzoeken naar andere d
   await ctx.close();
 });
 
+await scenario('Contactadressen: Over ons, voet en kerkpagina noemen info@ en denckh@ met de juiste rol', async () => {
+  const { ctx, page } = await nieuwePagina({ viewport: { width: 390, height: 844 } });
+  await page.goto(BASIS + '/kerken/pleinkerk/', { waitUntil: 'networkidle' });
+  eis((await page.locator('.kerk-correctie a[href="mailto:denckh@komnaardekerk.nu"]').count()) === 1, 'correctieadres ontbreekt op de kerkpagina');
+  await page.locator('.voet-nav a[href="/over-ons/#contact"]').click();
+  await page.waitForURL('**/over-ons/#contact');
+  const contact = (await page.locator('.contactlijst').textContent()).replace(/\s+/g, ' ');
+  eis(/initiatief\s*info@komnaardekerk\.nu/.test(contact) && /website\s*denckh@komnaardekerk\.nu/.test(contact), `contactlijst klopt niet: ${contact}`);
+  eis((await page.locator('#contact').evaluate((e) => e.getBoundingClientRect().top)) < 844, 'anker #contact niet in beeld');
+  await ctx.close();
+});
+
 // ---------- Reacties van kerken (/meedoen/ en /beheer/) ----------
 // Schrijft reacties en (nep)mail: alleen tegen de lokale server of de bundel, nooit tegen de live site.
 if (!extern) {

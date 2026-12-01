@@ -34,7 +34,7 @@ function logoBetekenis(logo) {
 </section>`;
 }
 
-export function inhoud({ fotos, kerken, logo }) {
+export function inhoud({ fotos, kerken, logo, site }) {
   return html`
 ${paginaKop({
   boven: 'Over ons',
@@ -67,6 +67,13 @@ ${logoBetekenis(logo)}
   <div class="tekstpagina-binnen">
     <h2 class="kop-3" id="status">Waar komt de informatie vandaan?</h2>
     <p>Tijden, adressen en activiteiten komen van de websites van de kerken en organisatoren, met bron en controledatum. Kijk bij twijfel in hun agenda. Een vermelding betekent niet dat een kerk dit initiatief ondersteunt.</p>
+
+    <h2 class="kop-3" id="contact">Contact</h2>
+    <dl class="contactlijst">
+      <div><dt>Vragen, reacties of meedenken over het initiatief</dt><dd><a href="mailto:${site.contact.emailInitiatief}">${site.contact.emailInitiatief}</a></dd></div>
+      <div><dt>Correcties, aanvullingen en technische vragen over de website</dt><dd><a href="mailto:${site.contact.emailWebsite}">${site.contact.emailWebsite}</a></dd></div>
+    </dl>
+    <p class="klein">Voor een gesprek of een vraag aan een kerk kun je het best bij de <a href="/kerken/">kerk zelf</a> terecht.</p>
   </div>
 </section>
 `;

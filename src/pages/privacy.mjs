@@ -47,6 +47,9 @@ ${paginaKop({
 
     <h2 class="kop-3">Links naar andere sites</h2>
     <p>Op andere sites, zoals die van een kerk, OpenStreetMap of debijbel.nl, gelden hun eigen privacyregels.</p>
+
+    ${site.contact.emailInitiatief ? html`<h2 class="kop-3">Vragen over privacy?</h2>
+    <p>Mail naar <a href="mailto:${site.contact.emailInitiatief}">${site.contact.emailInitiatief}</a>. Je kunt ook vragen welke gegevens we van je hebben, of ze laten verbeteren of verwijderen.</p>` : ''}
   </div>
 </section>
 `;

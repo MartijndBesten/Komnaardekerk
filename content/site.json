@@ -9,7 +9,9 @@
     "_uitleg": "status: 'uit' = geen formulier. 'voorbeeld' = formulier ingeklapt als voorbeeld, verstuurt niets (alleen concept). 'aan' = verstuurt naar /api/contact. Pas op 'aan' als er een verantwoordelijke organisatie is en de opvolging echt geregeld is (VRAGEN V-002, V-004).",
     "status": "uit",
     "reactietermijn": "binnen een paar dagen",
-    "emailInitiatief": null
+    "emailInitiatief": "info@komnaardekerk.nu",
+    "emailWebsite": "denckh@komnaardekerk.nu",
+    "_adressen": "Besluit Martijn 1-12-2026: beide adressen op de site. info@ = vragen, reacties en meedenken over het initiatief; denckh@ = correcties, aanvullingen en technische vragen over de website (rolverdeling uit de kennismakingsnotitie). Staan op Over ons (#contact), op elke kerkpagina (correcties), in de privacyverklaring en via 'Contact' in de voet."
   },
   "reacties": {
     "_uitleg": "Reactieformulier voor kerken op /meedoen/ en /meedoen/<kerk>/ (opdracht Martijn 1-12-2026, voor Gerard). status 'aan' = formulier actief; 'uit' = de Worker weigert reacties. Reacties worden opgeslagen in de Durable Object 'Reacties' van de Worker en gemaild naar mailAan via SMTP van de mailbox 'afzender' bij Theory7 (wachtwoord: Cloudflare Secret SMTP_WACHTWOORD). Overzicht: /beheer/, inloggen met een eenmalige link per mail voor de adressen in 'beheerders' (extra persoonlijke adressen via Secret BEHEER_EXTRA, kommagescheiden, niet in Git).",
