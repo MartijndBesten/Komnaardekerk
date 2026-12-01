@@ -12,7 +12,8 @@ import { createRequire } from 'node:module';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { maakServer } from './serve.mjs';
+import { maakServer, mailserver, reactiesNamespace } from './serve.mjs';
+import { leesBericht } from './test-hulp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UIT = path.join(ROOT, 'test-resultaten');
@@ -26,7 +27,7 @@ try {
 const { chromium, devices } = playwright;
 const AXE = await readFile(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 
-const PAGINAS = ['/', '/waarom-naar-de-kerk/', '/voor-het-eerst/', '/kerken/', '/kerken/sionkerk/', '/kerken/t-waal-en-honswijk/', '/ontdek-het-geloof/', '/activiteiten/', '/samen-naar-de-kerk/', '/over-ons/', '/privacy/', '/samen-naar-de-kerk/niet-gelukt/'];
+const PAGINAS = ['/', '/waarom-naar-de-kerk/', '/voor-het-eerst/', '/kerken/', '/kerken/sionkerk/', '/kerken/t-waal-en-honswijk/', '/ontdek-het-geloof/', '/activiteiten/', '/samen-naar-de-kerk/', '/over-ons/', '/privacy/', '/samen-naar-de-kerk/niet-gelukt/', '/meedoen/', '/meedoen/sionkerk/', '/meedoen/bedankt/'];
 const BREEDTES = [320, 360, 390, 768, 1024, 1440];
 
 let geslaagd = 0;
@@ -50,6 +51,7 @@ await mkdir(UIT, { recursive: true });
 // Server: standaard (formulier 'uit' aan serverkant) en één met het formulier 'aan'.
 const extern = process.env.TEST_BASE_URL;
 // TEST_BUNDEL=1: test de uit te rollen Worker-bundel (.uitrol/komnaardekerk.mjs) in plaats van dist/.
+if (process.env.TEST_BUNDEL) await import('./cloudflare-nep.mjs');
 const bundel = process.env.TEST_BUNDEL ? await import(path.join(ROOT, '.uitrol/komnaardekerk.mjs')) : null;
 if (bundel) console.log('Test tegen de Worker-bundel .uitrol/komnaardekerk.mjs');
 const server = maakServer({ bundel });
@@ -663,12 +665,123 @@ await scenario('Privacy: geen cookies, geen opslag, geen verzoeken naar andere d
   await ctx.close();
 });
 
+// ---------- Reacties van kerken (/meedoen/ en /beheer/) ----------
+// Schrijft reacties en (nep)mail: alleen tegen de lokale server of de bundel, nooit tegen de live site.
+if (!extern) {
+  console.log('\nReacties van kerken');
+  const reactiesVoor = () => reactiesNamespace.opslag.lijst();
+
+  await scenario('Telefoon: directe link van een kerk, gegevens zichtbaar, binnen een minuut verstuurd met bevestiging', async () => {
+    const { ctx, page } = await nieuwePagina({ ...devices['iPhone 13'] });
+    const voor = reactiesVoor().length;
+    mailserver.postvak.length = 0;
+    const r = await page.goto(BASIS + '/meedoen/sionkerk/', { waitUntil: 'networkidle' });
+    eis(/noindex/.test(r.headers()['x-robots-tag'] || ''), 'meedoen zonder noindex');
+    eis((await page.locator('#kerk').inputValue()) === 'sionkerk', 'kerk niet vooraf geselecteerd');
+    const info = page.locator('[data-kerk-info="sionkerk"]');
+    eis(await info.isVisible(), 'kerkgegevens niet zichtbaar');
+    eis(/Eikenhout 221/.test(await info.textContent()), 'adres ontbreekt');
+    eis((await info.locator('a[href="/kerken/sionkerk/"]').count()) === 1, 'link naar kerkpagina ontbreekt');
+    eis((await page.locator('[data-kerk-info]:visible').count()) === 1, 'meer dan één kerk zichtbaar');
+    eis(/financiële bijdragen/.test(await page.locator('main').textContent()), 'zin over financiële bijdragen ontbreekt');
+    const start = Date.now();
+    await page.getByLabel('Ja, akkoord').check();
+    await page.getByLabel('Op de hoogte blijven').check();
+    await page.getByLabel('Naam').fill('Test Kerkenraad');
+    await page.getByLabel('E-mailadres').fill('scriba@example.nl');
+    await page.getByLabel('Functie').fill('scriba');
+    await page.waitForTimeout(2600); // minimale invultijd (botrem)
+    await page.getByRole('button', { name: 'Verstuur reactie' }).click();
+    await page.locator('[data-bedankt]').waitFor({ state: 'visible' });
+    eis(/Uw reactie voor Sionkerk is goed aangekomen/.test(await page.locator('[data-bedankt]').textContent()), 'bevestiging noemt de kerk niet');
+    eis(Date.now() - start < 60_000, 'invullen duurde langer dan een minuut');
+    eis(reactiesVoor().length === voor + 1, 'reactie niet opgeslagen');
+    eis(mailserver.postvak.some((m) => m.aan[0] === 'denckh@komnaardekerk.nu'), 'geen mail aan denckh@');
+    eis(mailserver.postvak.some((m) => m.aan[0] === 'scriba@example.nl'), 'geen ontvangstbevestiging');
+    // Dubbel versturen (terug en opnieuw) maakt geen tweede reactie.
+    const dubbel = await page.evaluate(async () => {
+      const f = new URLSearchParams(new FormData(document.querySelector('[data-meedoenformulier]')));
+      const r = await fetch('/api/reactie', { method: 'POST', headers: { Accept: 'application/json' }, body: f });
+      return r.json();
+    });
+    eis(dubbel.dubbel === true && reactiesVoor().length === voor + 1, 'dubbele inzending opgeslagen');
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    eis(sw <= 390, 'horizontaal scrollen');
+    eis(page._fouten.length === 0, `fouten: ${page._fouten.join('\n')}`);
+    await ctx.close();
+  });
+
+  await scenario('Desktop: algemene link, kerk kiezen toont gegevens, aanpassingen vragen om toelichting', async () => {
+    const { ctx, page } = await nieuwePagina({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASIS + '/meedoen/', { waitUntil: 'networkidle' });
+    eis((await page.locator('[data-kerk-info]:visible').count()) === 0, 'kerk zichtbaar zonder keuze');
+    eis(!/Akkoord|Nog geen reactie|Overleg gewenst/.test(await page.locator('main').textContent()), 'pagina toont reactiestatussen');
+    await page.selectOption('#kerk', 'de-lichtboog');
+    eis(await page.locator('[data-kerk-info="de-lichtboog"]').isVisible(), 'gegevens na keuze niet zichtbaar');
+    await page.getByLabel('Ja, met enkele aanpassingen').check();
+    await page.getByLabel('Naam').fill('Test Lichtboog');
+    await page.getByLabel('E-mailadres').fill('test@lichtboog.example.invalid');
+    await page.waitForTimeout(2600);
+    const voor = reactiesVoor().length;
+    await page.getByRole('button', { name: 'Verstuur reactie' }).click();
+    await page.waitForTimeout(400);
+    eis(reactiesVoor().length === voor, 'verstuurd zonder toelichting bij aanpassingen');
+    eis(await page.locator('#opmerking').evaluate((e) => e.required && !e.validity.valid), 'toelichting niet verplicht gemaakt');
+    await page.getByLabel(/Opmerkingen, correcties/).fill('De middagdienst begint om 11.30 uur.');
+    await page.getByRole('button', { name: 'Verstuur reactie' }).click();
+    await page.locator('[data-bedankt]').waitFor({ state: 'visible' });
+    eis(reactiesVoor()[0].vermelding === 'aanpassingen' && reactiesVoor()[0].kerk === 'de-lichtboog', 'reactie klopt niet');
+    eis(page._fouten.length === 0, `fouten: ${page._fouten.join('\n')}`);
+    await ctx.close();
+  });
+
+  await scenario('Zonder JavaScript: versturen werkt en leidt naar de bedankpagina', async () => {
+    const { ctx, page } = await nieuwePagina({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    await page.goto(BASIS + '/meedoen/pleinkerk/', { waitUntil: 'networkidle' });
+    eis(await page.locator('[data-kerk-info="pleinkerk"]').isVisible(), 'kerkgegevens niet zichtbaar zonder JS');
+    await page.getByLabel('We willen graag eerst overleggen').check();
+    await page.getByLabel('Naam').fill('Test Zonder JS');
+    await page.getByLabel('E-mailadres').fill('zonderjs@pleinkerk.example.invalid');
+    await page.getByRole('button', { name: 'Verstuur reactie' }).click();
+    await page.waitForURL('**/meedoen/bedankt/?kerk=pleinkerk');
+    eis(/Hartelijk/.test(await page.locator('h1').textContent()), 'geen bedankpagina');
+    eis(reactiesVoor()[0].kerk === 'pleinkerk', 'reactie niet opgeslagen');
+    await ctx.close();
+  });
+
+  await scenario('Beheer: inloggen met link uit de mail, overzicht per kerk op telefoon, axe zonder schendingen', async () => {
+    const { ctx, page } = await nieuwePagina({ ...devices['iPhone 13'] });
+    await page.goto(BASIS + '/beheer/', { waitUntil: 'networkidle' });
+    eis(!/scriba@example\.nl/.test(await page.content()), 'persoonsgegevens zonder inloggen zichtbaar');
+    mailserver.postvak.length = 0;
+    await page.getByLabel('Uw e-mailadres').fill('denckh@komnaardekerk.nu');
+    await page.getByRole('button', { name: 'Stuur mij een inloglink' }).click();
+    await page.waitForURL('**/beheer/inloggen');
+    const melding = (await page.textContent('main')).replace(/\s+/g, ' ');
+    eis(/inloglink naartoe gestuurd/.test(melding), `geen melding na aanvragen: ${page.url()} ${melding.slice(0, 300)}`);
+    const link = leesBericht(mailserver.postvak.at(-1).data).tekst.match(/https?:\/\/\S+/)[0].replace(/^https?:\/\/[^/]+/, BASIS);
+    await page.goto(link);
+    await page.getByRole('button', { name: 'Open het overzicht' }).click();
+    await page.waitForURL('**/beheer/');
+    const tekst = await page.textContent('main');
+    eis(/Reacties van de kerken/.test(tekst) && /Akkoord: 1/.test(tekst.replace(/\s+/g, ' ')), `overzicht klopt niet: ${tekst.slice(0, 300)}`);
+    eis(/scriba@example\.nl/.test(tekst), 'contactpersoon ontbreekt');
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    eis(sw <= 390, `horizontaal scrollen in beheer (${sw})`);
+    const schendingen = await axe(page);
+    eis(schendingen.length === 0, `axe beheer:\n${schendingen.join('\n')}`);
+    await page.screenshot({ path: path.join(UIT, 'mobiel-beheer.png'), fullPage: true });
+    eis(page._fouten.length === 0, `fouten: ${page._fouten.join('\n')}`);
+    await ctx.close();
+  });
+}
+
 // ---------- 3. Schermafbeeldingen voor visuele beoordeling ----------
 console.log('\nSchermafbeeldingen');
 await scenario('Volledige pagina’s op telefoon (390) en desktop (1440) vastgelegd', async () => {
   for (const [naam, opties] of [['mobiel', { viewport: { width: 390, height: 844 } }], ['desktop', { viewport: { width: 1440, height: 900 } }]]) {
     const { ctx, page } = await nieuwePagina(opties);
-    for (const pad of PAGINAS.slice(0, 10)) {
+    for (const pad of [...PAGINAS.slice(0, 10), '/meedoen/sionkerk/']) {
       await page.goto(BASIS + pad, { waitUntil: 'networkidle' });
       await alleOnthullen(page);
       await page.waitForTimeout(2200);

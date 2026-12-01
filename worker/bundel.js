@@ -3,10 +3,42 @@
 // uploaden van static assets (bouwsteen B99). Officieel domein: https://komnaardekerk.nu
 // (www en het oude subdomein sturen met 301 door). Gebouwd met scripts/bundel.mjs.
 
+import { DurableObject } from 'cloudflare:workers';
+import { connect } from 'cloudflare:sockets';
 import { BESTANDEN, HEADERS, VERSIE, OMLEIDEN } from '../.uitrol/bestanden.mjs';
 import { headersVoor } from './headers.js';
 import { verwerk } from './verwerk.js';
 import { omleiding as omleidingVoor } from './omleiding.js';
+import { verwerkReactie } from './meedoen.js';
+import { behandelBeheer } from './beheer.js';
+import { ReactieOpslag } from './opslag.js';
+import { INSTELLINGEN, KERKEN } from './instellingen.js';
+
+// Reacties van kerken (/meedoen/): opslag in een SQLite-Durable Object (Free-plan). Methoden via RPC.
+export class Reacties extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.opslag = new ReactieOpslag(ctx.storage.sql);
+  }
+  tel(...a) { return this.opslag.tel(...a); }
+  bewaar(...a) { return this.opslag.bewaar(...a); }
+  zetMail(...a) { return this.opslag.zetMail(...a); }
+  lijst() { return this.opslag.lijst(); }
+  markeer(...a) { return this.opslag.markeer(...a); }
+  verwijder(...a) { return this.opslag.verwijder(...a); }
+  bewaarInlogcode(...a) { return this.opslag.bewaarInlogcode(...a); }
+  gebruikInlogcode(...a) { return this.opslag.gebruikInlogcode(...a); }
+  bewaarSessie(...a) { return this.opslag.bewaarSessie(...a); }
+  sessie(...a) { return this.opslag.sessie(...a); }
+  beeindigSessie(...a) { return this.opslag.beeindigSessie(...a); }
+}
+
+// Verbinding met de mailserver (TLS, poort 465). In tests vervangen door env.__verbind.
+const verbindTls = async ({ host, port }) => {
+  const socket = connect({ hostname: host, port }, { secureTransport: 'on', allowHalfOpen: false });
+  await socket.opened;
+  return socket;
+};
 
 const TYPES = {
   html: 'text/html; charset=utf-8',
@@ -44,7 +76,7 @@ function serveer(bestandPad, host, status = 200, urlPad = bestandPad) {
   return new Response(body, { status, headers });
 }
 
-export async function behandel(request, env = {}) {
+export async function behandel(request, env = {}, ctx = null) {
   const url = new URL(request.url);
   const naar = omleidingVoor(url, env, OMLEIDEN);
   if (naar) return new Response(null, { status: 301, headers: { Location: naar, 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' } });
@@ -61,8 +93,12 @@ export async function behandel(request, env = {}) {
       });
     return verwerk(request, env, { maakMail: (...a) => maakMail(...a) });
   }
+  const deps = { kerken: KERKEN, instellingen: INSTELLINGEN, verbind: env.__verbind || verbindTls, wacht: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null };
+  if (url.pathname === '/api/reactie') return verwerkReactie(request, env, deps);
+  if (url.pathname === '/beheer' || url.pathname.startsWith('/beheer/')) return behandelBeheer(request, env, deps);
   if (url.pathname === '/versie.json') {
-    return new Response(JSON.stringify(VERSIE), {
+    const reacties = { formulier: INSTELLINGEN.status === 'aan' && !!env.REACTIES, mailIngesteld: !!env.SMTP_WACHTWOORD };
+    return new Response(JSON.stringify({ ...VERSIE, reacties }), {
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }
     });
   }
@@ -87,5 +123,5 @@ export async function behandel(request, env = {}) {
 }
 
 export default {
-  fetch: (request, env) => behandel(request, env)
+  fetch: (request, env, ctx) => behandel(request, env, ctx)
 };

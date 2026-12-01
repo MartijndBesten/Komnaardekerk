@@ -1,5 +1,5 @@
 /* komnaardekerk.nu — kleine, losse verbeteringen. Alles werkt ook zonder dit script.
-   Geen cookies, geen opslag, geen externe verzoeken (behalve het formulier naar /api/contact). */
+   Geen cookies, geen opslag, geen externe verzoeken (behalve formulieren naar /api/contact en /api/reactie). */
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -533,6 +533,77 @@
         });
     });
   }
+  /* ---------- reactie van een kerk (/meedoen/) ---------- */
+  var mform = document.querySelector('[data-meedoenformulier]');
+  if (mform) {
+    var mstart = mform.querySelector('[data-starttijd]');
+    if (mstart) mstart.value = String(Date.now());
+    var keuze = mform.querySelector('[data-kerkkeuze]');
+    var toonKerk = function () {
+      alle('[data-kerk-info]', mform).forEach(function (el) {
+        el.hidden = el.getAttribute('data-kerk-info') !== keuze.value;
+      });
+    };
+    keuze.addEventListener('change', toonKerk);
+    toonKerk();
+    // 'Met enkele aanpassingen': dan is de toelichting verplicht.
+    var opm = mform.querySelector('#opmerking');
+    var opmLabel = mform.querySelector('[data-opmerking-label]');
+    var zetVerplicht = function () {
+      var aanpassen = mform.querySelector('[data-vermelding][value="aanpassingen"]').checked;
+      opm.required = aanpassen;
+      opmLabel.textContent = aanpassen ? '(graag kort welke)' : '(niet verplicht)';
+    };
+    alle('[data-vermelding]', mform).forEach(function (r) {
+      r.addEventListener('change', zetVerplicht);
+    });
+    var mfout = mform.querySelector('[data-foutoverzicht]');
+    var mbedankt = document.querySelector('[data-bedankt]');
+    var mknop = mform.querySelector('[data-verstuur]');
+    var toonFout = function (tekst) {
+      mfout.querySelector('[data-foutmelding]').textContent = tekst;
+      mfout.hidden = false;
+      mfout.focus();
+    };
+    mform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      zetVerplicht();
+      if (!mform.checkValidity()) {
+        mform.reportValidity();
+        return;
+      }
+      mfout.hidden = true;
+      mknop.disabled = true;
+      mknop.textContent = 'Bezig met versturen…';
+      fetch(mform.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(mform)) })
+        .then(function (r) {
+          return r.json().catch(function () {
+            return { ok: false };
+          });
+        })
+        .then(function (a) {
+          if (!a || !a.ok) throw new Error((a && a.melding) || 'mislukt');
+          var kerkNaam = keuze.options[keuze.selectedIndex].text.replace(/\s*\([^)]*\)$/, '');
+          mbedankt.querySelector('[data-bedankt-tekst]').textContent = a.dubbel
+            ? 'Deze reactie voor ' + kerkNaam + ' hadden we al ontvangen. Hij is niet dubbel opgeslagen.'
+            : 'Uw reactie voor ' + kerkNaam + ' is goed aangekomen.';
+          mform.hidden = true;
+          mbedankt.hidden = false;
+          mbedankt.focus();
+          window.scrollTo({ top: mbedankt.getBoundingClientRect().top + window.pageYOffset - 100 });
+        })
+        .catch(function (fout) {
+          mknop.disabled = false;
+          mknop.textContent = 'Verstuur reactie';
+          toonFout(fout && fout.message && fout.message !== 'mislukt' && !/fetch|network/i.test(fout.message)
+            ? fout.message
+            : 'Versturen is niet gelukt. Controleer uw internetverbinding en probeer het nog eens.');
+        });
+    });
+  }
+  var dubbelMelding = document.querySelector('[data-bedankt-dubbel]');
+  if (dubbelMelding && /[?&]dubbel=1/.test(location.search)) dubbelMelding.hidden = false;
+
   /* ---------- logo op Over ons: God van boven, de mens van onder, dan het licht ---------- */
   var logoAnim = document.querySelector('[data-logo-animatie]');
   if (logoAnim && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {

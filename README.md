@@ -40,7 +40,7 @@ npm install                              # alleen axe-core (toegankelijkheidstes
 node scripts/build.mjs                   # bouwen + controles
 node scripts/build.mjs --check           # dist/ actueel? (CI/poort)
 npm run poort                            # productiepoort: weigert zolang er conceptinhoud is
-node --test test/*.test.mjs              # formulier, Worker, headers, publicatiepoort en agenda
+node --test test/*.test.mjs              # formulier, reacties van kerken, Worker, headers, publicatiepoort en agenda
 node scripts/test-browser.mjs            # eindgebruikersscenario's in Chromium en axe, 320–1440 px
 node scripts/controleer-links.mjs        # externe links
 ```
@@ -63,6 +63,10 @@ Alle drie de hostnamen hangen als *custom domain* aan dezelfde Worker `komnaarde
 - `http://` → `https://`.
 
 **Indexeren aanzetten** (na de gezamenlijke lancering, besluit Martijn): zet in `content/site.json` `"indexeren": true`, bouw, test en rol uit. Dat haalt overal de `X-Robots-Tag: noindex` en `<meta name="robots">` weg. Niets anders nodig. Het script stopt als het domein aan een andere Worker hangt en bewaart de vorige versie (`.uitrol/vorige-versie.multipart`). HTML krijgt `Cache-Control: no-transform`, zodat Cloudflare op deze zone geen Web Analytics inspuit.
+
+## Reactieformulier voor kerken (/meedoen/)
+
+Kerken controleren hun vermelding en geven aan of ze akkoord zijn: https://komnaardekerk.nu/meedoen/ en per kerk `/meedoen/<kerk>/`. Reacties komen in de Durable Object `Reacties` van dezelfde Worker, gaan per mail naar denckh@komnaardekerk.nu (SMTP via Theory7, Secret `SMTP_WACHTWOORD`) en staan in het beveiligde overzicht https://komnaardekerk.nu/beheer/ (inloggen met een eenmalige link per mail). Niets wordt automatisch op de site verwerkt. Instellingen: `content/site.json` → `reacties`. Uitleg, eenmalige instelling, controle en het bericht voor Gerard met alle links: [docs/MEEDOEN.md](docs/MEEDOEN.md).
 
 ## Contactformulier
 

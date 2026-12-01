@@ -26,6 +26,7 @@ import * as overOns from '../src/pages/over-ons.mjs';
 import * as privacy from '../src/pages/privacy.mjs';
 import * as ontwerp from '../src/pages/ontwerp.mjs';
 import { bedankt, nietGelukt, nietGevonden } from '../src/pages/extra.mjs';
+import * as meedoen from '../src/pages/meedoen.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -33,7 +34,7 @@ const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
 const PRODUCTIE = args.has('--productie');
 
-const PAGINAS = [home, waarom, voorHetEerst, kerkenPagina, ontdek, activiteiten, samen, overOns, privacy, ontwerp, bedankt, nietGelukt, nietGevonden];
+const PAGINAS = [home, waarom, voorHetEerst, kerkenPagina, ontdek, activiteiten, samen, overOns, privacy, ontwerp, bedankt, nietGelukt, nietGevonden, meedoen, meedoen.bedankt, meedoen.nietGelukt];
 
 // Officiële Denckh-signatuur (byte-identiek aan MartijndBesten/denckh public/brand, regel DENCKH_MERKVERMELDING.md, B61).
 const DENCKH_HASH = {
@@ -78,6 +79,14 @@ function dagenOud(iso, nu = new Date()) {
 function controleerInhoud({ site, kerken, woorden, vragen, initiatieven, fotos, geloofsbasis }, fouten) {
   if (!['concept', 'overzicht', 'productie'].includes(site.modus)) fouten.push(`site.modus moet 'concept', 'overzicht' of 'productie' zijn, niet '${site.modus}'`);
   if (!['uit', 'voorbeeld', 'aan'].includes(site.contact?.status)) fouten.push('site.contact.status moet uit, voorbeeld of aan zijn');
+  const r = site.reacties;
+  if (!r || !['uit', 'aan'].includes(r.status)) fouten.push('site.reacties.status moet uit of aan zijn');
+  else {
+    const adres = /^[^\s@]+@komnaardekerk\.nu$/;
+    if (!adres.test(r.mailAan || '') || !adres.test(r.afzender || '')) fouten.push('site.reacties: mailAan en afzender moeten adressen op komnaardekerk.nu zijn');
+    if (!r.smtpHosts?.length || !Number.isInteger(r.smtpPoort)) fouten.push('site.reacties: smtpHosts en smtpPoort ontbreken');
+    if (!r.beheerders?.length || r.beheerders.some((b) => !adres.test(b))) fouten.push('site.reacties.beheerders: alleen adressen op komnaardekerk.nu (persoonlijke adressen via het Secret BEHEER_EXTRA)');
+  }
   const ids = new Set();
   for (const k of kerken.kerken) {
     const w = `kerk '${k.id}'`;
@@ -264,6 +273,8 @@ async function bouw() {
   controleerInhoud(ruw, fouten);
   if (PRODUCTIE) publicatiepoort(ruw, fouten);
   const content = publiekeSelectie(ruw);
+  // Het reactieformulier noemt alle kerken uit kerken.json, ook als de publieke selectie (productie) kleiner is.
+  content.alleKerken = ruw.kerken.kerken;
   // verrijken: foto-objecten en namen van organisatoren
   const kerkNaam = Object.fromEntries(ruw.kerken.kerken.map((k) => [k.id, k.naam]));
   content.kerken = { ...content.kerken, kerken: content.kerken.kerken.map((k) => ({ ...k, foto: k.foto ? content.fotos[k.foto] : null })) };
@@ -288,9 +299,12 @@ async function bouw() {
 
   const sitemap = [];
   const htmlPaden = [];
+  const noindexPaden = [];
   const allePaginas = PAGINAS.flatMap((mod) => [mod, ...(mod.paginas ? mod.paginas(content) : [])])
     // Formulierpagina's alleen bouwen als er een formulier is (redactie 30-11-2026).
-    .filter((mod) => !(mod.pagina?.alleenMetFormulier && content.site.contact.status === 'uit'));
+    .filter((mod) => !(mod.pagina?.alleenMetFormulier && content.site.contact.status === 'uit'))
+    // Reactieformulier voor kerken (/meedoen/) alleen als het aan staat.
+    .filter((mod) => !(mod.pagina?.alleenMetReacties && content.site.reacties?.status !== 'aan'));
   for (const mod of allePaginas) {
     const pagina = { ...mod.pagina };
     if (pagina.alleenConcept && content.site.modus !== 'concept') continue;
@@ -300,6 +314,7 @@ async function bouw() {
     const bestand = pagina.bestand || `${pagina.pad.slice(1)}index.html`;
     bestanden[bestand] = Buffer.from(uit.replace(/^[ \t]+$/gm, ''));
     htmlPaden.push(pagina.bestand ? `/${pagina.bestand}` : pagina.pad);
+    if (pagina.noindex) noindexPaden.push(pagina.pad);
     if (pagina.sitemap !== false) sitemap.push(content.site.domein + pagina.pad);
   }
 
@@ -335,6 +350,8 @@ async function bouw() {
     sjabloon
       .replace('{{CONCEPT_NOINDEX}}', concept || content.site.indexeren !== true ? '/*\n  X-Robots-Tag: noindex\n' : '')
       .replace('{{HTML_NO_TRANSFORM}}', htmlRegels)
+      // Pagina's die nooit in zoekmachines horen (ook niet na de lancering), zoals /meedoen/.
+      .replace('{{ALTIJD_NOINDEX}}', noindexPaden.map((p) => `${p}\n  X-Robots-Tag: noindex\n`).join('\n'))
       .trimEnd() + '\n'
   );
 

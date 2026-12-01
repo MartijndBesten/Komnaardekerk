@@ -55,7 +55,7 @@ await writeFile(
 
 execFileSync(
   'npx',
-  ['--yes', 'esbuild@0.24.2', path.join(ROOT, 'worker/bundel.js'), '--bundle', '--format=esm', '--platform=neutral', '--external:cloudflare:email', '--minify-syntax', `--outfile=${path.join(UIT, 'komnaardekerk.mjs')}`, '--log-level=warning'],
+  ['--yes', 'esbuild@0.24.2', path.join(ROOT, 'worker/bundel.js'), '--bundle', '--format=esm', '--platform=neutral', '--external:cloudflare:email', '--external:cloudflare:sockets', '--external:cloudflare:workers', '--minify-syntax', `--outfile=${path.join(UIT, 'komnaardekerk.mjs')}`, '--log-level=warning'],
   { stdio: 'inherit', cwd: ROOT }
 );
 const grootte = (await readFile(path.join(UIT, 'komnaardekerk.mjs'))).length;

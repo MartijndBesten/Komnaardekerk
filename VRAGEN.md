@@ -569,4 +569,26 @@ Martijn, 30-11-2026: ‘Het initiatief is ontstaan vanuit betrokkenheid bij de S
 
 `src/pages/over-ons.mjs` (letterlijk die zin), 30-11-2026. Wie het initiatief draagt (naam, contact) blijft V-002.
 
+### V-026 — Mailbox en wachtwoord voor het reactieformulier van de kerken
+
+status: open
+gesteld_door: claude
+datum: 2026-12-01
+
+**Vraag**
+
+Het reactieformulier voor kerken (`/meedoen/`, `docs/MEEDOEN.md`) mailt via de mailbox denckh@komnaardekerk.nu bij Theory7. Wil je (1) bevestigen dat dat een echte mailbox is (geen doorsturing), (2) het wachtwoord als Cloudflare Secret `SMTP_WACHTWOORD` op de Worker `komnaardekerk-preview` zetten, en (3) eventueel het adres van Gerard als Secret `BEHEER_EXTRA`, als hij het overzicht ook moet zien?
+
+**Waarom nodig**
+
+Zonder dit wachtwoord worden reacties wel opgeslagen, maar gaat er geen mail weg: geen melding aan denckh@, geen ontvangstbevestiging aan de kerk en geen inloglink voor `/beheer/`. Het wachtwoord kan alleen de eigenaar invullen; het hoort niet in Git of in de chat. Hangt samen met V-025 (bestaan en lezer van info@ en denckh@) en het ontbrekende DMARC-record.
+
+**Antwoord**
+
+Nog niet beantwoord.
+
+**Verwerkt in**
+
+Nog niet verwerkt.
+
 ## Beantwoorde en verwerkte vragen

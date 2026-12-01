@@ -2,7 +2,19 @@
 
 status: ontwikkelfase afgesloten (30-11-2026). Definitieve versie voor de feedbackronde staat live op https://komnaardekerk.nu met noindex. Wijzigingen alleen na concrete feedback of geconstateerde fouten.
 next_actor: martijn
-updated: 2026-11-30 (Claude Code-cloudsessie, technische en redactionele afronding)
+updated: 2026-12-01 (Claude Code-cloudsessie, reactieformulier voor kerken)
+
+## Reactie- en bevestigingspagina voor de kerken (2026-12-01)
+
+**Opdracht Martijn:** eenvoudige pagina waarmee kerken (via Gerard) in 1–2 minuten hun vermelding controleren, instemming geven en betrokkenheid aangeven; algemene link + link per kerk; mail naar denckh@komnaardekerk.nu; ontvangstbevestiging; beveiligd overzicht per kerk; geen automatische verwerking; spam- en dubbelbescherming; geen openbare lijst; mailtekst voor Gerard. Zelf geen uitnodigingen versturen.
+
+**Eerder formulier:** alleen het bezoekerscontactformulier (`/api/contact`, uit sinds 30-11) en een veldenlijst in `docs/KERKEN-UITNODIGEN.md`; live stond geen kerkformulier (live code `4fbd132` gecontroleerd). Hergebruikt: formulieropmaak en -beveiliging, SMTP-code uit Kerckh., kerkgegevens.
+
+**Gebouwd** (branch `claude/meedoen-kerken`): `/meedoen/` en 14 × `/meedoen/<kerk>/` (`src/pages/meedoen.mjs`), `/api/reactie` (`worker/meedoen.js`), `/beheer/` met inloglink per mail (`worker/beheer.js`), opslag in SQLite-Durable Object `Reacties` (`worker/opslag.js`, Free-plan, migratie `v1` in `scripts/uitrol-preview.mjs`), SMTP (`worker/smtp.js`), mailteksten (`worker/reacties.js`), privacyverklaring `#reacties-kerken`, `scripts/controle-reacties.mjs`. Uitleg, instelling en het bericht voor Gerard met alle links: `docs/MEEDOEN.md`.
+
+**Getest (lokaal):** build `--check`; unit 40/40 (12 nieuw); browser 43/43, ook tegen de Worker-bundel (`TEST_BUNDEL=1`); bundel in workerd (wrangler dev) met echte Durable Object: opslaan, dubbel herkennen, beheer. Visueel: formulier 390 en 1440 px, beheer op de telefoon.
+
+**Blokkade:** mail werkt pas na het Secret `SMTP_WACHTWOORD` (wachtwoord van de mailbox denckh@ bij Theory7) — V-026. Tot dan worden reacties wel opgeslagen.
 
 ## Definitieve technische status (30-11-2026)
 

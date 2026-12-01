@@ -28,4 +28,5 @@ https://:versie.:worker.:sub.workers.dev/*
   X-Robots-Tag: noindex
 
 {{HTML_NO_TRANSFORM}}
+{{ALTIJD_NOINDEX}}
 {{CONCEPT_NOINDEX}}

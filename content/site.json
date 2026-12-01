@@ -11,6 +11,20 @@
     "reactietermijn": "binnen een paar dagen",
     "emailInitiatief": null
   },
+  "reacties": {
+    "_uitleg": "Reactieformulier voor kerken op /meedoen/ en /meedoen/<kerk>/ (opdracht Martijn 1-12-2026, voor Gerard). status 'aan' = formulier actief; 'uit' = de Worker weigert reacties. Reacties worden opgeslagen in de Durable Object 'Reacties' van de Worker en gemaild naar mailAan via SMTP van de mailbox 'afzender' bij Theory7 (wachtwoord: Cloudflare Secret SMTP_WACHTWOORD). Overzicht: /beheer/, inloggen met een eenmalige link per mail voor de adressen in 'beheerders' (extra persoonlijke adressen via Secret BEHEER_EXTRA, kommagescheiden, niet in Git).",
+    "status": "aan",
+    "mailAan": "denckh@komnaardekerk.nu",
+    "afzender": "denckh@komnaardekerk.nu",
+    "smtpHosts": [
+      "mail.komnaardekerk.nu",
+      "web0100.theory7.net"
+    ],
+    "smtpPoort": 465,
+    "beheerders": [
+      "denckh@komnaardekerk.nu"
+    ]
+  },
   "bijbel": {
     "_uitleg": "Mattheüs 11:28 hoort vast op de homepage (besluit Martijn, 14-11-2026). Vertaling: NBV21 (keuze Martijn, 14-11-2026). 'weergave': 'citaat' toont de letterlijke tekst uit 'citaat' met copyrightvermelding en 'lees verder op debijbel.nl' (voorwaarden NBG voor digitaal, niet-commercieel gebruik op beperkte schaal). Letterlijke teksten nooit aanpassen. 'weergave': 'parafrase' toont de eigen weergave, gemarkeerd als 'vrij weergegeven'. 'gecontroleerd' blijft false tot het NBG toestemming gaf voor missionair gebruik op uitgebreide schaal (nodig vóór de lancering, VRAGEN V-003); de productiepoort controleert dit.",
     "weergave": "parafrase",

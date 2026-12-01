@@ -25,7 +25,7 @@ ${paginaKop({
     <p>Geen cookies, geen tracking, geen advertenties. Lettertypen, foto’s en kaarten komen van deze site zelf.</p>
     <p>De site draait bij Cloudflare, dat technisch noodzakelijke gegevens zoals je IP-adres verwerkt om de site te tonen en te beveiligen. Wij zien daarvan totalen, zoals het aantal bezoeken per dag, en volgen niemand.</p>
     <p>Wat je op de homepage kiest, blijft in je eigen browser. Een agenda-afspraak maakt je browser zelf aan.</p>
-    ${site.contact.status === 'uit' ? html`<p>Deze site heeft geen contactformulier en vraagt nergens om je gegevens.</p>` : ''}
+    ${site.contact.status === 'uit' ? html`<p>Deze site heeft geen contactformulier voor bezoekers en vraagt je nergens om je gegevens.${site.reacties?.status === 'aan' ? ' Alleen kerken kunnen via een apart formulier reageren op hun vermelding (zie hieronder).' : ''}</p>` : ''}
 
     ${site.contact.status === 'aan' ? html`<h2 class="kop-3">Als je het contactformulier invult</h2>
     <p>We vragen alleen wat nodig is om contact met je op te nemen: je voornaam, een e-mailadres of telefoonnummer, en wat je wilt (samen gaan, een gesprek of een vraag). Een bericht en een voorkeurskerk zijn niet verplicht.</p>
@@ -38,7 +38,11 @@ ${paginaKop({
     ${vv ? html`<h2 class="kop-3">Je rechten</h2>
     <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten verbeteren of laten verwijderen. Neem daarvoor contact op met de verantwoordelijke hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>` : ''}
 
-    <h2 class="kop-3">Contact met een kerk</h2>
+    ${site.reacties?.status === 'aan' ? html`<h2 class="kop-3" id="reacties-kerken">Als een kerk reageert op haar vermelding</h2>
+    <p>Kerken kunnen via een apart formulier laten weten of hun vermelding klopt. Daarbij vragen we de naam, het e-mailadres en eventueel de functie van de contactpersoon, de keuzes in het formulier en eventuele opmerkingen. We gebruiken die gegevens alleen voor contact over dit initiatief en geven ze niet aan anderen.</p>
+    <p>De reactie wordt bewaard bij Cloudflare, waar deze site draait, en per e-mail doorgestuurd naar ${site.reacties.mailAan}. Alleen de mensen achter het initiatief kunnen de reacties zien, na inloggen. Reacties worden na twee jaar automatisch verwijderd, of eerder als u daarom vraagt via ${site.reacties.mailAan}. Wie het overzicht opent, krijgt alleen daarvoor een functionele cookie; bezoekers van de site niet.</p>
+
+    ` : ''}<h2 class="kop-3">Contact met een kerk</h2>
     <p>Mail of bel je een kerk, dan gaat je bericht rechtstreeks naar die kerk, niet naar ons.</p>
 
     <h2 class="kop-3">Links naar andere sites</h2>

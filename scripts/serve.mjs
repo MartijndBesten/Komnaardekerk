@@ -12,6 +12,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verwerk } from '../worker/verwerk.js';
 import { leesHeaders, past } from '../worker/headers.js';
+import { verwerkReactie } from '../worker/meedoen.js';
+import { behandelBeheer } from '../worker/beheer.js';
+import { INSTELLINGEN, KERKEN } from '../worker/instellingen.js';
+import { nepReactiesNamespace, nepMailserver } from './test-hulp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -32,6 +36,10 @@ const TYPES = {
 };
 
 export const verzonden = [];
+// Reacties van kerken (/meedoen/, /beheer/): opslag in SQLite in het geheugen, mail naar een nep-mailserver.
+export const reactiesNamespace = nepReactiesNamespace();
+export const mailserver = nepMailserver();
+const reactieEnv = { REACTIES: reactiesNamespace, SMTP_WACHTWOORD: 'lokaal-test', __verbind: mailserver.verbind };
 
 async function headerRegels() {
   return leesHeaders(await readFile(path.join(DIST, '_headers'), 'utf8'));
@@ -60,7 +68,7 @@ export function maakServer({ contactAan = process.env.CONTACT_AAN === 'ja', bund
     try {
       const url = new URL(req.url, `http://${req.headers.host}`);
       if (bundel) {
-        const r = await bundel.default.fetch(await naarRequest(req, url), mailEnv(contactAan));
+        const r = await bundel.default.fetch(await naarRequest(req, url), { ...mailEnv(contactAan), ...reactieEnv }, null);
         res.writeHead(r.status, Object.fromEntries(r.headers));
         res.end(req.method === 'HEAD' ? undefined : Buffer.from(await r.arrayBuffer()));
         return;
@@ -69,6 +77,17 @@ export function maakServer({ contactAan = process.env.CONTACT_AAN === 'ja', bund
       const zetHeaders = (pad) => {
         for (const r of regels) if (past(r.patroon, url.host, pad)) for (const [k, v] of r.headers) res.setHeader(k, v);
       };
+
+      if (url.pathname === '/api/reactie' || url.pathname === '/beheer' || url.pathname.startsWith('/beheer/')) {
+        const request = await naarRequest(req, url);
+        const deps = { kerken: KERKEN, instellingen: INSTELLINGEN, verbind: mailserver.verbind };
+        const r = url.pathname === '/api/reactie' ? await verwerkReactie(request, reactieEnv, deps) : await behandelBeheer(request, reactieEnv, deps);
+        const kop = Object.fromEntries(r.headers);
+        if (r.headers.getSetCookie) { const c = r.headers.getSetCookie(); if (c.length) kop['set-cookie'] = c; }
+        res.writeHead(r.status, kop);
+        res.end(req.method === 'HEAD' ? undefined : Buffer.from(await r.arrayBuffer()));
+        return;
+      }
 
       if (url.pathname === '/api/contact') {
         const request = await naarRequest(req, url);
