@@ -14,6 +14,8 @@ updated: 2026-12-01 (Claude Code-cloudsessie, reactieformulier voor kerken)
 
 **Getest (lokaal):** build `--check`; unit 40/40 (12 nieuw); browser 43/43, ook tegen de Worker-bundel (`TEST_BUNDEL=1`); bundel in workerd (wrangler dev) met echte Durable Object: opslaan, dubbel herkennen, beheer. Visueel: formulier 390 en 1440 px, beheer op de telefoon.
 
+**Live (1-12-2026, ±13:00 UTC):** PR #18 gemerged (`95f5930`), uitrol via de workflow geslaagd (Durable Object aangemaakt, migratie v1); live `5e4902a8`. Livecontrole: `controle-reacties.mjs` groen behalve ‘mail ingesteld’; browsertests tegen https://komnaardekerk.nu 39/39 (inclusief /meedoen/ op 6 breedtes met axe); echte testreactie (`.invalid`) live opgeslagen en dubbel herkend, mail meldt ‘SMTP_WACHTWOORD ontbreekt’. Die testreactie staat in /beheer/ onder ‘Testreacties’ (telt niet mee; verwijderen na inloggen). Niet getest: Safari/Firefox, echte mailontvangst.
+
 **Blokkade:** mail werkt pas na het Secret `SMTP_WACHTWOORD` (wachtwoord van de mailbox denckh@ bij Theory7) — V-026. Tot dan worden reacties wel opgeslagen.
 
 ## Definitieve technische status (30-11-2026)
