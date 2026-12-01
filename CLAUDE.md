@@ -27,6 +27,8 @@ Tot 15 november 2026 stond dit project in de map `komnaardekerk/` van `MartijndB
 - Denckh alleen als bescheiden makervermelding onderaan, met het officiële signatuurlogo (hash wordt in de build gecontroleerd). Nooit in het logo.
 - Geen kosten, domeinregistraties, DNS-wijzigingen of externe toezeggingen zonder akkoord van Martijn. Uitrollen naar komnaardekerk.nu via de bestaande GitHub/Cloudflare-uitrol mag binnen een opdracht van Martijn (toestemming 27-11 en 29-11-2026). `indexeren` alleen op `true` na zijn besluit.
 
+- **Reactieformulier voor kerken** (`/meedoen/`, `/beheer/`, `docs/MEEDOEN.md`): reacties nooit automatisch in `content/kerken.json` verwerken; geen openbare lijst van wie wel of niet reageerde; persoonlijke beheeradressen alleen als Secret `BEHEER_EXTRA`, niet in Git. Testreacties alleen met een adres op `.invalid`.
+
 ## Bouwen, testen en uitrollen
 
 ```bash
@@ -38,6 +40,7 @@ node scripts/test-browser.mjs            # eindgebruikersscenario's in Chromium 
 node scripts/bundel.mjs                  # Worker-bundel in .uitrol/
 node scripts/uitrol-preview.mjs komnaardekerk.nu www.komnaardekerk.nu komnaardekerk.martijndenbesten.com   # binnen een opdracht van Martijn
 TEST_BASE_URL=https://komnaardekerk.nu node scripts/test-browser.mjs   # livecontrole
+node scripts/controle-reacties.mjs https://komnaardekerk.nu [--testmail]   # reactieformulier na uitrol
 ```
 
 Test als eindgebruiker (zie de teststraat in de workbench): echte scenario’s, mobiel en desktop, en rapporteer eerlijk wat niet getest is. `dist/` staat in git; commit het na elke build.

@@ -102,5 +102,107 @@ https://:versie.:worker.:sub.workers.dev/*
 /404.html
   Cache-Control: no-cache, no-transform
 
+/meedoen/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/sionkerk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/pleinkerk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/opstandingskerk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/de-lichtboog/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/het-kruispunt/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/eskol-kerk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/evangelie-gemeente-houten/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/olv-houten/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/de-rivier/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/h-michael-schalkwijk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/olv-t-goy/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/maranatha-gemeente-houten/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/hervormd-schalkwijk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/t-waal-en-honswijk/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/bedankt/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/niet-gelukt/
+  Cache-Control: no-cache, no-transform
+
+/meedoen/
+  X-Robots-Tag: noindex
+
+/meedoen/sionkerk/
+  X-Robots-Tag: noindex
+
+/meedoen/pleinkerk/
+  X-Robots-Tag: noindex
+
+/meedoen/opstandingskerk/
+  X-Robots-Tag: noindex
+
+/meedoen/de-lichtboog/
+  X-Robots-Tag: noindex
+
+/meedoen/het-kruispunt/
+  X-Robots-Tag: noindex
+
+/meedoen/eskol-kerk/
+  X-Robots-Tag: noindex
+
+/meedoen/evangelie-gemeente-houten/
+  X-Robots-Tag: noindex
+
+/meedoen/olv-houten/
+  X-Robots-Tag: noindex
+
+/meedoen/de-rivier/
+  X-Robots-Tag: noindex
+
+/meedoen/h-michael-schalkwijk/
+  X-Robots-Tag: noindex
+
+/meedoen/olv-t-goy/
+  X-Robots-Tag: noindex
+
+/meedoen/maranatha-gemeente-houten/
+  X-Robots-Tag: noindex
+
+/meedoen/hervormd-schalkwijk/
+  X-Robots-Tag: noindex
+
+/meedoen/t-waal-en-honswijk/
+  X-Robots-Tag: noindex
+
+/meedoen/bedankt/
+  X-Robots-Tag: noindex
+
+/meedoen/niet-gelukt/
+  X-Robots-Tag: noindex
+
 /*
   X-Robots-Tag: noindex

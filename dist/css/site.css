@@ -4029,3 +4029,240 @@ main :where(p, li, dd, blockquote) {
     letter-spacing: 0.08em;
   }
 }
+
+/* ---------- reactie van een kerk (/meedoen/, 1-12-2026) ---------- */
+.meedoen {
+  padding-block: var(--ritme-klein) var(--sectie);
+}
+.meedoen-binnen {
+  max-width: var(--breedte);
+  margin: 0 auto;
+  padding-inline: var(--goot);
+  display: grid;
+  gap: 2rem;
+}
+.meedoen-uitleg {
+  max-width: var(--maat);
+}
+.meedoen-uitleg .kop-3 {
+  margin-bottom: 0.75rem;
+}
+.meedoen-formulier .veld--keuze legend {
+  margin-bottom: 0.3rem;
+}
+.meedoen-kerk {
+  background: var(--hemel);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+  margin: -0.5rem 0 1.75rem;
+}
+.meedoen-kerk-boven {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.meedoen-feiten {
+  margin: 0 0 0.75rem;
+}
+.meedoen-feiten div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+.meedoen-feiten dt {
+  color: var(--inkt-2);
+}
+.meedoen-feiten dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.meedoen-noot {
+  font-size: 0.9375rem;
+  background: var(--zand);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+.meedoen-bedankt {
+  padding: 0.5rem 0;
+}
+@media (min-width: 60rem) {
+  .meedoen-binnen {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 4rem;
+  }
+  .meedoen-uitleg {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+/* ---------- beheer (/beheer/, alleen na inloggen) ---------- */
+.beheer {
+  background: var(--papier);
+}
+.beheer-kop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--goot);
+  border-bottom: 1px solid var(--lijn);
+}
+.beheer-kop img {
+  max-width: 60vw;
+  height: auto;
+}
+.beheer-label {
+  font-weight: 700;
+  color: var(--inkt-2);
+}
+.beheer-main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem var(--goot) 4rem;
+}
+.beheer-main > p {
+  max-width: var(--maat);
+  margin-bottom: 1rem;
+}
+.beheer-balk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.beheer-inlog {
+  max-width: 26rem;
+  margin-top: 1.5rem;
+}
+.beheer-melding,
+.beheer-let-op {
+  background: var(--hemel);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+.beheer-let-op {
+  background: #fbefe8;
+}
+.beheer-tellers {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.beheer-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9375rem;
+  background: var(--zand-diep);
+  white-space: nowrap;
+}
+.beheer-status--akkoord {
+  background: #d9efdc;
+}
+.beheer-status--aanpassingen {
+  background: var(--licht-zacht);
+}
+.beheer-status--overleg {
+  background: var(--hemel-diep);
+}
+.beheer-status--niet {
+  background: #f3d3da;
+}
+.beheer-status--geen {
+  background: #ece8e6;
+}
+.beheer-kerken {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 1rem;
+}
+.beheer-kerk {
+  background: var(--papier-licht);
+  border: 1px solid var(--lijn);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+}
+.beheer-kerk-kop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.beheer-reactie {
+  border-top: 1px solid var(--lijn);
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+}
+.beheer-gegevens div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+}
+.beheer-gegevens dt {
+  color: var(--inkt-2);
+}
+.beheer-gegevens dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.beheer-opmerking {
+  white-space: pre-wrap;
+}
+.beheer-verwerkt {
+  color: #2f6b3a;
+  font-weight: 700;
+}
+.beheer-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0.75rem 0 0.25rem;
+}
+.beheer-acties .knop {
+  min-height: 2.75rem;
+  padding: 0.5em 1.1em;
+  font-size: 0.9375rem;
+}
+.beheer-verwijder summary,
+.beheer-eerder summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+}
+.beheer-eerder {
+  margin-top: 0.5rem;
+}
+@media (max-width: 30rem) {
+  .beheer-gegevens div,
+  .meedoen-feiten div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.beheer-geen {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.beheer-geen li {
+  padding: 0.2rem 0;
+}
+main .meedoen {
+  padding-top: var(--ritme-klein);
+}
+.meedoen-noot {
+  max-width: none;
+}

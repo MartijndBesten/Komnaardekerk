@@ -79,19 +79,38 @@ if (scripts.some((s) => s.id === naam)) {
 
 const bundelPad = path.join(ROOT, '.uitrol', 'komnaardekerk.mjs');
 await readFile(bundelPad); // bestaat
+// Reacties van kerken (/meedoen/): SQLite-Durable Object 'Reacties' in dezelfde Worker (Free-plan, geen extra resource).
+// De migratie 'v1' maakt de klasse één keer aan; daarna niet opnieuw meesturen.
+const MIGRATIE = 'v1';
+const huidigeMigratie = scripts.find((s) => s.id === naam)?.migration_tag || null;
 const metadata = {
   main_module: 'komnaardekerk.mjs',
   compatibility_date: '2026-11-01',
   bindings: [
     { type: 'plain_text', name: 'CONTACT_AAN', text: 'nee' },
-    { type: 'plain_text', name: 'HOOFDDOMEIN_ACTIEF', text: hoofdActief ? 'ja' : 'nee' }
-  ]
+    { type: 'plain_text', name: 'HOOFDDOMEIN_ACTIEF', text: hoofdActief ? 'ja' : 'nee' },
+    { type: 'durable_object_namespace', name: 'REACTIES', class_name: 'Reacties' }
+  ],
+  // Secrets (SMTP_WACHTWOORD, BEHEER_EXTRA) worden in het Cloudflare-dashboard gezet en blijven bij elke uitrol staan.
+  keep_bindings: ['secret_text'],
+  ...(huidigeMigratie === MIGRATIE ? {} : { migrations: { new_tag: MIGRATIE, new_sqlite_classes: ['Reacties'] } })
 };
+console.log(`Durable Object Reacties: ${huidigeMigratie === MIGRATIE ? 'bestaat al (migratie v1)' : 'wordt aangemaakt (migratie v1)'}`);
 const metaPad = path.join(ROOT, '.uitrol', 'metadata.json');
 await writeFile(metaPad, JSON.stringify(metadata));
-cf('PUT', `/accounts/${A}/workers/scripts/${naam}`, {
+const upload = () => cf('PUT', `/accounts/${A}/workers/scripts/${naam}`, {
   form: [`metadata=<${metaPad};type=application/json`, `komnaardekerk.mjs=@${bundelPad};type=application/javascript+module;filename=komnaardekerk.mjs`]
 });
+try {
+  upload();
+} catch (e) {
+  // Bestond de migratie toch al (tag niet in de lijst), dan opnieuw zonder migratie.
+  if (!metadata.migrations || !/migration|tag/i.test(e.message)) throw e;
+  console.log(`migratie al toegepast volgens Cloudflare (${e.message.slice(0, 160)}); opnieuw zonder migratie`);
+  delete metadata.migrations;
+  await writeFile(metaPad, JSON.stringify(metadata));
+  upload();
+}
 console.log('✓ script geüpload');
 
 cf('POST', `/accounts/${A}/workers/scripts/${naam}/subdomain`, { json: { enabled: false } });

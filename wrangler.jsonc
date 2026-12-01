@@ -18,6 +18,9 @@
     // "MAIL_VAN": "formulier@komnaardekerk.nu",   // adres op het eigen domein (Email Routing)
     // "MAIL_AAN": "<geverifieerd adres van de coördinator>"
   }
+  // Reacties van kerken (/meedoen/): de echte uitrol gebeurt met scripts/uitrol-preview.mjs (Worker komnaardekerk-preview).
+  ,"durable_objects": { "bindings": [{ "name": "REACTIES", "class_name": "Reacties" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reacties"] }]
   // Mail via Cloudflare Email Routing (alleen naar een geverifieerd bestemmingsadres):
   // "send_email": [{ "name": "MAIL", "destination_address": "<geverifieerd adres>" }],
   // Misbruikrem per IP:
