@@ -571,7 +571,7 @@ Martijn, 30-11-2026: ‘Het initiatief is ontstaan vanuit betrokkenheid bij de S
 
 ### V-026 — Mailbox en wachtwoord voor het reactieformulier van de kerken
 
-status: open
+status: verwerkt
 gesteld_door: claude
 datum: 2026-12-01
 
@@ -585,10 +585,10 @@ Zonder dit wachtwoord worden reacties wel opgeslagen, maar gaat er geen mail weg
 
 **Antwoord**
 
-Nog niet beantwoord.
+Martijn, 1-12-2026: Secret `SMTP_WACHTWOORD` gezet (‘gedaan’).
 
 **Verwerkt in**
 
-Nog niet verwerkt.
+Live gecontroleerd 1-12-2026 13:44 UTC: `/versie.json` meldt mail ingesteld; testreactie aangenomen door mail.komnaardekerk.nu; inloglink voor /beheer/ verstuurd naar denckh@. Ontvangst in de mailbox bevestigt Martijn. `BEHEER_EXTRA` (Gerard) nog niet gezet.
 
 ## Beantwoorde en verwerkte vragen
