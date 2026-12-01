@@ -2,7 +2,24 @@
 
 status: ontwikkelfase afgesloten (30-11-2026). Definitieve versie voor de feedbackronde staat live op https://komnaardekerk.nu met noindex. Wijzigingen alleen na concrete feedback of geconstateerde fouten.
 next_actor: martijn
-updated: 2026-12-01 (Claude Code-cloudsessie, kennismakingsnotitie voor Gerard en de kerken)
+updated: 2026-12-01 (Claude Code-cloudsessie, laatste redactieronde kennismakingsnotitie)
+
+## Laatste redactieronde kennismakingsnotitie (2026-12-01, middag)
+
+**Opdracht Martijn:** zeven inhoudelijke punten; vormgeving, screenshots, structuur en vier pagina’s behouden. Tussendoor: ‘het is denckh@ en geen denk@’.
+
+**Aangepast in `docs/gesprek/kennismaking.html` en de PDF (zelfde bestandsnaam):**
+1. Initiatief: ‘Het initiatief is in Houten ontstaan’; nog niet alle genoemde kerken zijn formeel betrokken of hebben ingestemd; we gaan graag in gesprek (p. 1 en 3).
+2. P. 3: ‘De christelijke geloofsgrondslag van dit initiatief’, inhoud ongewijzigd, met ‘geen verklaring namens de genoemde kerken’.
+3. AI: alleen hulpmiddel (onderzoek, ontwikkeling, informatieverwerking, tekstvoorstellen); mensen beoordelen alles vóór publicatie; verantwoordelijkheid bij de mensen achter het initiatief; kerken uitgenodigd mee te lezen. Gecontroleerd: de automatische weekrun wijzigt alleen `monitor/staat.json`, nooit inhoud.
+4. Beheer: beoordelen, verwerken en technisch beheer centraal; kerken hoeven geen extra website of beheeromgeving bij te houden. Geen namen of termijnen genoemd.
+5. ‘Wat we in deze eerste fase vragen’: vijf stappen.
+6. Geen bedragen: activiteiten-screenshot afgesneden boven de regel met de toegangsprijs van het kerstconcert.
+7. **denckh@komnaardekerk.nu** (niet denk@) overal; info@ = vragen, reacties en meedenken; denckh@ = correcties, aanvullingen en technische vragen (eigen invulling, V-025). Adressen en komnaardekerk.nu zijn klikbaar in de PDF.
+
+**Gecontroleerd:** live nog steeds `4fbd132`; nieuwe screenshots pixelgelijk aan de vorige; PDF 4 × A4, elke pagina past (meting in `maak-pdf.mjs`), alle pagina’s gerasterd en bekeken; tekst bevat geen ‘denk@’, ‘€’ of ‘Samen belijden’; links: https://komnaardekerk.nu/, mailto:info@, mailto:denckh@; paginanummers 1/4 t/m 4/4.
+
+**Open:** V-025 (adressen testen vóór verzending), DMARC. Suggestie (websitewijziging, aparte opdracht): Over ons dezelfde formulering ‘geloofsgrondslag van dit initiatief’ geven.
 
 ## Kennismakingsnotitie voor Gerard en de kerken (2026-12-01)
 
@@ -10,7 +27,7 @@ updated: 2026-12-01 (Claude Code-cloudsessie, kennismakingsnotitie voor Gerard e
 
 **Gedaan**
 - Eerst gecontroleerd: live `4fbd132` = `main` (`41384a7`) qua website (verschil alleen docs en broncontrole-staat).
-- `docs/gesprek/Kom-naar-de-kerk-kennismaking-december-2026.pdf` (4 A4, huisstijl, logo, actuele screenshots): aanleiding en doel, doelgroep, zes onderdelen van de site, tabel met 14 kerken (‘vermelding ≠ instemming’), ruimte voor verschillen, wat christenen verbindt, automatische controle vs. menselijke controle, AI als hulpmiddel, privacy en totalen, info@/denk@, ideeën voor gezamenlijke activiteiten. Geen financiën, ontwikkelgeschiedenis of techniek.
+- `docs/gesprek/Kom-naar-de-kerk-kennismaking-december-2026.pdf` (4 A4, huisstijl, logo, actuele screenshots): aanleiding en doel, doelgroep, zes onderdelen van de site, tabel met 14 kerken (‘vermelding ≠ instemming’), ruimte voor verschillen, wat christenen verbindt, automatische controle vs. menselijke controle, AI als hulpmiddel, privacy en totalen, info@/denckh@, ideeën voor gezamenlijke activiteiten. Geen financiën, ontwikkelgeschiedenis of techniek.
 - Bron en scripts: `docs/gesprek/kennismaking.html`, `maak-beelden.mjs` (screenshots van de live site), `maak-pdf.mjs` (PDF + controle dat elke pagina op A4 past), `beeld/`.
 - Kerkcontrole 1-12: alle 14 websites en alle links op de kerkpagina’s werken; reguliere diensttijden bij 12 kerken op de eigen site teruggevonden. De site van de hervormde gemeenten Schalkwijk/Tull en ’t Waal weigert de cloudomgeving (IP-blokkade): handmatig nakijken.
 - Interne lijst: `docs/gesprek/CONTROLELIJST-2026-12-01.md` (per kerk, mail, overige punten).
@@ -19,9 +36,9 @@ updated: 2026-12-01 (Claude Code-cloudsessie, kennismakingsnotitie voor Gerard e
 
 **E-mail (onderbroken controle van 30-11):** openbare DNS: MX → mail.komnaardekerk.nu (Theory7, web0100.theory7.net), SPF `-all` en DKIM (selector `x`) aanwezig, **DMARC ontbreekt**. Mailboxen, IMAP/SMTP en echte verzending zijn niet getest: de cloudsessie kan geen mailpoorten bereiken en heeft geen Theory7-toegang. Niets gewijzigd.
 
-**Open:** **V-025** (bestaan info@ en denk@, wie leest ze; testmail sturen vóór het delen van de PDF), DMARC toevoegen (DNS, akkoord Martijn), V-002, V-003, V-022, V-023.
+**Open:** **V-025** (bestaan info@ en denckh@, wie leest ze; testmail sturen vóór het delen van de PDF), DMARC toevoegen (DNS, akkoord Martijn), V-002, V-003, V-022, V-023.
 
-**Volgende stap:** Martijn test info@ en denk@, bevestigt de omschrijving van denk@ en loopt de punten ‘Hoog’ in de controlelijst na; daarna kan de PDF naar Gerard.
+**Volgende stap:** Martijn test info@ en denckh@, bevestigt de omschrijving van denckh@ en loopt de punten ‘Hoog’ in de controlelijst na; daarna kan de PDF naar Gerard.
 
 ## Definitieve technische status (30-11-2026)
 

@@ -114,6 +114,11 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
 .slot p { font-size: 9.4pt; }
 .slot h3 { color: #fff; font-size: 13pt; }
 .slot em { color: var(--goud); font-style: normal; font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+.rij-b { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.stappen { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.6mm; margin-top: 2.5mm; }
+.stappen li { background: var(--hemel); border-radius: 2.5mm; padding: 2.4mm 3mm; font-size: 8.3pt; line-height: 1.4; }
+.stappen li b { display: flex; align-items: center; justify-content: center; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--wijnrood); color: #fff; font-size: 7pt; margin-bottom: 1.4mm; }
 </style>
 </head>
 <body>
@@ -157,7 +162,7 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
 
   <div class="stand">
     <img src="../../dist/merk/logo/beeldmerk.svg" alt="">
-    <p><strong>Stand van zaken.</strong> De site staat online als voorlopige versie en is nog niet vindbaar via zoekmachines. Voordat we de site breder bekendmaken, willen we eerst de kerken horen.</p>
+    <p><strong>Stand van zaken.</strong> Het initiatief is in Houten ontstaan. De site staat online als voorlopige versie en is nog niet vindbaar via zoekmachines. Nog niet alle genoemde kerken zijn formeel betrokken of hebben ingestemd. Juist daarom gaan we graag met hen in gesprek, voordat we de site breder bekendmaken.</p>
   </div>
 
   <div class="voet"><span><b>Kom naar de kerk.</b> · komnaardekerk.nu</span><span>1 / 4</span></div>
@@ -213,7 +218,7 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
 <section class="pagina">
   <p class="boven">De kerken</p>
   <h2>Veertien kerken, van katholiek tot evangelisch.</h2>
-  <p class="lead">Elke kerk staat op de site met openbare informatie van haar eigen website. <strong>Een vermelding betekent niet dat een kerk het initiatief steunt of ermee heeft ingestemd.</strong> We gaan graag met elke kerk in gesprek.</p>
+  <p class="lead">Elke kerk staat op de site met openbare informatie van haar eigen website. <strong>Een vermelding betekent niet dat een kerk formeel betrokken is of heeft ingestemd.</strong> We gaan graag met elke kerk in gesprek.</p>
 
   <table>
     <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col></colgroup>
@@ -251,15 +256,15 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
       </ul>
     </div>
     <div class="vak hemel">
-      <p class="boven">Wat christenen verbindt</p>
-      <h3>Samen belijden zij:</h3>
+      <p class="boven">Geloofsgrondslag</p>
+      <h3>De christelijke geloofsgrondslag van dit initiatief</h3>
       <ul>
         <li>Er is één God: Vader, Zoon en Heilige Geest, de Schepper van hemel en aarde.</li>
         <li>Jezus Christus is Gods Zoon. Hij stierf aan het kruis voor onze zonden en stond op uit de dood.</li>
         <li>God vergeeft uit genade. De Heilige Geest brengt mensen tot geloof.</li>
         <li>Jezus komt terug; er is een eeuwig leven bij God.</li>
       </ul>
-      <p class="klein" style="margin-top:2mm">Zo staat het op de pagina Over ons.</p>
+      <p class="klein" style="margin-top:2mm">Dit is de grondslag van het initiatief, geen verklaring namens de genoemde kerken. We leggen deze tekst graag aan hen voor.</p>
     </div>
   </div>
 
@@ -270,47 +275,53 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
 <section class="pagina">
   <p class="boven">Betrouwbaar en actueel</p>
   <h2>Hoe de informatie klopt, en blijft kloppen.</h2>
-  <p class="lead">Elk gegeven komt van de eigen website van de kerk of organisator, met bron en datum. Niets wordt verzonnen.</p>
+  <p class="lead">Elk gegeven komt van de eigen website van de kerk of organisator, met bron en datum.</p>
 
-  <div class="kolom2">
+  <div class="kolom2 rij-a">
     <div class="vak hemel">
       <span class="label auto">Automatisch, elke week</span>
       <h3>Een controle die meekijkt</h3>
       <ul>
         <li>Elke maandag worden de websites en agenda’s van de kerken gelezen: ruim zestig pagina’s.</li>
         <li>Verandert er iets, dan komt er een melding.</li>
-        <li>Verlopen activiteiten verdwijnen vanzelf van de site.</li>
+        <li>Verlopen activiteiten verdwijnen vanzelf.</li>
       </ul>
     </div>
     <div class="vak zand">
       <span class="label mens">Altijd door mensen</span>
-      <h3>Een mens beslist</h3>
+      <h3>Centraal beheerd</h3>
       <ul>
         <li>Tijden, adressen en teksten veranderen nooit automatisch.</li>
-        <li>Iemand bekijkt elke melding en past de site zo nodig aan.</li>
-        <li>Nieuwe activiteiten en alle geloofsteksten worden met de hand gecontroleerd.</li>
+        <li>Meldingen en wijzigingen worden centraal beoordeeld en verwerkt, net als het technisch beheer.</li>
+        <li>Kerken hoeven geen extra website of beheeromgeving bij te houden.</li>
       </ul>
     </div>
   </div>
 
-  <div class="kolom2">
+  <div class="kolom2 rij-b">
     <div class="vak goud">
-      <h3>AI als hulpmiddel</h3>
-      <p>Bij het maken van de site is AI gebruikt: om openbare informatie te zoeken en te vergelijken, om te programmeren en om eerste versies van teksten te schrijven. AI beslist niets. Mensen lezen, kiezen en zijn verantwoordelijk voor alles wat op de site staat. Graag laten we de geloofsteksten vóór de officiële lancering meelezen door de kerken.</p>
+      <h3>AI als hulpmiddel, mensen beslissen</h3>
+      <p>AI is alleen een hulpmiddel: bij onderzoek, ontwikkeling, het verwerken van informatie en voor tekstvoorstellen. AI bepaalt niet zelf welke geloofsinhoud of kerkelijke informatie op de site komt. Mensen beoordelen alle informatie en geloofsteksten voordat ze worden gepubliceerd; de inhoudelijke verantwoordelijkheid ligt bij de mensen achter het initiatief. De kerken nodigen we nadrukkelijk uit de geloofsteksten mee te lezen.</p>
     </div>
     <div class="vak wit">
       <h3>Privacy</h3>
-      <p>Geen cookies, geen advertenties en niemand wordt gevolgd. Wat een bezoeker op de site kiest, blijft in de eigen browser. Er zijn alleen totalen zichtbaar, zoals het aantal bezoeken per dag. Zo zien we of de site gebruikt wordt, zonder iets over personen te weten.</p>
+      <p>Geen cookies, geen advertenties en niemand wordt gevolgd. Wat een bezoeker kiest, blijft in de eigen browser. We zien alleen totalen, zoals het aantal bezoeken per dag.</p>
     </div>
   </div>
 
   <div class="sectie">
     <p class="boven">Voor de kerken</p>
-    <h2>Uw kerk op de site</h2>
-    <p>Kloppen de gegevens van uw kerk? Geef het door. Denk aan diensttijden, adres, kinderwerk, livestream, een korte omschrijving in eigen woorden, een contactpersoon voor nieuwe bezoekers of een activiteit voor nieuwkomers.</p>
+    <h2>Wat we in deze eerste fase vragen</h2>
+    <ol class="stappen">
+      <li><b>1</b>De website bekijken.</li>
+      <li><b>2</b>De gegevens van uw kerk controleren.</li>
+      <li><b>3</b>Inhoudelijk meedenken.</li>
+      <li><b>4</b>Correcties en aanvullingen doorgeven.</li>
+      <li><b>5</b>Laten weten of en hoe uw kerk betrokken wil zijn.</li>
+    </ol>
     <div class="adressen">
-      <div class="adres"><b>info@komnaardekerk.nu</b><span>Algemene vragen over de website en het initiatief.</span></div>
-      <div class="adres"><b>denk@komnaardekerk.nu</b><span>Meedenken: wijzigingen doorgeven, ideeën en reacties van kerken en betrokkenen.</span></div>
+      <div class="adres"><b><a href="mailto:info@komnaardekerk.nu">info@komnaardekerk.nu</a></b><span>Vragen, reacties en meedenken over het initiatief.</span></div>
+      <div class="adres"><b><a href="mailto:denckh@komnaardekerk.nu">denckh@komnaardekerk.nu</a></b><span>Correcties, aanvullingen en technische vragen over de website.</span></div>
     </div>
   </div>
 
@@ -318,12 +329,12 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
     <p class="boven">Samen verder</p>
     <h2>Mogelijke gezamenlijke activiteiten</h2>
     <div class="ideeen">
-      <div class="idee"><b>Kerst en Pasen</b>Eén overzicht van alle vieringen in Houten en de dorpen.</div>
-      <div class="idee"><b>Spandoek of flyer</b>‘Moe? komnaardekerk.nu’ bij de kerkgebouwen of huis aan huis.</div>
-      <div class="idee"><b>Uitnodigingszondag</b>Een zondag waarop alle kerken extra gasten verwachten.</div>
-      <div class="idee"><b>Activiteitenmarkt</b>Samen een stand op Het Rond, met de site als vervolg.</div>
-      <div class="idee"><b>Kennismaken</b>Gespreksgroepen over het geloof samen onder de aandacht brengen.</div>
-      <div class="idee"><b>Samen naar de kerk</b>Later: vaste aanspreekpunten per kerk voor wie niet alleen wil gaan.</div>
+      <div class="idee"><b>Kerst en Pasen</b>Eén overzicht van alle vieringen.</div>
+      <div class="idee"><b>Spandoek of flyer</b>‘Moe? komnaardekerk.nu’ bij de kerken.</div>
+      <div class="idee"><b>Uitnodigingszondag</b>Alle kerken verwachten extra gasten.</div>
+      <div class="idee"><b>Activiteitenmarkt</b>Samen een stand op Het Rond.</div>
+      <div class="idee"><b>Kennismaken</b>Gespreksgroepen over het geloof.</div>
+      <div class="idee"><b>Samen naar de kerk</b>Aanspreekpunten per kerk.</div>
     </div>
   </div>
 
@@ -331,7 +342,7 @@ ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6
     <img src="../../dist/merk/logo/beeldmerk-wit.svg" alt="">
     <div>
       <h3>Kom naar de kerk. Er is plek voor jou.</h3>
-      <p>Bekijk de site op <em>komnaardekerk.nu</em>. Reacties en correcties zijn welkom via <em>denk@komnaardekerk.nu</em>.</p>
+      <p>Bekijk de site op <em><a href="https://komnaardekerk.nu">komnaardekerk.nu</a></em> en laat ons weten wat u ervan vindt via <em><a href="mailto:info@komnaardekerk.nu">info@komnaardekerk.nu</a></em>.</p>
     </div>
   </div>
 

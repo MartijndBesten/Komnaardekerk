@@ -12,10 +12,11 @@ Legenda: **Hoog** = vóór het delen van de PDF oplossen · **Middel** = vóór 
 
 | | Punt | Wat te doen |
 |---|---|---|
-| **Hoog** | **info@ en denk@komnaardekerk.nu zijn niet getest.** De PDF noemt beide. Of de mailboxen of doorstuuradressen bestaan, kon ik niet zien; mailpoorten (IMAP/SMTP) zijn vanuit de cloudsessie dicht. | Zelf een testmail naar beide adressen sturen vanaf een ander adres (bv. telefoon) en terugmailen; spammap van de ontvanger nakijken. Zie V-025. |
+| **Hoog** | **info@ en denckh@komnaardekerk.nu zijn niet getest.** De PDF noemt beide. Of de mailboxen of doorstuuradressen bestaan, kon ik niet zien; mailpoorten (IMAP/SMTP) zijn vanuit de cloudsessie dicht. | Zelf een testmail naar beide adressen sturen vanaf een ander adres (bv. telefoon) en terugmailen; spammap van de ontvanger nakijken. Zie V-025. |
 | **Hoog** | **DMARC-record ontbreekt** voor komnaardekerk.nu. MX → `mail.komnaardekerk.nu` (Theory7, server web0100.theory7.net), SPF `-all` met `filter.theory7.net`, DKIM-sleutel (selector `x`, 2048 bit) zijn wel aanwezig (openbare DNS, 30-11). Zonder DMARC is de kans op de spammap bij Gmail/Outlook groter. | DNS-wijziging bij Cloudflare, alleen met akkoord van Martijn. Voorstel om mee te beginnen: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:<eigen adres>` en na twee weken naar `p=quarantine`. |
-| **Hoog** | Omschrijving van **denk@** (‘meedenken: wijzigingen doorgeven, ideeën en reacties’) is mijn invulling. | Bevestigen of aanpassen in `kennismaking.html` en de PDF opnieuw maken. |
-| Middel | De PDF zegt dat de geloofsteksten vóór de lancering door de kerken worden meegelezen (V-023). | Alleen laten staan als dat ook echt de bedoeling is. |
+| **Hoog** | Omschrijving van de adressen is mijn invulling: **info@** ‘vragen, reacties en meedenken over het initiatief’, **denckh@** ‘correcties, aanvullingen en technische vragen over de website’ (centraal beheer). Martijn corrigeerde op 1-12 dat het adres denckh@ is, niet denk@. | Bevestigen of aanpassen in `kennismaking.html` en de PDF opnieuw maken. |
+| Middel | De PDF nodigt de kerken uit de geloofsteksten mee te lezen (V-023) en zegt dat beheer en het verwerken van wijzigingen centraal gebeuren. Wie dat doet, staat er bewust niet in (V-002). | Afstemmen vóór er afspraken met kerken komen. |
+| Middel | **Website wijkt af van de PDF:** Over ons zegt ‘Katholieke, protestantse, reformatorische en evangelische christenen belijden samen:’. De PDF noemt dezelfde inhoud nu ‘de christelijke geloofsgrondslag van dit initiatief’. | Overwegen dezelfde formulering op de site te gebruiken (websitewijziging, aparte opdracht). |
 
 ## 2. Kerken: websites, verwijzingen en gegevens
 
@@ -49,7 +50,7 @@ Alle 14 kerkwebsites werken; elke link op de site leidt naar de juiste kerk (pag
 | | Punt |
 |---|---|
 | Middel | **Mattheüs 11:28** staat live als eigen weergave (`bijbel.weergave: parafrase`, ‘vrij weergegeven’). `CLAUDE.md` beschrijft de letterlijke NBV21-tekst als vaste afspraak. Keuze en NBG-toestemming: V-003. De PDF beschrijft de huidige stand (eigen weergave met link naar debijbel.nl). |
-| Middel | **Verantwoordelijke en contact** staan niet op de site (V-002); de privacyverklaring noemt geen verwerkingsverantwoordelijke. Nodig zodra info@/denk@ op de site komen. |
+| Middel | **Verantwoordelijke en contact** staan niet op de site (V-002); de privacyverklaring noemt geen verwerkingsverantwoordelijke. Nodig zodra info@/denckh@ op de site komen. |
 | Middel | **Bezoekersstatistieken**: de site laadt geen tellerscript (Cloudflare Web Analytics wordt bewust tegengehouden). ‘Totalen per dag’ komen uit de standaard verkeersoverzichten van Cloudflare voor het domein. Niet gecontroleerd of Martijn die cijfers al bekijkt. |
 | Middel | Rechten Onze Vader (V-022) en meeleesronde geloofsteksten (V-023) staan open. |
 | Laag | ‘Toegankelijk ontworpen’ (PDF): automatische toegankelijkheidstests (axe) zijn groen op alle pagina’s; Safari, Firefox en een echte schermlezer zijn niet getest. |

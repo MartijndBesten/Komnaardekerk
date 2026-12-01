@@ -62,7 +62,8 @@ await pg.screenshot(jpg('ontdek')); await pg.close();
 
 // 7. Activiteiten
 pg = await open(desk, '/activiteiten/'); await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(500);
-await pg.screenshot(jpg('activiteiten')); await pg.close();
+// alleen de kop en de eerste titel: geen bedragen (zoals toegangsprijzen) in de notitie
+await pg.screenshot({ ...jpg('activiteiten'), clip: { x: 0, y: 0, width: 1280, height: 630 } }); await pg.close();
 
 pg = await open(desk, '/versie.json');
 const versie = JSON.parse(await pg.evaluate(() => document.body.innerText)); await pg.close();
