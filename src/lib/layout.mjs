@@ -94,6 +94,7 @@ ${render(inhoud)}
         ${navLinks(pad, '')}
         ${VOET_EXTRA.map((n) => `<li><a href="${n.pad}"${pad === n.pad ? ' aria-current="page"' : ''}>${esc(n.tekst)}</a></li>`).join('')}
         <li><a href="/privacy/">Privacy</a></li>
+        ${site.contact?.emailInitiatief ? '<li><a href="/over-ons/#contact">Contact</a></li>' : ''}
         ${concept ? '<li><a href="/ontwerp/">Ontwerp en merk (concept)</a></li>' : ''}
       </ul>
     </nav>

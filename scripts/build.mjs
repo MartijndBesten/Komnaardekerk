@@ -85,6 +85,8 @@ function controleerInhoud({ site, kerken, woorden, vragen, initiatieven, fotos, 
     const adres = /^[^\s@]+@komnaardekerk\.nu$/;
     if (!adres.test(r.mailAan || '') || !adres.test(r.afzender || '')) fouten.push('site.reacties: mailAan en afzender moeten adressen op komnaardekerk.nu zijn');
     if (!r.smtpHosts?.length || !Number.isInteger(r.smtpPoort)) fouten.push('site.reacties: smtpHosts en smtpPoort ontbreken');
+    if (site.contact?.emailInitiatief && !adres.test(site.contact.emailInitiatief)) fouten.push('site.contact.emailInitiatief moet een adres op komnaardekerk.nu zijn');
+    if (site.contact?.emailWebsite && !adres.test(site.contact.emailWebsite)) fouten.push('site.contact.emailWebsite moet een adres op komnaardekerk.nu zijn');
     if (!r.beheerders?.length || r.beheerders.some((b) => !adres.test(b))) fouten.push('site.reacties.beheerders: alleen adressen op komnaardekerk.nu (persoonlijke adressen via het Secret BEHEER_EXTRA)');
   }
   const ids = new Set();

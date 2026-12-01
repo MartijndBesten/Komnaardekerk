@@ -137,7 +137,7 @@ export function kerkKaart(kerk, { kop = 'h3', nummer = null } = {}) {
 }
 
 // Alles over één kerk, op /kerken/<id>/.
-export function kerkDetail(kerk, { concept = true } = {}) {
+export function kerkDetail(kerk, { concept = true, correctieMail = null } = {}) {
   const c = kerk.contactroute;
   // Alleen een beeld als er een echte foto is (besluit Martijn 15-11: geen foto's zoeken); anders tekst over de volle breedte.
   return html`<article class="kerk kerk--pagina${kerk.foto ? '' : ' kerk--zonder-beeld'}">
@@ -166,6 +166,7 @@ export function kerkDetail(kerk, { concept = true } = {}) {
         ${routeLink(kerk)}
       </p>
       <p class="kerk-controle">Bron gecontroleerd op ${datum(kerk.bronnen?.[0]?.gecontroleerd || kerk.gecontroleerd)}${kerk.bronnen?.length ? html` · <a href="${kerk.bronnen[0].url}" rel="noopener">bron</a>` : ''}.</p>
+      ${correctieMail ? html`<p class="kerk-correctie">Klopt er iets niet? Mail naar <a href="mailto:${correctieMail}">${correctieMail}</a>.</p>` : ''}
     </div>
   </article>`;
 }

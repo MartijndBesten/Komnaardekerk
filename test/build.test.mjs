@@ -26,7 +26,7 @@ test('dist/ is actueel', () => {
 test('publicatiepoort weigert de conceptversie met alle open punten', () => {
   const r = bouw(ROOT, '--check', '--productie');
   assert.equal(r.status, 1);
-  for (const m of ['modus', 'deelnemende kerk', 'Bijbeltekst', 'geloofsbasis', 'verwerkingsverantwoordelijke', 'contactadres']) {
+  for (const m of ['modus', 'deelnemende kerk', 'Bijbeltekst', 'geloofsbasis', 'verwerkingsverantwoordelijke']) { // contactadres staat sinds 1-12-2026 op de site
     assert.ok(r.stderr.includes(m), `melding over ${m} ontbreekt:\n${r.stderr}`);
   }
 });
