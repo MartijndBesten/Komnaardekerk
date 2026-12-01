@@ -569,4 +569,26 @@ Martijn, 30-11-2026: ‘Het initiatief is ontstaan vanuit betrokkenheid bij de S
 
 `src/pages/over-ons.mjs` (letterlijk die zin), 30-11-2026. Wie het initiatief draagt (naam, contact) blijft V-002.
 
+### V-025 — info@ en denk@komnaardekerk.nu: bestaan ze, en wie leest ze?
+
+status: open
+gesteld_door: claude
+datum: 2026-12-01
+
+**Vraag**
+
+De kennismakingsnotitie (`docs/gesprek/`) noemt op jouw verzoek info@komnaardekerk.nu (algemene vragen) en denk@komnaardekerk.nu (meedenken, wijzigingen van kerken). Bestaan beide adressen al als mailbox of doorsturing bij Theory7, wie leest ze, en klopt de omschrijving van denk@ (‘meedenken: wijzigingen doorgeven, ideeën en reacties’)?
+
+**Waarom nodig**
+
+De PDF gaat naar Gerard en de kerken. Een adres dat niet werkt of door niemand wordt gelezen, kost meteen vertrouwen. Vanuit de cloudsessie kon ik de mailboxen niet zien en geen mail versturen of ontvangen (mailpoorten zijn daar dicht). Openbare DNS (30-11): MX naar mail.komnaardekerk.nu (Theory7), SPF en DKIM aanwezig, **DMARC ontbreekt**. Zie `docs/gesprek/CONTROLELIJST-2026-12-01.md`.
+
+**Antwoord**
+
+Nog niet beantwoord.
+
+**Verwerkt in**
+
+Nog niet verwerkt.
+
 ## Beantwoorde en verwerkte vragen

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kom naar de kerk. · kennismaking met de website</title>
+<style>
+@font-face { font-family: 'Kop'; src: url('../../dist/fonts/newsreader-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: 'Kop'; src: url('../../dist/fonts/newsreader-opsz-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: 'Tekst'; src: url('../../dist/fonts/atkinson-next.woff2') format('woff2'); font-weight: 200 800; }
+
+:root {
+  --papier: #fffcf6; --zand: #fff4e3; --zand-diep: #fde6c6; --hemel: #eaf6fc; --hemel-diep: #cfeaf7;
+  --inkt: #2a1b1e; --inkt-2: #54454a; --wijnrood: #b0304a; --terracotta: #b14f22; --klei: #e8793a;
+  --goud: #f0c24e; --goud-zacht: #fdf1d6; --lijn: rgba(42, 27, 30, .14);
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #e9e4dc; }
+body { font-family: 'Tekst', sans-serif; color: var(--inkt); font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { width: 210mm; height: 297mm; padding: 14mm 16mm 11mm; background: var(--papier); position: relative; overflow: hidden; page-break-after: always; margin: 0 auto; display: flex; flex-direction: column; }
+@media screen { .pagina { margin: 8mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); } }
+.pagina:last-child { page-break-after: auto; }
+.pagina > * { flex-shrink: 0; }
+
+h1, h2, h3 { font-family: 'Kop', serif; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; }
+h1 { font-size: 31pt; }
+h1 em, h2 em { font-style: italic; color: var(--terracotta); }
+h2 { font-size: 21pt; margin-bottom: 2.5mm; }
+h3 { font-size: 12.5pt; margin-bottom: 1.2mm; }
+.boven { font-size: 7.4pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 2mm; }
+.lead { font-size: 11pt; line-height: 1.5; color: var(--inkt-2); max-width: 150mm; }
+p + p { margin-top: 1.6mm; }
+.klein { font-size: 8pt; color: var(--inkt-2); }
+strong { font-weight: 700; }
+
+.voet { margin-top: auto; padding-top: 4mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.4pt; color: var(--inkt-2); border-top: 1px solid var(--lijn); }
+.voet img { height: 4.2mm; }
+.voet span b { color: var(--wijnrood); font-weight: 700; }
+
+/* Pagina 1 */
+.kopregel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9mm; }
+.kopregel img { height: 13mm; }
+.kopregel .datum { font-size: 7.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); text-align: right; line-height: 1.5; }
+.beeldvlak { position: relative; margin: 6mm 0 0; height: 100mm; }
+.browser { position: absolute; left: 0; top: 0; width: 150mm; border-radius: 3mm; overflow: hidden; background: #fff; box-shadow: 0 2mm 7mm rgba(42,27,30,.16); border: 1px solid var(--lijn); }
+.browser .balk { height: 6mm; background: #f3efe8; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; }
+.browser .balk i { width: 2mm; height: 2mm; border-radius: 50%; background: #d8cfc4; display: block; }
+.browser .balk span { margin-left: 4mm; font-size: 6.6pt; color: var(--inkt-2); background: #fff; border-radius: 3mm; padding: .4mm 4mm; }
+.browser img { display: block; width: 100%; }
+.telefoon { position: absolute; right: 0; top: 10mm; width: 44mm; border-radius: 6mm; overflow: hidden; border: 2.2mm solid var(--inkt); box-shadow: 0 2mm 8mm rgba(42,27,30,.25); background: #fff; }
+.telefoon img { display: block; width: 100%; }
+.drie { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7mm; margin-top: 6mm; }
+.drie h3 { font-size: 13pt; }
+.drie p { font-size: 9.2pt; }
+.stand { margin-top: 6mm; background: var(--hemel); border-radius: 3mm; padding: 4mm 5mm; display: flex; gap: 4mm; align-items: flex-start; font-size: 9pt; }
+.stand img { width: 9mm; flex: none; margin-top: .5mm; }
+
+/* Pagina 2 */
+.tegels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5mm 7mm; margin-top: 4.5mm; }
+.tegel .foto { height: 44mm; border-radius: 2.5mm; overflow: hidden; border: 1px solid var(--lijn); background: #fff; margin-bottom: 2.6mm; position: relative; }
+.tegel .foto img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.tegel .foto.heel { background: #fff4e3; }
+.tegel .foto.heel img { object-fit: contain; object-position: center; }
+.tegel .foto.telefoonstrook { background: var(--zand); display: flex; justify-content: center; align-items: flex-start; padding-top: 3mm; }
+.tegel .foto.telefoonstrook img { width: 42mm; height: auto; border-radius: 4mm 4mm 0 0; border: 1.6mm solid var(--inkt); border-bottom: 0; }
+.tegel .foto.kaartstrook { background: var(--zand); display: flex; gap: 3mm; padding: 3mm; }
+.tegel .foto.kaartstrook img { width: auto; height: 100%; flex: none; object-fit: contain; border-radius: 1.5mm; }
+.tegel h3 { display: flex; gap: 2mm; align-items: baseline; }
+.tegel h3 b { font-family: 'Tekst', sans-serif; font-size: 7.4pt; color: #fff; background: var(--wijnrood); border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; flex: none; transform: translateY(-.4mm); }
+.tegel p { font-size: 8.7pt; color: var(--inkt-2); line-height: 1.45; }
+.feiten { margin-top: 5mm; display: flex; flex-wrap: wrap; gap: 2mm; }
+.feiten span { font-size: 8pt; border: 1px solid var(--lijn); border-radius: 5mm; padding: .8mm 3mm; background: #fff; }
+
+/* Pagina 3 */
+table { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 8.2pt; table-layout: fixed; }
+col.c1 { width: 7mm; } col.c2 { width: 60mm; } col.c3 { width: 40mm; } col.c4 { width: 30mm; }
+th { text-align: left; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); font-weight: 700; padding: 0 2mm 1.6mm 0; border-bottom: 1px solid var(--inkt); }
+td { padding: 1.05mm 2mm 1.05mm 0; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+td.nr { width: 7mm; }
+td.nr b { font-size: 7pt; color: #fff; background: var(--wijnrood); border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; }
+td.naam { font-weight: 700; }
+td.web { color: var(--inkt-2); font-size: 7.4pt; }
+tr.groep td { font-family: 'Kop', serif; font-size: 10.5pt; color: var(--inkt); padding-top: 2.4mm; border-bottom: 1px solid var(--lijn); }
+.noot { font-size: 7.6pt; color: var(--inkt-2); margin-top: 2mm; }
+.twee { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5mm; margin-top: 4.5mm; }
+.vak { border-radius: 3mm; padding: 3.6mm 4.5mm; }
+.vak.zand { background: var(--zand); }
+.vak.hemel { background: var(--hemel); }
+.vak.goud { background: var(--goud-zacht); }
+.vak.wit { background: #fff; border: 1px solid var(--lijn); }
+.vak p, .vak li { font-size: 8.5pt; line-height: 1.45; }
+ul { list-style: none; }
+ul li { padding-left: 4mm; position: relative; margin-top: 1mm; }
+ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--klei); }
+.mededeling { margin-top: 3mm; font-size: 8.8pt; border-left: 1mm solid var(--goud); padding: 1mm 0 1mm 3.5mm; }
+
+/* Pagina 4 */
+.kolom2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 4.5mm; margin-top: 3.5mm; }
+.kolom2 .vak h3 { font-size: 11.5pt; }
+.label { display: inline-block; font-size: 6.8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 5mm; padding: .5mm 2.4mm; margin-bottom: 1.6mm; }
+.label.auto { background: var(--hemel-diep); color: #1d4b63; }
+.label.mens { background: var(--zand-diep); color: var(--terracotta); }
+.sectie { margin-top: 4.5mm; }
+.sectie h2 { font-size: 16pt; margin-bottom: 1.6mm; }
+.adressen { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 2.5mm; }
+.adres { background: #fff; border: 1px solid var(--lijn); border-radius: 3mm; padding: 2.6mm 4mm; }
+.adres b { display: block; font-family: 'Kop', serif; font-weight: 500; font-size: 12pt; color: var(--wijnrood); margin-bottom: .8mm; }
+.adres span { font-size: 8.6pt; color: var(--inkt-2); }
+.ideeen { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.6mm; margin-top: 2.5mm; }
+.idee { background: var(--zand); border-radius: 2.5mm; padding: 2.4mm 3.2mm; font-size: 8.3pt; line-height: 1.4; }
+.idee b { display: block; font-family: 'Kop', serif; font-weight: 500; font-size: 10.5pt; margin-bottom: .6mm; }
+.slot { margin-top: 4.5mm; background: var(--inkt); color: #fff; border-radius: 3mm; padding: 3.6mm 5.5mm; display: flex; gap: 5mm; align-items: center; }
+.slot img { width: 10mm; flex: none; }
+.slot p { font-size: 9.4pt; }
+.slot h3 { color: #fff; font-size: 13pt; }
+.slot em { color: var(--goud); font-style: normal; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1 -->
+<section class="pagina">
+  <div class="kopregel">
+    <img src="../../dist/merk/logo/logo-horizontaal-stralend.svg" alt="Kom naar de kerk.">
+    <div class="datum">Kennismaking met de website<br>December 2026</div>
+  </div>
+
+  <p class="boven">komnaardekerk.nu</p>
+  <h1>Een uitnodiging om Jezus en <em>de kerk</em> te leren kennen.</h1>
+  <p class="lead" style="margin-top:4mm">Kom naar de kerk. is een uitnodiging van christenen uit Houten en de dorpen eromheen. De website helpt mensen om Jezus Christus, het christelijk geloof en de kerken in de buurt te leren kennen. In deze notitie leest u wat de site is, hoe hij werkt en hoe kerken erbij betrokken kunnen zijn.</p>
+
+  <div class="beeldvlak">
+    <div class="browser">
+      <div class="balk"><i></i><i></i><i></i><span>komnaardekerk.nu</span></div>
+      <img src="beeld/home-computer.jpg" alt="De homepage op een computer">
+    </div>
+    <div class="telefoon"><img src="beeld/home-telefoon.jpg" alt="De homepage op een telefoon"></div>
+  </div>
+
+  <div class="drie">
+    <div>
+      <p class="boven">Aanleiding</p>
+      <h3>Vragen, maar geen kerk</h3>
+      <p>Veel inwoners komen zelden of nooit in een kerk. Toch hebben ze vragen over zin, verdriet, hoop of God. De stap naar een kerk voelt groot: welke kerk, hoe laat, en wat gebeurt daar?</p>
+    </div>
+    <div>
+      <p class="boven">Voor wie</p>
+      <h3>Inwoners zonder kerkelijke band</h3>
+      <p>Mensen in Houten, Schalkwijk, ’t Goy en Tull en ’t Waal die weinig of niets met de kerk hebben. Ook nieuwe inwoners, en kerkleden die iemand willen uitnodigen.</p>
+    </div>
+    <div>
+      <p class="boven">Doel</p>
+      <h3>Jezus Christus centraal</h3>
+      <p>De site legt in gewone taal uit wie Jezus is, laat zien hoe een kerkdienst gaat en wijst de weg naar een kerk dichtbij. Het is een uitnodiging, geen website óver kerken.</p>
+    </div>
+  </div>
+
+  <div class="stand">
+    <img src="../../dist/merk/logo/beeldmerk.svg" alt="">
+    <p><strong>Stand van zaken.</strong> De site staat online als voorlopige versie en is nog niet vindbaar via zoekmachines. Voordat we de site breder bekendmaken, willen we eerst de kerken horen.</p>
+  </div>
+
+  <div class="voet"><span><b>Kom naar de kerk.</b> · komnaardekerk.nu</span><span>1 / 4</span></div>
+</section>
+
+<!-- PAGINA 2 -->
+<section class="pagina">
+  <p class="boven">De website</p>
+  <h2>Zo werkt de site.</h2>
+  <p class="lead">Vijf keuzes in het menu: <strong>Wie is Jezus? · Kerken · Voor het eerst · Activiteiten · Over&nbsp;ons</strong>. Korte teksten, en alles werkt op telefoon en computer.</p>
+
+  <div class="tegels">
+    <div class="tegel">
+      <div class="foto kaartstrook"><img src="beeld/kaart-houten.jpg" alt="Kaart van Houten"><img src="beeld/kaart-dorpen.jpg" alt="Kaart van de dorpen"></div>
+      <h3><b>1</b>Kerken op de kaart</h3>
+      <p>Veertien kerken op een kaart van Houten en de dorpen, met de vaste tijden van de zondagsdiensten. Een tik op een nummer opent de pagina van die kerk.</p>
+    </div>
+    <div class="tegel">
+      <div class="foto telefoonstrook"><img src="beeld/kerkpagina.jpg" alt="Kerkpagina op een telefoon"></div>
+      <h3><b>2</b>Een eigen pagina per kerk</h3>
+      <p>Diensten, adres, kinderwerk, livestream en hoe de kerk zichzelf omschrijft. Met ‘Zet in mijn agenda’ en een link naar de actuele agenda van de kerk.</p>
+    </div>
+    <div class="tegel">
+      <div class="foto heel"><img src="beeld/zondagochtend-zaal.jpg" alt="Een zondagochtend, stap voor stap"></div>
+      <h3><b>3</b>Een zondagochtend, ongeveer zo</h3>
+      <p>Van binnenkomen tot koffie: zingen, Bijbellezing en preek, gebed en zegen. Een getekende kerkzaal loopt mee. Bezoekers kiezen orgel, piano of band.</p>
+    </div>
+    <div class="tegel">
+      <div class="foto telefoonstrook"><img src="beeld/gevoel.jpg" alt="Wat houdt je bezig?"></div>
+      <h3><b>4</b>Wat houdt je bezig?</h3>
+      <p>Elf woorden, zoals Moe?, Alleen? en Verdriet?, met een korte tekst en een verwijzing naar de Bijbel. Waar het zwaar wordt, verwijst de site naar de huisarts of een hulplijn.</p>
+    </div>
+    <div class="tegel">
+      <div class="foto"><img src="beeld/ontdek.jpg" alt="Ontdek het geloof"></div>
+      <h3><b>5</b>Wie is Jezus?</h3>
+      <p>Het goede nieuws in gewone woorden: schepping, zonde, Jezus’ dood en opstanding, genade en hoop. Met antwoorden op vragen die mensen stellen, en het Onze Vader om te bidden.</p>
+    </div>
+    <div class="tegel">
+      <div class="foto"><img src="beeld/activiteiten.jpg" alt="Activiteiten"></div>
+      <h3><b>6</b>Activiteiten</h3>
+      <p>Kerstvieringen, samen eten, kennismakingsgroepen en gesprekken. Met datum, plaats en een link naar de aankondiging van de organisator.</p>
+    </div>
+  </div>
+
+  <div class="feiten">
+    <span>Mattheüs 11:28 op de homepage</span><span>Uitleg van kerkelijke woorden</span><span>Leesbaar zonder kerkelijke kennis</span><span>Toegankelijk ontworpen</span><span>Geen cookies</span>
+  </div>
+
+  <div class="voet"><span><b>Kom naar de kerk.</b> · komnaardekerk.nu</span><span>2 / 4</span></div>
+</section>
+
+<!-- PAGINA 3 -->
+<section class="pagina">
+  <p class="boven">De kerken</p>
+  <h2>Veertien kerken, van katholiek tot evangelisch.</h2>
+  <p class="lead">Elke kerk staat op de site met openbare informatie van haar eigen website. <strong>Een vermelding betekent niet dat een kerk het initiatief steunt of ermee heeft ingestemd.</strong> We gaan graag met elke kerk in gesprek.</p>
+
+  <table>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col></colgroup>
+    <thead><tr><th></th><th>Kerk</th><th>Stroming</th><th>Zondag</th><th>Eigen website</th></tr></thead>
+    <tbody>
+      <tr class="groep"><td colspan="5">Houten</td></tr>
+      <tr><td class="nr"><b>1</b></td><td class="naam">Sionkerk</td><td>Protestants (PKN)</td><td>09.30 en 16.15 uur</td><td class="web">hervormdhouten.nl</td></tr>
+      <tr><td class="nr"><b>2</b></td><td class="naam">Pleinkerk</td><td>Hersteld Hervormd</td><td>10.00 en 18.30 uur</td><td class="web">hhghouten.nl</td></tr>
+      <tr><td class="nr"><b>3</b></td><td class="naam">Opstandingskerk</td><td>Protestants (PKN)</td><td>10.00 uur</td><td class="web">protestantsegemeentehouten.nl</td></tr>
+      <tr><td class="nr"><b>4</b></td><td class="naam">De Lichtboog</td><td>Ned. Gereformeerd (NGK)</td><td>09.30 en 11.30 uur</td><td class="web">delichtboog.nl</td></tr>
+      <tr><td class="nr"><b>5</b></td><td class="naam">Het Kruispunt</td><td>Ned. Gereformeerd (NGK)</td><td>10.00 en 16.30 uur</td><td class="web">ngkhetkruispunt.nl</td></tr>
+      <tr><td class="nr"><b>6</b></td><td class="naam">Eskol-kerk</td><td>Gereformeerde Gemeenten</td><td>10.00 uur, tweede dienst wisselt</td><td class="web">eskol-kerk.nl</td></tr>
+      <tr><td class="nr"><b>7</b></td><td class="naam">Evangelie Gemeente Houten</td><td>Pinkster/evangelisch (VPE)</td><td>10.00 uur</td><td class="web">evangeliegemeentehouten.nl</td></tr>
+      <tr><td class="nr"><b>8</b></td><td class="naam">O.L.V. ten Hemelopneming</td><td>Rooms-katholiek</td><td>11.00 uur</td><td class="web">pj23.nl</td></tr>
+      <tr><td class="nr"><b>9</b></td><td class="naam">De Rivier</td><td>Evangelisch</td><td>10.30 uur</td><td class="web">derivierhouten.nl</td></tr>
+      <tr><td class="nr"><b>10</b></td><td class="naam">Maranatha Gemeente</td><td>Evangelisch</td><td>10.00 uur</td><td class="web">maranathagemeentehouten.nl</td></tr>
+      <tr class="groep"><td colspan="5">Schalkwijk, ’t Goy en Tull en ’t Waal</td></tr>
+      <tr><td class="nr"><b>11</b></td><td class="naam">H. Michaëlkerk, Schalkwijk</td><td>Rooms-katholiek</td><td>wisselend, zie agenda</td><td class="web">pj23.nl</td></tr>
+      <tr><td class="nr"><b>12</b></td><td class="naam">O.L.V. ten Hemelopneming, ’t Goy</td><td>Rooms-katholiek</td><td>wisselend, zie agenda</td><td class="web">pj23.nl</td></tr>
+      <tr><td class="nr"><b>13</b></td><td class="naam">Hervormde gemeente Schalkwijk en ’t Goy</td><td>Protestants</td><td>10.00 uur°</td><td class="web">kerkenschalkwijk-tullentwaal.nl</td></tr>
+      <tr><td class="nr"><b>14</b></td><td class="naam">Hervormde gemeente Tull en ’t Waal en Honswijk</td><td>Protestants</td><td>10.00 uur°</td><td class="web">kerkenschalkwijk-tullentwaal.nl</td></tr>
+    </tbody>
+  </table>
+  <p class="noot">Verwijzingen naar de websites van de kerken en de diensttijden zijn op 1 december 2026 nagelopen. ° Deze twee gemeenten houden ook gezamenlijke diensten; hun rooster lopen we nog met de hand na. Tijden kunnen afwijken, bijvoorbeeld op feestdagen; daarom verwijst elke kerkpagina naar de actuele agenda van de kerk.</p>
+
+  <div class="twee">
+    <div class="vak zand">
+      <p class="boven">Ruimte voor verschillen</p>
+      <h3>Kerken verschillen, en dat blijft zichtbaar.</h3>
+      <ul>
+        <li>Elke kerk wordt beschreven met haar eigen woorden en eigen stroming.</li>
+        <li>Diensten verschillen: orgel, piano of band; liturgisch of vrij.</li>
+        <li>Over doop, avondmaal en eucharistie verschillen kerken echt. De site zegt dat eerlijk.</li>
+        <li>Kerken lezen uit verschillende Bijbelvertalingen. De site kiest geen vertaling voor de kerken; Bijbelwoorden staan als eigen weergave, met een link naar de tekst op debijbel.nl.</li>
+      </ul>
+    </div>
+    <div class="vak hemel">
+      <p class="boven">Wat christenen verbindt</p>
+      <h3>Samen belijden zij:</h3>
+      <ul>
+        <li>Er is één God: Vader, Zoon en Heilige Geest, de Schepper van hemel en aarde.</li>
+        <li>Jezus Christus is Gods Zoon. Hij stierf aan het kruis voor onze zonden en stond op uit de dood.</li>
+        <li>God vergeeft uit genade. De Heilige Geest brengt mensen tot geloof.</li>
+        <li>Jezus komt terug; er is een eeuwig leven bij God.</li>
+      </ul>
+      <p class="klein" style="margin-top:2mm">Zo staat het op de pagina Over ons.</p>
+    </div>
+  </div>
+
+  <div class="voet"><span><b>Kom naar de kerk.</b> · komnaardekerk.nu</span><span>3 / 4</span></div>
+</section>
+
+<!-- PAGINA 4 -->
+<section class="pagina">
+  <p class="boven">Betrouwbaar en actueel</p>
+  <h2>Hoe de informatie klopt, en blijft kloppen.</h2>
+  <p class="lead">Elk gegeven komt van de eigen website van de kerk of organisator, met bron en datum. Niets wordt verzonnen.</p>
+
+  <div class="kolom2">
+    <div class="vak hemel">
+      <span class="label auto">Automatisch, elke week</span>
+      <h3>Een controle die meekijkt</h3>
+      <ul>
+        <li>Elke maandag worden de websites en agenda’s van de kerken gelezen: ruim zestig pagina’s.</li>
+        <li>Verandert er iets, dan komt er een melding.</li>
+        <li>Verlopen activiteiten verdwijnen vanzelf van de site.</li>
+      </ul>
+    </div>
+    <div class="vak zand">
+      <span class="label mens">Altijd door mensen</span>
+      <h3>Een mens beslist</h3>
+      <ul>
+        <li>Tijden, adressen en teksten veranderen nooit automatisch.</li>
+        <li>Iemand bekijkt elke melding en past de site zo nodig aan.</li>
+        <li>Nieuwe activiteiten en alle geloofsteksten worden met de hand gecontroleerd.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kolom2">
+    <div class="vak goud">
+      <h3>AI als hulpmiddel</h3>
+      <p>Bij het maken van de site is AI gebruikt: om openbare informatie te zoeken en te vergelijken, om te programmeren en om eerste versies van teksten te schrijven. AI beslist niets. Mensen lezen, kiezen en zijn verantwoordelijk voor alles wat op de site staat. Graag laten we de geloofsteksten vóór de officiële lancering meelezen door de kerken.</p>
+    </div>
+    <div class="vak wit">
+      <h3>Privacy</h3>
+      <p>Geen cookies, geen advertenties en niemand wordt gevolgd. Wat een bezoeker op de site kiest, blijft in de eigen browser. Er zijn alleen totalen zichtbaar, zoals het aantal bezoeken per dag. Zo zien we of de site gebruikt wordt, zonder iets over personen te weten.</p>
+    </div>
+  </div>
+
+  <div class="sectie">
+    <p class="boven">Voor de kerken</p>
+    <h2>Uw kerk op de site</h2>
+    <p>Kloppen de gegevens van uw kerk? Geef het door. Denk aan diensttijden, adres, kinderwerk, livestream, een korte omschrijving in eigen woorden, een contactpersoon voor nieuwe bezoekers of een activiteit voor nieuwkomers.</p>
+    <div class="adressen">
+      <div class="adres"><b>info@komnaardekerk.nu</b><span>Algemene vragen over de website en het initiatief.</span></div>
+      <div class="adres"><b>denk@komnaardekerk.nu</b><span>Meedenken: wijzigingen doorgeven, ideeën en reacties van kerken en betrokkenen.</span></div>
+    </div>
+  </div>
+
+  <div class="sectie">
+    <p class="boven">Samen verder</p>
+    <h2>Mogelijke gezamenlijke activiteiten</h2>
+    <div class="ideeen">
+      <div class="idee"><b>Kerst en Pasen</b>Eén overzicht van alle vieringen in Houten en de dorpen.</div>
+      <div class="idee"><b>Spandoek of flyer</b>‘Moe? komnaardekerk.nu’ bij de kerkgebouwen of huis aan huis.</div>
+      <div class="idee"><b>Uitnodigingszondag</b>Een zondag waarop alle kerken extra gasten verwachten.</div>
+      <div class="idee"><b>Activiteitenmarkt</b>Samen een stand op Het Rond, met de site als vervolg.</div>
+      <div class="idee"><b>Kennismaken</b>Gespreksgroepen over het geloof samen onder de aandacht brengen.</div>
+      <div class="idee"><b>Samen naar de kerk</b>Later: vaste aanspreekpunten per kerk voor wie niet alleen wil gaan.</div>
+    </div>
+  </div>
+
+  <div class="slot">
+    <img src="../../dist/merk/logo/beeldmerk-wit.svg" alt="">
+    <div>
+      <h3>Kom naar de kerk. Er is plek voor jou.</h3>
+      <p>Bekijk de site op <em>komnaardekerk.nu</em>. Reacties en correcties zijn welkom via <em>denk@komnaardekerk.nu</em>.</p>
+    </div>
+  </div>
+
+  <div class="voet"><span><b>Kom naar de kerk.</b> · komnaardekerk.nu · initiatief vanuit Houten</span><span>4 / 4</span></div>
+</section>
+
+</body>
+</html>
