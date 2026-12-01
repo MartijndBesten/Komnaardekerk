@@ -58,7 +58,7 @@ const server = maakServer({ bundel });
 await new Promise((r) => server.listen(0, r));
 const BASIS = extern || `http://localhost:${server.address().port}`;
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN || undefined, ...(extern && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}) });
 
 async function nieuwePagina(opties = {}) {
   const ctx = await browser.newContext({ locale: 'nl-NL', ...opties });
