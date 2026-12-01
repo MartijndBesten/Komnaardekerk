@@ -69,156 +69,96 @@
     ]
   },
   "de-lichtboog|https://www.delichtboog.nl/": {
-    "hash": "c3c052142317697c8101",
+    "hash": "dbe95a365e2acb840a56",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://www.delichtboog.nl/go/wat-we-doen/jongeren/",
-      "https://www.delichtboog.nl/go/wat-we-doen/alpha-houten/"
-    ]
+    "links": []
   },
   "de-lichtboog|https://www.delichtboog.nl/go/agenda/": {
-    "hash": "1cd2e1e1a69ca71dc80e",
+    "hash": "dbe95a365e2acb840a56",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://www.delichtboog.nl/go/wat-we-doen/jongeren/",
-      "https://www.delichtboog.nl/go/wat-we-doen/alpha-houten/",
-      "https://www.delichtboog.nl/agenda/741866/shalom-initiatief-aanbiddings-gebedsbijeenkomst.html",
-      "https://www.delichtboog.nl/agenda/752873/young-adult-night-17-kerstgala.html",
-      "https://www.delichtboog.nl/agenda/695862/kerstavonddienst-1900-uu.html",
-      "https://www.delichtboog.nl/agenda/695864/kerstavonddienst-2230-uur.html",
-      "https://www.delichtboog.nl/agenda/695865/kerstochtenddienst-0930-uur.html",
-      "https://www.delichtboog.nl/agenda/695866/kerstochtenddienst-1130-uur.html",
-      "https://www.delichtboog.nl/agenda/695869/oudjaarsavonddienst.html"
-    ]
+    "links": []
   },
   "het-kruispunt|https://www.ngkhetkruispunt.nl/": {
-    "hash": "8a49b7f0b5f54d3e2c7a",
+    "hash": "5bd5937f887eec19a523",
     "laatstGecontroleerd": "2026-12-01",
     "links": [
       "https://www.ngkhetkruispunt.nl/samenkomsten-2/samenkomsten"
     ]
   },
   "het-kruispunt|https://www.ngkhetkruispunt.nl/actueel/agenda": {
-    "hash": "dde3cf85c97cb1054145",
+    "hash": "72ca541ddc90bcd2e711",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/": {
-    "hash": "1e8bc3902d81c7e30364",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/"
-    ]
+    "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/kerktijden/": {
-    "hash": "907aec6db764da4b2a82",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/"
-    ]
+    "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/": {
-    "hash": "69f058e6ed8c3ec4e76d",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/",
-      "https://eskol-kerk.nl/gratis-bijbel-aanvragen/"
-    ]
+    "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/kinderbijbelclub/": {
-    "hash": "7fd3d79cf776e48cdd9e",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/"
-    ]
+    "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/maaltijd/": {
-    "hash": "943dd5a4b70aa97a6d2d",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/"
-    ]
+    "links": []
   },
   "eskol-kerk|https://eskol-kerk.nl/activiteiten/koffieochtend/": {
-    "hash": "3d768c4809be466a3ae2",
+    "hash": "0b31fc54fd4cfe9a85c9",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://eskol-kerk.nl/kinderbijbeltijd/",
-      "https://eskol-kerk.nl/activiteiten/kinderbijbelclub/"
-    ]
+    "links": []
   },
   "evangelie-gemeente-houten|https://evangeliegemeentehouten.nl/": {
-    "hash": "c7097fb72eb93e6aa771",
+    "hash": "baabf7e3be58623d4e62",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
   "olv-houten|https://pj23.nl/kerken/houten/": {
-    "hash": "10d9e6a6dec668b1262f",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/2026/11/28/boekjes-kerstconcert-13-december-en-kerstnachtviering-24-december/",
-      "https://pj23.nl/blog/2026/11/26/kerstconcert-save-the-children-in-houten/",
-      "https://pj23.nl/blog/2026/11/16/kinderen-gezocht-voor-het-groot-houtens-kinderkerstkoor/",
-      "https://pj23.nl/blog/viering/eucharistieviering-153/",
-      "https://pj23.nl/blog/viering/meditatieve-viering-10/",
-      "https://pj23.nl/blog/agenda/lezing-gods-menswording-door-mgr-h-woorts/",
-      "https://pj23.nl/blog/agenda/kerstconcert/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-4/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-5/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-6/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-7/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-8/"
-    ]
+    "links": []
   },
   "olv-houten|https://pj23.nl/blog/agenda/bijbellezen-nu-3/": {
-    "hash": "42feeaa6c6785dbb5132",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/agenda/lezing-gods-menswording-door-mgr-h-woorts/",
-      "https://pj23.nl/blog/agenda/kerstconcert/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-4/",
-      "https://pj23.nl/blog/agenda/bijbelleesgroep-lectio-divina-4/"
-    ]
+    "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/": {
-    "hash": "3ad0b9ff73ab6f8f3f45",
+    "hash": "7fbf96b1323250dbb168",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
   "h-michael-schalkwijk|https://pj23.nl/kerken/schalkwijk/": {
-    "hash": "b9db7e8b1c613492376d",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/2026/03/12/eerste-paasdag-in-t-goy/",
-      "https://pj23.nl/blog/viering/kerst-gezinsviering-schalkwijk/",
-      "https://pj23.nl/blog/viering/kerstdag-schalkwijk/"
-    ]
+    "links": []
   },
   "olv-t-goy|https://pj23.nl/kerken/t-goy/": {
-    "hash": "0bdaaec87b10eaa93382",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/viering/kerstavond-t-goy-2/"
-    ]
+    "links": []
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/": {
-    "hash": "df575d820983c3c042e6",
+    "hash": "60d72a9696e30c33f05f",
     "laatstGecontroleerd": "2026-12-01",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
     ]
   },
   "maranatha-gemeente-houten|https://www.maranathagemeentehouten.nl/agenda-voor-smartphone/": {
-    "hash": "28e7b770621da5511845",
+    "hash": "8d82325c1e17a2d089ab",
     "laatstGecontroleerd": "2026-12-01",
     "links": [
       "https://www.maranathagemeentehouten.nl/seminars/"
@@ -253,7 +193,7 @@
     ]
   },
   "de-lichtboog|https://www.proefhouten.nl/": {
-    "hash": "2e5b4f1d2628307330ec",
+    "hash": "a03da0b0a8fd84cb379d",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
@@ -266,12 +206,9 @@
     ]
   },
   "de-lichtboog|https://www.delichtboog.nl/go/meedoen/kennismaken/": {
-    "hash": "338572d527a9e1f6919d",
+    "hash": "dbe95a365e2acb840a56",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://www.delichtboog.nl/go/wat-we-doen/jongeren/",
-      "https://www.delichtboog.nl/go/wat-we-doen/alpha-houten/"
-    ]
+    "links": []
   },
   "opstandingskerk|https://www.protestantsegemeentehouten.nl/leerenleeskring/": {
     "hash": "1ba754f09bd581c2762c",
@@ -298,38 +235,24 @@
     ]
   },
   "olv-houten|https://pj23.nl/blog/agenda/kerstconcert/": {
-    "hash": "4b88de658cc0b7582b4f",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/agenda/lezing-gods-menswording-door-mgr-h-woorts/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-4/",
-      "https://pj23.nl/blog/agenda/bijbelleesgroep-lectio-divina-4/",
-      "https://pj23.nl/blog/agenda/bijbellezen-nu-5/"
-    ]
+    "links": []
   },
   "h-michael-schalkwijk|https://pj23.nl/blog/viering/kerst-gezinsviering-schalkwijk/": {
-    "hash": "a51a02a4718937a73bd0",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/viering/eucharistieviering-153/"
-    ]
+    "links": []
   },
   "olv-t-goy|https://pj23.nl/blog/viering/kerstavond-t-goy-2/": {
-    "hash": "1c1b8d37cbb87885877f",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/",
-      "https://pj23.nl/blog/viering/eucharistieviering-153/"
-    ]
+    "links": []
   },
   "h-michael-schalkwijk|https://pj23.nl/blog/viering/kerstdag-schalkwijk/": {
-    "hash": "4d14178da509fc47d02a",
+    "hash": "1bfae06d45f9786f04e0",
     "laatstGecontroleerd": "2026-12-01",
-    "links": [
-      "https://pj23.nl/wat-wij-doen/voor-jongeren/"
-    ]
+    "links": []
   },
   "sionkerk|https://www.hervormdhouten.nl/feed/": {
     "hash": "098a9169285144aa81a0",
@@ -384,12 +307,12 @@
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/feed/": {
-    "hash": "f6caa9f5348579fa3946",
+    "hash": "2032818c05527ee32c4a",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
   "de-rivier|https://www.derivierhouten.nl/comments/feed/": {
-    "hash": "fd05a526adce9ac6e5c2",
+    "hash": "0702d5794ce8dd401e0e",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
@@ -425,7 +348,7 @@
   },
   "de-lichtboog|https://www.proefhouten.nl/feed/": {
     "hash": "18ea9746b8dea6de7c25",
-    "laatstGecontroleerd": "2026-11-30",
+    "laatstGecontroleerd": "2026-12-01",
     "links": []
   },
   "de-lichtboog|https://www.proefhouten.nl/comments/feed/": {
@@ -439,7 +362,7 @@
     "links": []
   },
   "maranatha-gemeente-houten|https://calendar.google.com/calendar/ical/q0un3r0lmagnqmkk96g29ucnos%40group.calendar.google.com/public/basic.ics": {
-    "hash": "558b5c5860bcd27aa4a4",
+    "hash": "555810e5e65f9c012e4b",
     "laatstGecontroleerd": "2026-12-01",
     "links": []
   }
